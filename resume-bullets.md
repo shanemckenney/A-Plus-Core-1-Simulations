@@ -42,10 +42,6 @@ Pick the bullet that best matches the role you're applying for (IT Support/Help 
 - Matched power supply specifications to real-world use cases, correctly pairing voltage, wattage, and form factor requirements across every sorting exercise by comparing input voltage ranges, modular design, and efficiency ratings.
 - Selected appropriate UPS/surge protection tiers for varied deployment scenarios by weighing runtime, load capacity, and cost trade-offs.
 
-### Laser Printer Troubleshooting (Domain 3.8)
-- Performed toner replacement and maintenance kit installations across every laser printer practice module, following manufacturer-specified service intervals and cleaning procedures for optical components.
-- Diagnosed print quality issues — streaking, ghosting, color calibration — by isolating the failing stage of the imaging process (charging, exposing, developing, transferring, fusing).
-
 ### Audio Pathway Troubleshooting (Domain 1.1)
 - Diagnosed mobile device audio hardware failures, correctly distinguishing software from hardware causes by isolating the responsible pathway — microphone, speaker, Bluetooth stack, or physical connector.
 - Resolved Bluetooth connectivity and audio jack issues on smartphones and tablets with a 100% correct-resolution rate, using a layered troubleshooting approach (pairing, OS settings, hardware).
