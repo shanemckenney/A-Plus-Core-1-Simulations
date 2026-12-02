@@ -8,11 +8,45 @@
   :root {
     --bg: #f1f5f9;
     --surface: #ffffff;
+    --surface-hover: #f8fafc;
     --text: #0f172a;
+    --text-body: #1e293b;
     --muted: #475569;
     --border: #e2e8f0;
+    --row-border: #f1f5f9;
     --accent: #1d4ed8;
     --accent-soft: #dbeafe;
+    --badge-bg: #f1f5f9;
+    --badge-border: #e2e8f0;
+    --badge-hover: #e2e8f0;
+    --pill-bg: #f8fafc;
+    --pill-active-bg: #0f172a;
+    --pill-active-text: #ffffff;
+    --input-bg: #ffffff;
+    --count-bg: rgba(255,255,255,0.85);
+    --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+
+  body.dark-mode {
+    --bg: #070b14;
+    --surface: #131c2e;
+    --surface-hover: #1b2740;
+    --text: #f8fafc;
+    --text-body: #e2e8f0;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --row-border: #24324a;
+    --accent: #3b82f6;
+    --accent-soft: #1e3a8a;
+    --badge-bg: #0b1220;
+    --badge-border: #475569;
+    --badge-hover: #1e293b;
+    --pill-bg: #0f172a;
+    --pill-active-bg: #3b82f6;
+    --pill-active-text: #ffffff;
+    --input-bg: #0b1220;
+    --count-bg: #0b1220;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,6 +55,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
+    transition: background-color 0.2s ease, color 0.2s ease;
     line-height: 1.45;
     padding: 20px;
   }
@@ -105,6 +140,8 @@
     width: 100%;
     padding: 10px 14px 10px 36px;
     border: 1.5px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
     border-radius: 9px;
     font-size: 0.94rem;
     outline: none;
@@ -132,7 +169,7 @@
     padding: 9px 14px;
     border-radius: 9px;
     border: 1.5px solid var(--border);
-    background: #fff;
+    background: var(--input-bg);
     color: var(--text);
     font-size: 0.88rem;
     font-weight: 600;
@@ -142,8 +179,8 @@
   }
 
   .btn:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+    background: var(--surface-hover);
+    border-color: #64748b;
   }
 
   .btn.active {
@@ -178,7 +215,7 @@
     padding: 5px 11px;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: #f8fafc;
+    background: var(--pill-bg);
     color: var(--muted);
     font-size: 0.8rem;
     font-weight: 600;
@@ -192,13 +229,13 @@
   }
 
   .pill.active {
-    background: #0f172a;
-    border-color: #0f172a;
-    color: #fff;
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-text);
   }
 
   .tip-banner {
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-left: 4px solid #2563eb;
     border-radius: 10px;
@@ -222,7 +259,7 @@
     border-radius: 12px;
     margin-bottom: 18px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--card-shadow);
     break-inside: avoid;
   }
 
@@ -269,7 +306,7 @@
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--muted);
-    background: rgba(255,255,255,0.8);
+    background: var(--count-bg);
     border: 1px solid var(--border);
     padding: 3px 9px;
     border-radius: 999px;
@@ -282,12 +319,12 @@
   }
 
   tr {
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--row-border);
     transition: background 0.1s;
   }
 
   tr:last-child { border-bottom: none; }
-  tr:hover { background: #f8fafc; }
+  tr:hover { background: var(--surface-hover); }
 
   td {
     padding: 9px 18px;
@@ -307,22 +344,22 @@
     font-size: 0.94rem;
     color: var(--text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    background: #f1f5f9;
+    background: var(--badge-bg);
     padding: 2px 8px;
     border-radius: 6px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--badge-border);
   }
 
   .col-acr:hover .acr-badge {
     border-color: #94a3b8;
-    background: #e2e8f0;
+    background: var(--badge-hover);
   }
 
   .full-name {
     display: none;
     margin-top: 4px;
     font-size: 0.79rem;
-    color: #475569;
+    color: var(--muted);
     font-style: italic;
     line-height: 1.3;
   }
@@ -334,7 +371,7 @@
 
   .col-desc {
     font-size: 0.92rem;
-    color: #1e293b;
+    color: var(--text-body);
   }
 
   /* Study Mode */
@@ -377,7 +414,7 @@
   .info-card ol, .info-card ul {
     padding-left: 18px;
     font-size: 0.88rem;
-    color: #334155;
+    color: var(--text-body);
   }
 
   .info-card li {
@@ -388,10 +425,67 @@
     display: none;
     text-align: center;
     padding: 40px 20px;
-    background: #fff;
+    background: var(--surface);
     border-radius: 12px;
     border: 1px solid var(--border);
     color: var(--muted);
+  }
+
+
+  /* Dark Mode High-Contrast Enhancements */
+  body.dark-mode header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    border: 1px solid #334155;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  body.dark-mode .toolbar {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  body.dark-mode .search-wrap input::placeholder {
+    color: #94a3b8;
+  }
+
+  body.dark-mode .btn-print {
+    background: #334155;
+    border-color: #475569;
+    color: #f8fafc;
+  }
+
+  body.dark-mode .btn-print:hover {
+    background: #475569;
+  }
+
+  body.dark-mode .btn-dark.active {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #0f172a;
+  }
+
+  body.dark-mode .bucket {
+    border: 1.5px solid #334155;
+  }
+
+  body.dark-mode .bucket-header {
+    background: #1a263d !important;
+    border-bottom: 1.5px solid #334155;
+    border-left: 5px solid var(--bucket-color, #3b82f6);
+  }
+
+  body.dark-mode .bucket-count {
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+
+  body.dark-mode .tip-banner {
+    border-color: #334155;
+    border-left: 4px solid #3b82f6;
+  }
+
+  body.dark-mode .info-card {
+    border: 1.5px solid #334155;
+    box-shadow: var(--card-shadow);
   }
 
   @media (max-width: 640px) {
@@ -402,10 +496,26 @@
   }
 
   @media print {
-    body {
-      background: #fff;
+    body, body.dark-mode {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #ffffff;
+      --text: #0f172a;
+      --text-body: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --row-border: #e2e8f0;
+      --badge-bg: #f1f5f9;
+      --badge-border: #cbd5e1;
+      --count-bg: #ffffff;
+      background: #fff !important;
+      color: #0f172a !important;
       padding: 0;
       font-size: 10.5pt;
+    }
+    body.dark-mode .bucket-header {
+      background: #f1f5f9 !important;
+      border-bottom: 1px solid #cbd5e1 !important;
     }
     .toolbar, .tip-banner { display: none !important; }
     header {
@@ -440,8 +550,8 @@
 <div class="container">
   <header>
     <div>
-      <h1>CompTIA A+ Core 1 (220-1201) — Acronym Buckets</h1>
-      <p>Don't burn energy memorizing every word verbatim. Learn which <strong>functional bucket</strong> each acronym lives in so you can spot the right answer—and eliminate wrong ones—in seconds.</p>
+      <h1>CompTIA A+ Core 1 (220-1201): Acronym Buckets</h1>
+      <p>Don't burn energy memorizing every word verbatim. Learn which <strong>functional bucket</strong> each acronym lives in so you can spot the right answer, and eliminate wrong ones, in seconds.</p>
     </div>
     <div class="header-meta">
       <span class="badge-count" id="visibleCount">167 of 167 Acronyms</span>
@@ -460,6 +570,9 @@
       <button class="btn btn-study" id="toggleStudyBtn" type="button" title="Blur descriptions to quiz yourself">
         <span>&#129504;</span> Study Mode
       </button>
+      <button class="btn btn-dark" id="toggleDarkBtn" type="button" title="Switch between light and high-contrast dark mode">
+        <span>&#127769;</span> Dark Mode
+      </button>
       <button class="btn btn-print" id="printBtn" type="button">
         <span>&#128424;</span> Print / Save PDF
       </button>
@@ -470,7 +583,7 @@
   </div>
 
   <div class="tip-banner">
-    <div><strong>Pro Tip:</strong> Full names are hidden by default to keep your focus on <em>what the tech does</em>. Click <strong>Show Full Names</strong> above—or click any individual acronym—to peek at the verbatim expansion.</div>
+    <div><strong>Pro Tip:</strong> Full names are hidden by default to keep your focus on <em>what the tech does</em>. Click <strong>Show Full Names</strong> above, or click any individual acronym, to peek at the verbatim expansion.</div>
   </div>
 
   <div id="bucketsContainer"></div>
@@ -490,18 +603,18 @@
       </ol>
     </div>
     <div class="info-card">
-      <h3>&#9888;&#65039; Watch Out: Quirks in CompTIA's Official PDF</h3>
+      <h3>&#128161; Quick Study Tips</h3>
       <ul>
-        <li><strong>CAC:</strong> CompTIA's list prints <em>"Computer Calling-card Authorization,"</em> though military/veteran students know it as <strong>Common Access Card</strong>. Either way, put it in the smart-card / authentication bucket.</li>
-        <li><strong>XXS:</strong> Typo in CompTIA's PDF for <strong>XSS</strong> (Cross-Site Scripting)—malicious script injection on web pages.</li>
-        <li><strong>WISP:</strong> CompTIA's PDF prints <em>"Written Internet Service Provider,"</em> while the industry standard is <strong>Wireless ISP</strong> (rural directional wireless broadband).</li>
+        <li><strong>Focus on the bucket first:</strong> If you see RADIUS or TACACS, you do not need every word, just know it lives in the authentication bucket.</li>
+        <li><strong>Use Study Mode for 5-minute drills:</strong> Flip on Study Mode, pick one bucket at a time, and tap any blurred row to check your answer.</li>
+        <li><strong>Peek only when you need to:</strong> Click any individual acronym to see what it stands for, or use <strong>Show Full Names</strong> when you want the complete list.</li>
       </ul>
     </div>
   </div>
 </div>
 
 <script>
-  const BUCKETS = [{"id": "networking", "num": 1, "title": "Networking: Protocols, Addressing & Network Types", "subtitle": "Traffic, IP addresses, name resolution, and network boundaries", "color": "#2563eb", "bg": "#eff6ff", "items": [["APIPA", "Automatic Private Internet Protocol Addressing", "Automatic 169.254.x.x IP assigned when DHCP fails"], ["CNAME", "Canonical Name", "DNS record that points one domain name (alias) to another"], ["DHCP", "Dynamic Host Configuration Protocol", "Automatically hands out IP addresses on a network"], ["DNS", "Domain Name System", "Translates human domain names into IP addresses"], ["DSL", "Digital Subscriber Line", "Broadband internet delivered over standard phone lines"], ["FTP", "File Transfer Protocol", "Unencrypted file transfer protocol (ports 20/21)"], ["HTTP", "Hypertext Transfer Protocol", "Unencrypted web traffic (port 80)"], ["HTTPS", "Hypertext Transfer Protocol Secure", "Encrypted web traffic (port 443)"], ["IP", "Internet Protocol", "Logical address used to route packets across networks"], ["LAN", "Local Area Network", "Network inside a single building or campus"], ["MAC", "Media Access Control", "Permanent hardware (physical) address burned into a NIC"], ["MAN", "Metropolitan Area Network", "Network spanning a city or metro area"], ["NetBIOS", "Network Basic Input/Output System", "Legacy Windows name resolution on local networks"], ["NIC", "Network Interface Card", "Hardware port or chip that connects a device to a network"], ["NTP", "Network Time Protocol", "Synchronizes system clocks across a network"], ["ONT", "Optical Network Terminal", "Fiber-optic box that converts light signals to Ethernet"], ["PAN", "Personal Area Network", "Short-range network around one person (e.g., Bluetooth)"], ["PoE", "Power over Ethernet", "Delivers electrical power and data over the same Ethernet cable"], ["SAN", "Storage Area Network", "Dedicated high-speed network for shared block-level storage"], ["SOHO", "Small Office/Home Office", "Small business or home network setup"], ["TCP", "Transmission Control Protocol", "Connection-oriented, reliable transport protocol (3-way handshake)"], ["UDP", "User Datagram Protocol", "Connectionless, fast transport protocol (streaming, DNS, VoIP)"], ["UPnP", "Universal Plug and Play", "Lets network devices auto-discover and open ports (security risk)"], ["VLAN", "Virtual LAN (Local Area Network)", "Logically segments one physical switch into separate networks"], ["VoIP", "Voice over Internet Protocol", "Voice phone calls carried over an IP network"], ["VPN", "Virtual Private Network", "Encrypted tunnel for secure remote access over public networks"], ["WAN", "Wide Area Network", "Network spanning large geographic distances (e.g., the internet)"], ["WISP", "Written Internet Service Provider*", "Rural broadband via directional wireless antennas (*CompTIA PDF prints 'Written ISP'; industry uses Wireless ISP)"], ["WLAN", "Wireless LAN (Local Area Network)", "Local wireless network (Wi-Fi)"], ["WWAN", "Wireless Wide Area Network", "Wide-area wireless network (cellular 4G/5G)"]]}, {"id": "cables", "num": 2, "title": "Cables, Connectors & Physical Ports", "subtitle": "Plugging things in, video outputs, drive cables, and fiber tips", "color": "#0891b2", "bg": "#ecfeff", "items": [["DB-9", "Serial Communications D-Shell Connector, 9 pins", "Legacy 9-pin serial connector (console/modem links)"], ["DVI", "Digital Visual Interface", "Legacy video connector (supports digital and/or analog)"], ["eSATA", "External Serial Advanced Technology Attachment", "External port for connecting SATA hard drives"], ["HDMI", "High-definition Media Interface", "Standard digital cable carrying both audio and video"], ["KVM", "Keyboard-Video-Mouse", "Switch letting one keyboard, monitor, and mouse control multiple PCs"], ["LC", "Lucent Connector", "Small, square, push-pull fiber-optic connector"], ["mSATA", "Mini-serial Advanced Technology Attachment", "Compact internal SATA card interface (older laptops)"], ["PCI", "Peripheral Component Interconnect", "Legacy motherboard expansion slot"], ["PCIe", "Peripheral Component Interconnect Express", "Modern high-speed motherboard expansion slot (GPUs, NVMe)"], ["RJ11", "Registered Jack Function 11", "Smaller phone line connector (4/6-pin)"], ["RJ45", "Registered Jack Function 45", "Standard Ethernet network cable connector (8-pin)"], ["SATA", "Serial Advanced Technology Attachment", "Standard internal cable/interface for HDDs and 2.5\" SSDs"], ["SC", "Subscriber Connector", "Larger square, snap-in fiber-optic connector"], ["ST", "Straight Tip", "Round, twist-lock (bayonet) fiber-optic connector"], ["USB", "Universal Serial Bus", "Universal peripheral data and power connection standard"], ["VGA", "Video Graphics Array", "Legacy 15-pin blue analog video connector"]]}, {"id": "hardware", "num": 3, "title": "Core Hardware, Memory, CPU & Firmware", "subtitle": "Everything inside the case that boots, computes, and stays powered", "color": "#7c3aed", "bg": "#f5f3ff", "items": [["AMD", "Advanced Micro Devices, Inc.", "Major x86 CPU and GPU manufacturer"], ["ARM", "Advanced RISC (Reduced Instruction Set Computer) Machine", "Low-power CPU architecture used in phones, tablets, and modern laptops"], ["ATX", "Advanced Technology Extended", "Standard full-size desktop motherboard form factor"], ["BIOS", "Basic Input/Output System", "Legacy motherboard firmware that initializes hardware at boot"], ["CPU", "Central Processing Unit", "Main processor\u2014the 'brain' executing instructions"], ["DDR", "Double Data Rate", "Modern RAM technology (DDR4, DDR5) transferring data twice per clock cycle"], ["DIMM", "Dual In-line Memory Module", "Full-size desktop RAM stick"], ["ECC", "Error-correcting Code", "Server-grade RAM that detects and fixes single-bit memory errors"], ["ITX", "Information Technology eXtended", "Compact motherboard form factor (Mini-ITX)"], ["PC", "Personal Computer", "Standard desktop or laptop workstation"], ["POST", "Power-on Self-test", "Hardware diagnostic check run at boot before the OS loads"], ["RAM", "Random-access Memory", "Main volatile system memory for active programs and data"], ["SODIMM", "Small Outline Dual In-line Memory Module", "Smaller RAM stick designed for laptops and compact PCs"], ["TPM", "Trusted Platform Module", "Motherboard security chip storing encryption keys (Windows 11/BitLocker)"], ["UEFI", "Unified Extensible Firmware Interface", "Modern replacement for BIOS; supports Secure Boot and >2TB drives"], ["UPS", "Uninterruptible Power Supply", "Battery backup keeping systems running during a power outage"], ["VRAM", "Video Random-access Memory", "Dedicated high-speed memory on a graphics card"]]}, {"id": "storage", "num": 4, "title": "Storage, Drives & File Systems", "subtitle": "Saving data, partitioning disks, drive health, and backup rotation", "color": "#d97706", "bg": "#fffbeb", "items": [["APFS", "Apple File System", "Modern default file system for macOS and iOS"], ["EFS", "Encrypting File System", "Windows built-in file- and folder-level encryption"], ["exFAT", "Extended File Allocation Table", "Cross-platform file system for large USB drives/SD cards (>4GB files)"], ["FAT32", "32-bit File Allocation Table", "Legacy cross-platform file system with a 4GB max file size limit"], ["GFS", "Grandfather-Father-Son", "Backup rotation scheme (monthly, weekly, daily)"], ["GPT", "GUID Partition Table", "Modern partitioning style supporting drives over 2TB and 128 partitions"], ["GUID", "Globally Unique Identifier", "128-bit unique ID used by GPT to identify disk partitions"], ["HDD", "Hard Disk Drive", "Traditional mechanical drive with spinning magnetic platters"], ["IOPS", "Input/Output Operations Per Second", "Speed metric measuring storage read/write operations per second"], ["MBR", "Master Boot Record", "Legacy partitioning style limited to 2TB drives and 4 primary partitions"], ["NTFS", "New Technology File System", "Standard Windows file system supporting permissions and encryption"], ["NVMe", "Non-volatile Memory Express", "Ultra-fast flash storage protocol running over PCIe lanes"], ["RAID", "Redundant Array of Independent Disks", "Combines multiple drives for redundancy, speed, or both"], ["ReFS", "Resilient File System", "Modern Windows file system designed for data integrity and huge volumes"], ["S.M.A.R.T", "Self-monitoring Analysis and Reporting Technology", "Built-in drive health monitoring that warns of impending failure"], ["SAS", "Serial Attached SCSI", "High-speed, enterprise-grade server drive interface"], ["SCSI", "Small Computer System Interface", "Legacy enterprise standard for connecting drives and peripherals"], ["SSD", "Solid-state Drive", "Fast, shock-resistant flash memory drive with no moving parts"], ["XFS", "Extended File System", "High-performance 64-bit journaling file system used in Linux"]]}, {"id": "mobile", "num": 5, "title": "Displays, Printers & Mobile/Wireless", "subtitle": "Screens, phones, short-range taps, and multifunction printers", "color": "#db2777", "bg": "#fdf2f8", "items": [["ADF", "Automatic Document Feeder", "Pulls multi-page stacks into a scanner or multifunction printer"], ["BYOD", "Bring Your Own Device", "Policy letting employees use personal phones or laptops for work"], ["GPS", "Global Positioning System", "Satellite-based navigation and location tracking"], ["IoT", "Internet of Things", "Smart connected devices (thermostats, cameras, sensors)"], ["IPS", "In-plane Switching", "LCD panel type known for best color accuracy and viewing angles"], ["LCD", "Liquid Crystal Display", "Umbrella term for flat-panel screens using liquid crystals and a backlight"], ["LED", "Light-emitting Diode", "Energy-efficient backlight technology used in modern LCD displays"], ["MDM", "Mobile Device Management", "Centralized tool to manage, lock, enforce policy, and wipe mobile devices"], ["NFC", "Near-field Communication", "Ultra-short-range wireless (inches) used for tap-to-pay and pairing"], ["OLED", "Organic Light-emitting Diode", "Self-lit pixel display with true blacks and no separate backlight"], ["RFID", "Radio-frequency Identification", "Wireless tags used for badge access and inventory tracking"], ["SIM", "Subscriber Identity Module", "Carrier chip identifying a mobile subscriber on a cellular network"], ["SMS", "Short Message Service", "Standard cellular text messaging"], ["SSID", "Service Set Identifier", "The broadcasted name of a Wi-Fi network"], ["TN", "Twisted Nematic", "Budget LCD panel with fast response times but narrow viewing angles"], ["VA", "Vertical Alignment", "LCD panel offering high contrast ratios between TN and IPS"]]}, {"id": "email", "num": 6, "title": "Email, File Sharing & Remote Access", "subtitle": "Moving messages, sharing folders, and controlling screens from afar", "color": "#059669", "bg": "#ecfdf5", "items": [["BEC", "Business Email Compromise", "Attack impersonating an exec or vendor to steal money or data"], ["CIFS", "Common Internet File System", "Legacy dialect of SMB used for Windows network file sharing"], ["DKIM", "DomainKeys Identified Mail", "Cryptographically signs outgoing email to prove it wasn't tampered with"], ["DMARC", "Domain-based Message Authentication, Reporting, and Conformance", "Tells receiving servers how to handle emails that fail SPF or DKIM"], ["IMAP", "Internet Mail Access Protocol", "Syncs email across multiple devices while leaving copies on the server"], ["MX", "Mail Exchange", "DNS record that directs incoming email to the right mail server"], ["POP", "Post Office Protocol", "Downloads email to one device and typically deletes it from the server"], ["RDP", "Remote Desktop Protocol", "Windows-native graphical remote desktop connection (port 3389)"], ["SMB", "Server Message Block", "Windows network file and printer sharing protocol (port 445)"], ["SMTP", "Simple Mail Transfer Protocol", "Protocol used to send and relay outgoing email (port 25/587)"], ["SPF", "Sender Policy Framework", "DNS record listing which mail servers are authorized to send for a domain"], ["SSH", "Secure Shell", "Encrypted command-line remote access protocol (port 22)"], ["VNC", "Virtual Network Computer", "Cross-platform graphical remote desktop tool"], ["WinRM", "Windows Remote Management", "Runs PowerShell and management commands remotely on Windows"]]}, {"id": "security", "num": 7, "title": "Security, Identity & Access Management", "subtitle": "The 'Who Are You?' bucket\u2014authentication, encryption, attacks & defense", "color": "#dc2626", "bg": "#fef2f2", "items": [["AAA", "Authentication, Authorization, and Accounting", "Core access control framework (who you are, what you can do, what you did)"], ["AAAA", "Authentication, Authorization, Accounting, and Auditing", "AAA framework with formal compliance auditing added"], ["ACL", "Access Control List", "List of rules deciding which users or traffic are allowed or denied"], ["AES", "Advanced Encryption Standard", "Modern, strong symmetric encryption standard"], ["CAC", "Computer Calling-card Authorization*", "Smart card for physical/logical ID (*CompTIA PDF wording; military knows it as Common Access Card)"], ["DDoS", "Distributed Denial of Service", "Flooding a target from many compromised machines to take it offline"], ["DLP", "Data Loss Prevention", "Tools/policies that stop sensitive data from leaving the network"], ["DoS", "Denial of Service", "Single-source attack overwhelming a system to make it unavailable"], ["DRM", "Digital Rights Management", "Tech that prevents unauthorized copying of media or software"], ["EDR", "Endpoint Detection and Response", "Monitors individual laptops/servers to detect and isolate threats"], ["FRT", "Facial Recognition Technology", "Biometric authentication using facial features"], ["HSM", "Hardware Security Module", "Dedicated tamper-resistant appliance storing cryptographic keys"], ["IAM", "Identity and Access Management", "Policies and tools managing user identities and permissions"], ["LDAP", "Lightweight Directory Access Protocol", "Protocol used to query directory services like Active Directory"], ["MDR", "Managed Detection and Response", "Outsourced 24/7 threat monitoring and incident response service"], ["MFA", "Multifactor Authentication", "Requires two or more different factor types to log in"], ["OTP", "One-time Password (or Passcode)", "Single-use login code that expires after use"], ["PAM", "Privileged Access Management", "Secures, monitors, and restricts high-level admin accounts"], ["PII", "Personally Identifiable Information", "Sensitive personal data (SSN, DOB, address) that can ID a person"], ["PIN", "Personal Identification Number", "Short numeric code used as a 'something you know' factor"], ["PIV", "Personal Identity Verification", "Federal smart card standard for employee/contractor access"], ["PUP", "Potentially Unwanted Program", "Adware, toolbars, or bloatware bundled with free downloads"], ["RADIUS", "Remote Authentication Dial-in User Server", "Centralized network authentication server (common for Wi-Fi/VPN)"], ["RSR", "Rapid Security Response", "Fast, out-of-band Apple security patches between full OS updates"], ["SAML", "Security Assertions Markup Language", "XML-based protocol powering enterprise Single Sign-On"], ["SSO", "Single Sign-on", "Log in once to access multiple connected applications"], ["TACACS", "Terminal Access Controller Access-control System", "Centralized authentication server often used for routers and switches"], ["TKIP", "Temporal Key Integrity Protocol", "Legacy, weak Wi-Fi encryption (replaced by AES)"], ["TOTP", "Time-based One-time Password", "6-digit authenticator app code that refreshes every 30 seconds"], ["UAC", "User Account Control", "Windows prompt asking for admin approval before system changes"], ["UTM", "Unified Threat Management", "All-in-one security appliance (firewall, IDS/IPS, web filter, AV)"], ["WPA", "Wi-Fi Protected Access", "Wireless security protocol family (WPA2/WPA3)"], ["XDR", "Extended Detection and Response", "Cross-layer threat detection across endpoints, network, email, and cloud"], ["XXS", "Cross-site Scripting*", "Injecting malicious scripts into web pages (*typo in CompTIA's PDF; standard acronym is XSS)"]]}, {"id": "cloud", "num": 8, "title": "Cloud, Virtualization & OS Management", "subtitle": "Cloud tiers, virtual desktops, databases, and admin consoles", "color": "#4f46e5", "bg": "#eef2ff", "items": [["BSOD", "Blue Screen of Death", "Critical Windows kernel or hardware crash screen"], ["CMDB", "Configuration Management Database", "Tracks IT assets, versions, and how systems depend on each other"], ["IaaS", "Infrastructure as a Service", "Renting virtualized hardware/VMs and networks in the cloud"], ["MMC", "Microsoft Management Console", "Windows framework hosting admin snap-ins (Disk Mgmt, Device Mgr)"], ["OS", "Operating System", "Core system software managing hardware and apps (Windows, macOS, Linux)"], ["PaaS", "Platform as a Service", "Cloud environment giving developers tools to build apps without managing OS"], ["RMM", "Remote Monitoring and Management", "MSP tool to patch, monitor, and support client computer fleets"], ["SaaS", "Software as a Service", "Ready-to-use cloud apps accessed in a browser (Microsoft 365, Gmail)"], ["SCADA", "Supervisory Control and Data Acquisition", "Industrial control systems (power grids, water plants, factories)"], ["SPICE", "Software Process Improvement and Capability Determination", "Software quality/process framework (also a virtual desktop protocol)"], ["SQL", "Structured Query Language", "Language used to query and manage relational databases"], ["VDI", "Virtual Desktop Infrastructure", "Hosting user desktop environments on a central server"]]}, {"id": "business", "num": 9, "title": "Business, Compliance, Safety & Documentation", "subtitle": "Legal agreements, safety sheets, lifecycles, and standard procedures", "color": "#475569", "bg": "#f8fafc", "items": [["EOL", "End-of-life", "Point when a vendor stops supporting or patching a product"], ["ESD", "Electrostatic Discharge", "Static electricity shock that can fry internal PC components"], ["EULA", "End-user License Agreement", "Legal contract defining how software may be used"], ["ISO", "International Organization for Standardization", "Global standards body (also a common disc image file format)"], ["MNDA", "Mutual Nondisclosure Agreement", "Two-way confidentiality agreement protecting both parties"], ["MSDS", "Material Safety Data Sheet", "Safety document (now SDS) for handling/disposing of hazardous materials"], ["NDA", "Non-disclosure Agreement", "One-way confidentiality contract protecting sensitive info"], ["SLA", "Service-level Agreement", "Contract guaranteeing uptime, response times, and support metrics"], ["SOP", "Standard Operating Procedure", "Step-by-step instructions for completing routine tasks consistently"]]}];
+  const BUCKETS = [{"id": "networking", "num": 1, "title": "Networking: Protocols, Addressing & Network Types", "subtitle": "Traffic, IP addresses, name resolution, and network boundaries", "color": "#2563eb", "bg": "#eff6ff", "items": [["APIPA", "Automatic Private Internet Protocol Addressing", "Automatic 169.254.x.x IP assigned when DHCP fails"], ["CNAME", "Canonical Name", "DNS record that points one domain name (alias) to another"], ["DHCP", "Dynamic Host Configuration Protocol", "Automatically hands out IP addresses on a network"], ["DNS", "Domain Name System", "Translates human domain names into IP addresses"], ["DSL", "Digital Subscriber Line", "Broadband internet delivered over standard phone lines"], ["FTP", "File Transfer Protocol", "Unencrypted file transfer protocol (ports 20/21)"], ["HTTP", "Hypertext Transfer Protocol", "Unencrypted web traffic (port 80)"], ["HTTPS", "Hypertext Transfer Protocol Secure", "Encrypted web traffic (port 443)"], ["IP", "Internet Protocol", "Logical address used to route packets across networks"], ["LAN", "Local Area Network", "Network inside a single building or campus"], ["MAC", "Media Access Control", "Permanent hardware (physical) address burned into a NIC"], ["MAN", "Metropolitan Area Network", "Network spanning a city or metro area"], ["NetBIOS", "Network Basic Input/Output System", "Legacy Windows name resolution on local networks"], ["NIC", "Network Interface Card", "Hardware port or chip that connects a device to a network"], ["NTP", "Network Time Protocol", "Synchronizes system clocks across a network"], ["ONT", "Optical Network Terminal", "Fiber-optic box that converts light signals to Ethernet"], ["PAN", "Personal Area Network", "Short-range network around one person (e.g., Bluetooth)"], ["PoE", "Power over Ethernet", "Delivers electrical power and data over the same Ethernet cable"], ["SAN", "Storage Area Network", "Dedicated high-speed network for shared block-level storage"], ["SOHO", "Small Office/Home Office", "Small business or home network setup"], ["TCP", "Transmission Control Protocol", "Connection-oriented, reliable transport protocol (3-way handshake)"], ["UDP", "User Datagram Protocol", "Connectionless, fast transport protocol (streaming, DNS, VoIP)"], ["UPnP", "Universal Plug and Play", "Lets network devices auto-discover and open ports (security risk)"], ["VLAN", "Virtual LAN (Local Area Network)", "Logically segments one physical switch into separate networks"], ["VoIP", "Voice over Internet Protocol", "Voice phone calls carried over an IP network"], ["VPN", "Virtual Private Network", "Encrypted tunnel for secure remote access over public networks"], ["WAN", "Wide Area Network", "Network spanning large geographic distances (e.g., the internet)"], ["WISP", "Wireless Internet Service Provider", "Rural broadband via directional wireless antennas"], ["WLAN", "Wireless LAN (Local Area Network)", "Local wireless network (Wi-Fi)"], ["WWAN", "Wireless Wide Area Network", "Wide-area wireless network (cellular 4G/5G)"]]}, {"id": "cables", "num": 2, "title": "Cables, Connectors & Physical Ports", "subtitle": "Plugging things in, video outputs, drive cables, and fiber tips", "color": "#0891b2", "bg": "#ecfeff", "items": [["DB-9", "Serial Communications D-Shell Connector, 9 pins", "Legacy 9-pin serial connector (console/modem links)"], ["DVI", "Digital Visual Interface", "Legacy video connector (supports digital and/or analog)"], ["eSATA", "External Serial Advanced Technology Attachment", "External port for connecting SATA hard drives"], ["HDMI", "High-definition Media Interface", "Standard digital cable carrying both audio and video"], ["KVM", "Keyboard-Video-Mouse", "Switch letting one keyboard, monitor, and mouse control multiple PCs"], ["LC", "Lucent Connector", "Small, square, push-pull fiber-optic connector"], ["mSATA", "Mini-serial Advanced Technology Attachment", "Compact internal SATA card interface (older laptops)"], ["PCI", "Peripheral Component Interconnect", "Legacy motherboard expansion slot"], ["PCIe", "Peripheral Component Interconnect Express", "Modern high-speed motherboard expansion slot (GPUs, NVMe)"], ["RJ11", "Registered Jack Function 11", "Smaller phone line connector (4/6-pin)"], ["RJ45", "Registered Jack Function 45", "Standard Ethernet network cable connector (8-pin)"], ["SATA", "Serial Advanced Technology Attachment", "Standard internal cable/interface for HDDs and 2.5\" SSDs"], ["SC", "Subscriber Connector", "Larger square, snap-in fiber-optic connector"], ["ST", "Straight Tip", "Round, twist-lock (bayonet) fiber-optic connector"], ["USB", "Universal Serial Bus", "Universal peripheral data and power connection standard"], ["VGA", "Video Graphics Array", "Legacy 15-pin blue analog video connector"]]}, {"id": "hardware", "num": 3, "title": "Core Hardware, Memory, CPU & Firmware", "subtitle": "Everything inside the case that boots, computes, and stays powered", "color": "#7c3aed", "bg": "#f5f3ff", "items": [["AMD", "Advanced Micro Devices, Inc.", "Major x86 CPU and GPU manufacturer"], ["ARM", "Advanced RISC (Reduced Instruction Set Computer) Machine", "Low-power CPU architecture used in phones, tablets, and modern laptops"], ["ATX", "Advanced Technology Extended", "Standard full-size desktop motherboard form factor"], ["BIOS", "Basic Input/Output System", "Legacy motherboard firmware that initializes hardware at boot"], ["CPU", "Central Processing Unit", "Main processor: the 'brain' executing instructions"], ["DDR", "Double Data Rate", "Modern RAM technology (DDR4, DDR5) transferring data twice per clock cycle"], ["DIMM", "Dual In-line Memory Module", "Full-size desktop RAM stick"], ["ECC", "Error-correcting Code", "Server-grade RAM that detects and fixes single-bit memory errors"], ["ITX", "Information Technology eXtended", "Compact motherboard form factor (Mini-ITX)"], ["PC", "Personal Computer", "Standard desktop or laptop workstation"], ["POST", "Power-on Self-test", "Hardware diagnostic check run at boot before the OS loads"], ["RAM", "Random-access Memory", "Main volatile system memory for active programs and data"], ["SODIMM", "Small Outline Dual In-line Memory Module", "Smaller RAM stick designed for laptops and compact PCs"], ["TPM", "Trusted Platform Module", "Motherboard security chip storing encryption keys (Windows 11/BitLocker)"], ["UEFI", "Unified Extensible Firmware Interface", "Modern replacement for BIOS; supports Secure Boot and >2TB drives"], ["UPS", "Uninterruptible Power Supply", "Battery backup keeping systems running during a power outage"], ["VRAM", "Video Random-access Memory", "Dedicated high-speed memory on a graphics card"]]}, {"id": "storage", "num": 4, "title": "Storage, Drives & File Systems", "subtitle": "Saving data, partitioning disks, drive health, and backup rotation", "color": "#d97706", "bg": "#fffbeb", "items": [["APFS", "Apple File System", "Modern default file system for macOS and iOS"], ["EFS", "Encrypting File System", "Windows built-in file- and folder-level encryption"], ["exFAT", "Extended File Allocation Table", "Cross-platform file system for large USB drives/SD cards (>4GB files)"], ["FAT32", "32-bit File Allocation Table", "Legacy cross-platform file system with a 4GB max file size limit"], ["GFS", "Grandfather-Father-Son", "Backup rotation scheme (monthly, weekly, daily)"], ["GPT", "GUID Partition Table", "Modern partitioning style supporting drives over 2TB and 128 partitions"], ["GUID", "Globally Unique Identifier", "128-bit unique ID used by GPT to identify disk partitions"], ["HDD", "Hard Disk Drive", "Traditional mechanical drive with spinning magnetic platters"], ["IOPS", "Input/Output Operations Per Second", "Speed metric measuring storage read/write operations per second"], ["MBR", "Master Boot Record", "Legacy partitioning style limited to 2TB drives and 4 primary partitions"], ["NTFS", "New Technology File System", "Standard Windows file system supporting permissions and encryption"], ["NVMe", "Non-volatile Memory Express", "Ultra-fast flash storage protocol running over PCIe lanes"], ["RAID", "Redundant Array of Independent Disks", "Combines multiple drives for redundancy, speed, or both"], ["ReFS", "Resilient File System", "Modern Windows file system designed for data integrity and huge volumes"], ["S.M.A.R.T", "Self-monitoring Analysis and Reporting Technology", "Built-in drive health monitoring that warns of impending failure"], ["SAS", "Serial Attached SCSI", "High-speed, enterprise-grade server drive interface"], ["SCSI", "Small Computer System Interface", "Legacy enterprise standard for connecting drives and peripherals"], ["SSD", "Solid-state Drive", "Fast, shock-resistant flash memory drive with no moving parts"], ["XFS", "Extended File System", "High-performance 64-bit journaling file system used in Linux"]]}, {"id": "mobile", "num": 5, "title": "Displays, Printers & Mobile/Wireless", "subtitle": "Screens, phones, short-range taps, and multifunction printers", "color": "#db2777", "bg": "#fdf2f8", "items": [["ADF", "Automatic Document Feeder", "Pulls multi-page stacks into a scanner or multifunction printer"], ["BYOD", "Bring Your Own Device", "Policy letting employees use personal phones or laptops for work"], ["GPS", "Global Positioning System", "Satellite-based navigation and location tracking"], ["IoT", "Internet of Things", "Smart connected devices (thermostats, cameras, sensors)"], ["IPS", "In-plane Switching", "LCD panel type known for best color accuracy and viewing angles"], ["LCD", "Liquid Crystal Display", "Umbrella term for flat-panel screens using liquid crystals and a backlight"], ["LED", "Light-emitting Diode", "Energy-efficient backlight technology used in modern LCD displays"], ["MDM", "Mobile Device Management", "Centralized tool to manage, lock, enforce policy, and wipe mobile devices"], ["NFC", "Near-field Communication", "Ultra-short-range wireless (inches) used for tap-to-pay and pairing"], ["OLED", "Organic Light-emitting Diode", "Self-lit pixel display with true blacks and no separate backlight"], ["RFID", "Radio-frequency Identification", "Wireless tags used for badge access and inventory tracking"], ["SIM", "Subscriber Identity Module", "Carrier chip identifying a mobile subscriber on a cellular network"], ["SMS", "Short Message Service", "Standard cellular text messaging"], ["SSID", "Service Set Identifier", "The broadcasted name of a Wi-Fi network"], ["TN", "Twisted Nematic", "Budget LCD panel with fast response times but narrow viewing angles"], ["VA", "Vertical Alignment", "LCD panel offering high contrast ratios between TN and IPS"]]}, {"id": "email", "num": 6, "title": "Email, File Sharing & Remote Access", "subtitle": "Moving messages, sharing folders, and controlling screens from afar", "color": "#059669", "bg": "#ecfdf5", "items": [["BEC", "Business Email Compromise", "Attack impersonating an exec or vendor to steal money or data"], ["CIFS", "Common Internet File System", "Legacy dialect of SMB used for Windows network file sharing"], ["DKIM", "DomainKeys Identified Mail", "Cryptographically signs outgoing email to prove it wasn't tampered with"], ["DMARC", "Domain-based Message Authentication, Reporting, and Conformance", "Tells receiving servers how to handle emails that fail SPF or DKIM"], ["IMAP", "Internet Mail Access Protocol", "Syncs email across multiple devices while leaving copies on the server"], ["MX", "Mail Exchange", "DNS record that directs incoming email to the right mail server"], ["POP", "Post Office Protocol", "Downloads email to one device and typically deletes it from the server"], ["RDP", "Remote Desktop Protocol", "Windows-native graphical remote desktop connection (port 3389)"], ["SMB", "Server Message Block", "Windows network file and printer sharing protocol (port 445)"], ["SMTP", "Simple Mail Transfer Protocol", "Protocol used to send and relay outgoing email (port 25/587)"], ["SPF", "Sender Policy Framework", "DNS record listing which mail servers are authorized to send for a domain"], ["SSH", "Secure Shell", "Encrypted command-line remote access protocol (port 22)"], ["VNC", "Virtual Network Computer", "Cross-platform graphical remote desktop tool"], ["WinRM", "Windows Remote Management", "Runs PowerShell and management commands remotely on Windows"]]}, {"id": "security", "num": 7, "title": "Security, Identity & Access Management", "subtitle": "The 'Who Are You?' bucket: authentication, encryption, attacks & defense", "color": "#dc2626", "bg": "#fef2f2", "items": [["AAA", "Authentication, Authorization, and Accounting", "Core access control framework (who you are, what you can do, what you did)"], ["AAAA", "Authentication, Authorization, Accounting, and Auditing", "AAA framework with formal compliance auditing added"], ["ACL", "Access Control List", "List of rules deciding which users or traffic are allowed or denied"], ["AES", "Advanced Encryption Standard", "Modern, strong symmetric encryption standard"], ["CAC", "Common Access Card", "Smart card for physical and logical ID authentication"], ["DDoS", "Distributed Denial of Service", "Flooding a target from many compromised machines to take it offline"], ["DLP", "Data Loss Prevention", "Tools/policies that stop sensitive data from leaving the network"], ["DoS", "Denial of Service", "Single-source attack overwhelming a system to make it unavailable"], ["DRM", "Digital Rights Management", "Tech that prevents unauthorized copying of media or software"], ["EDR", "Endpoint Detection and Response", "Monitors individual laptops/servers to detect and isolate threats"], ["FRT", "Facial Recognition Technology", "Biometric authentication using facial features"], ["HSM", "Hardware Security Module", "Dedicated tamper-resistant appliance storing cryptographic keys"], ["IAM", "Identity and Access Management", "Policies and tools managing user identities and permissions"], ["LDAP", "Lightweight Directory Access Protocol", "Protocol used to query directory services like Active Directory"], ["MDR", "Managed Detection and Response", "Outsourced 24/7 threat monitoring and incident response service"], ["MFA", "Multifactor Authentication", "Requires two or more different factor types to log in"], ["OTP", "One-time Password (or Passcode)", "Single-use login code that expires after use"], ["PAM", "Privileged Access Management", "Secures, monitors, and restricts high-level admin accounts"], ["PII", "Personally Identifiable Information", "Sensitive personal data (SSN, DOB, address) that can ID a person"], ["PIN", "Personal Identification Number", "Short numeric code used as a 'something you know' factor"], ["PIV", "Personal Identity Verification", "Federal smart card standard for employee/contractor access"], ["PUP", "Potentially Unwanted Program", "Adware, toolbars, or bloatware bundled with free downloads"], ["RADIUS", "Remote Authentication Dial-in User Server", "Centralized network authentication server (common for Wi-Fi/VPN)"], ["RSR", "Rapid Security Response", "Fast, out-of-band Apple security patches between full OS updates"], ["SAML", "Security Assertions Markup Language", "XML-based protocol powering enterprise Single Sign-On"], ["SSO", "Single Sign-on", "Log in once to access multiple connected applications"], ["TACACS", "Terminal Access Controller Access-control System", "Centralized authentication server often used for routers and switches"], ["TKIP", "Temporal Key Integrity Protocol", "Legacy, weak Wi-Fi encryption (replaced by AES)"], ["TOTP", "Time-based One-time Password", "6-digit authenticator app code that refreshes every 30 seconds"], ["UAC", "User Account Control", "Windows prompt asking for admin approval before system changes"], ["UTM", "Unified Threat Management", "All-in-one security appliance (firewall, IDS/IPS, web filter, AV)"], ["WPA", "Wi-Fi Protected Access", "Wireless security protocol family (WPA2/WPA3)"], ["XDR", "Extended Detection and Response", "Cross-layer threat detection across endpoints, network, email, and cloud"], ["XSS", "Cross-site Scripting", "Injecting malicious scripts into web pages"]]}, {"id": "cloud", "num": 8, "title": "Cloud, Virtualization & OS Management", "subtitle": "Cloud tiers, virtual desktops, databases, and admin consoles", "color": "#4f46e5", "bg": "#eef2ff", "items": [["BSOD", "Blue Screen of Death", "Critical Windows kernel or hardware crash screen"], ["CMDB", "Configuration Management Database", "Tracks IT assets, versions, and how systems depend on each other"], ["IaaS", "Infrastructure as a Service", "Renting virtualized hardware/VMs and networks in the cloud"], ["MMC", "Microsoft Management Console", "Windows framework hosting admin snap-ins (Disk Mgmt, Device Mgr)"], ["OS", "Operating System", "Core system software managing hardware and apps (Windows, macOS, Linux)"], ["PaaS", "Platform as a Service", "Cloud environment giving developers tools to build apps without managing OS"], ["RMM", "Remote Monitoring and Management", "MSP tool to patch, monitor, and support client computer fleets"], ["SaaS", "Software as a Service", "Ready-to-use cloud apps accessed in a browser (Microsoft 365, Gmail)"], ["SCADA", "Supervisory Control and Data Acquisition", "Industrial control systems (power grids, water plants, factories)"], ["SPICE", "Software Process Improvement and Capability Determination", "Software quality/process framework (also a virtual desktop protocol)"], ["SQL", "Structured Query Language", "Language used to query and manage relational databases"], ["VDI", "Virtual Desktop Infrastructure", "Hosting user desktop environments on a central server"]]}, {"id": "business", "num": 9, "title": "Business, Compliance, Safety & Documentation", "subtitle": "Legal agreements, safety sheets, lifecycles, and standard procedures", "color": "#475569", "bg": "#f8fafc", "items": [["EOL", "End-of-life", "Point when a vendor stops supporting or patching a product"], ["ESD", "Electrostatic Discharge", "Static electricity shock that can fry internal PC components"], ["EULA", "End-user License Agreement", "Legal contract defining how software may be used"], ["ISO", "International Organization for Standardization", "Global standards body (also a common disc image file format)"], ["MNDA", "Mutual Nondisclosure Agreement", "Two-way confidentiality agreement protecting both parties"], ["MSDS", "Material Safety Data Sheet", "Safety document (now SDS) for handling/disposing of hazardous materials"], ["NDA", "Non-disclosure Agreement", "One-way confidentiality contract protecting sensitive info"], ["SLA", "Service-level Agreement", "Contract guaranteeing uptime, response times, and support metrics"], ["SOP", "Standard Operating Procedure", "Step-by-step instructions for completing routine tasks consistently"]]}];
 
   const container = document.getElementById('bucketsContainer');
   const filterPills = document.getElementById('filterPills');
@@ -541,7 +654,7 @@
     `).join('');
 
     section.innerHTML = `
-      <div class="bucket-header" style="background: ${b.bg};">
+      <div class="bucket-header" style="background: ${b.bg}; --bucket-color: ${b.color};">
         <div class="bucket-title-wrap">
           <div class="bucket-num" style="background: ${b.color};">${b.num}</div>
           <div>
@@ -626,6 +739,27 @@
       document.querySelectorAll('tr.unblur').forEach(r => r.classList.remove('unblur'));
     }
   });
+
+  const toggleDarkBtn = document.getElementById('toggleDarkBtn');
+
+  function setDarkMode(on) {
+    document.body.classList.toggle('dark-mode', on);
+    toggleDarkBtn.classList.toggle('active', on);
+    toggleDarkBtn.innerHTML = on
+      ? '<span>&#9728;&#65039;</span> Light Mode'
+      : '<span>&#127769;</span> Dark Mode';
+    try { localStorage.setItem('cwp_acronym_dark_mode', on ? '1' : '0'); } catch (e) {}
+  }
+
+  toggleDarkBtn.addEventListener('click', () => {
+    setDarkMode(!document.body.classList.contains('dark-mode'));
+  });
+
+  try {
+    if (localStorage.getItem('cwp_acronym_dark_mode') === '1') {
+      setDarkMode(true);
+    }
+  } catch (e) {}
 
   printBtn.addEventListener('click', () => window.print());
 </script>
