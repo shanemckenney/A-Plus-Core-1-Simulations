@@ -6,6 +6,7 @@
   <title>Audio Troubleshooting Simulation</title>
   <style>
     :root{
+      color-scheme: dark;
       --bg:#0b1020;
       --panel:#121a33;
       --panel2:#0f1730;
@@ -110,6 +111,43 @@
     .card .bd{
       padding:14px;
     }
+    .baseline-box{
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .baseline-box .baseline-title{
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #93c5fd;
+      margin: 0 0 6px;
+    }
+    .baseline-box ul{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .baseline-box li{
+      margin-bottom: 3px;
+    }
+    .baseline-box li:last-child{
+      margin-bottom: 0;
+    }
+    .section-label{
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
     .row{
       display:flex;
       gap:12px;
@@ -128,13 +166,22 @@
       font-family:var(--sans);
       border-radius:12px;
       border:1px solid var(--line);
-      background:rgba(10,16,32,0.6);
+      background:var(--panel2);
       color:var(--text);
       padding:10px 10px;
       outline:none;
     }
     select{
       width:100%;
+      cursor:pointer;
+      color-scheme:dark;
+    }
+    select:focus{
+      border-color:var(--accent);
+    }
+    select option{
+      background-color:var(--panel2);
+      color:var(--text);
     }
     .field{
       flex:1;
@@ -173,6 +220,7 @@
       border:1px solid var(--line);
       border-radius:12px;
       background:rgba(255,255,255,0.03);
+      cursor:pointer;
     }
     .dot{
       width:10px;height:10px;border-radius:50%;
@@ -202,7 +250,10 @@
       font-family:var(--mono);
       font-size:12px;
       color:var(--text);
+      text-align:right;
     }
+    .v.good-txt{ color: var(--good); }
+    .v.muted-txt{ color: var(--muted); }
     .badge{
       display:inline-flex;
       align-items:center;
@@ -322,6 +373,7 @@
         <p>A user can't be heard, or can't hear others, in a meeting app — walk the audio chain (output, input, permissions, services, app settings) to find and fix the break.</p>
         <h3>How to Use This Simulator</h3>
         <ol>
+          <li>Review the <strong>Workstation / Room Baseline</strong> and the <strong>Connected Hardware</strong> inventory on the right before changing settings.</li>
           <li>Work through the controls in order: default playback device, default recording device, mic mute/level, OS microphone privacy permission, Windows Audio services, and the meeting app's own output override.</li>
           <li>Use <strong>Run Audio Validation</strong> as often as you like — it's a self-check that reports problems but does <strong>not</strong> grade you.</li>
           <li>Once validation looks clean, click <strong>Submit</strong> — this is the only action that's actually graded.</li>
@@ -342,14 +394,23 @@
           <div>
             <p class="title">Scenario</p>
             <p class="hint">
-              Users in a shared training environment report: “We can’t hear audio in meetings” and “Microphones don’t work during calls.”
-              Your job is to correct the endpoint configuration so playback and recording work reliably.
+              Users in a shared training room report: “We can’t hear audio in meetings” and “Microphones don’t work during calls.”
+              Correct the endpoint configuration so playback and recording match the room baseline.
             </p>
           </div>
           <div class="badge warn" id="scenarioBadge">Multiple misconfigs present</div>
         </div>
 
         <div class="bd">
+          <div class="baseline-box">
+            <div class="baseline-title">Workstation / Room Baseline</div>
+            <ul>
+              <li><strong>Playback Requirement:</strong> Audio must play through the <strong>wired 3.5mm desktop speakers</strong> so the entire training room can hear.</li>
+              <li><strong>Recording Requirement:</strong> The instructor speaks into the <strong>USB headset microphone</strong>.</li>
+              <li><strong>Audio Policy:</strong> Standard microphone input level is <strong>75% or higher</strong>, and meeting apps must follow Windows system defaults.</li>
+            </ul>
+          </div>
+
           <div class="row">
             <div class="field">
               <label for="playbackSelect">Select the correct default playback device (what users hear)</label>
@@ -481,13 +542,32 @@
         <div class="hd">
           <div>
             <p class="title">System View</p>
-            <p class="hint">This panel simulates what a tech could observe while troubleshooting: defaults, symptoms, and validation tests.</p>
+            <p class="hint">This panel simulates what a tech could observe while troubleshooting: physical hardware, defaults, symptoms, and validation tests.</p>
           </div>
           <div class="badge" id="healthBadge">Unstable</div>
         </div>
 
         <div class="bd">
-          <div class="kv">
+          <div class="section-label">Connected Hardware (Layer 1)</div>
+          <div class="kv" style="margin-top:0; margin-bottom:14px;">
+            <div class="k">3.5mm Rear Jack (Realtek)</div>
+            <div class="v good-txt">Desktop Speakers Connected</div>
+
+            <div class="k">USB Port 2</div>
+            <div class="v good-txt">USB Headset Mic Detected</div>
+
+            <div class="k">HDMI Monitor</div>
+            <div class="v muted-txt">No Built-in Speakers</div>
+
+            <div class="k">Bluetooth Radio</div>
+            <div class="v muted-txt">No Devices Paired</div>
+
+            <div class="k">Webcam Microphone</div>
+            <div class="v muted-txt">Not Connected</div>
+          </div>
+
+          <div class="section-label">Current OS Configuration</div>
+          <div class="kv" style="margin-top:0;">
             <div class="k">Symptom</div>
             <div class="v" id="symptomText">Users report “no sound” + “mic not detected”</div>
 
@@ -518,7 +598,7 @@
 [System] Environment loaded.
 [User Report] "We can't hear anything during meetings."
 [User Report] "The microphone isn't working in the meeting app."
-[Hint] Validate the chain: Output -> Input -> Permissions -> Services -> App override.
+[Hint] Check the Workstation Baseline &amp; Connected Hardware, then validate: Output -&gt; Input -&gt; Permissions -&gt; Services -&gt; App override.
           </div>
 
           <div class="hr"></div>
@@ -560,7 +640,7 @@ const state = {
 
 // What "good" looks like for this scenario.
 const expected = {
-  playback: "Speakers (Realtek High Definition Audio)",  // You can swap to "USB Headset" if you want that as the right answer.
+  playback: "Speakers (Realtek High Definition Audio)",
   recording: "USB Headset Microphone",
   privacyAppsAllowed: true,
   micEnabled: true,
@@ -779,15 +859,15 @@ function grade(){
     { key:"Services running", pass: state.os.svcAudioRunning && state.os.svcEndpointRunning,
       why:"Audio relies on Windows Audio + Endpoint Builder. If they are stopped, device selections won’t matter." },
     { key:"Correct playback", pass: state.os.playback === expected.playback,
-      why:"If the wrong output is selected (HDMI/Bluetooth), sound can be playing but not audible to the user." },
+      why:"The room baseline requires audio to play through the wired 3.5mm desktop speakers (Realtek) so the whole class can hear." },
     { key:"Correct recording", pass: state.os.recording === expected.recording,
-      why:"Recording (mic) is separate from playback. Picking the wrong mic makes apps show “no input” or capture silence." },
+      why:"Recording (mic) is separate from playback. Per the room baseline, the instructor uses the USB headset microphone." },
     { key:"Mic enabled", pass: state.os.micEnabled,
       why:"A disabled mic cannot capture audio regardless of the selected input device." },
     { key:"Mic unmuted", pass: !state.os.micMuted,
       why:"Mute causes silent input even though the correct device is selected." },
     { key:"Mic level ≥ " + expected.micLevelMin + "%", pass: state.os.micLevel >= expected.micLevelMin,
-      why:"Very low input levels can look like a broken mic in conferencing apps." },
+      why:"Very low input levels can look like a broken mic in conferencing apps. Room policy requires at least 75%." },
     { key:"App mic privacy allowed", pass: state.os.privacyAppsAllowed,
       why:"Windows privacy settings can block microphone access even when the device is configured correctly." },
     { key:"Meeting app uses system default", pass: state.os.appOutputOverride === expected.appOutputBest,
@@ -834,7 +914,7 @@ els.submitBtn.addEventListener("click", grade);
    Reset
    ========================= */
 function resetScenario(){
-  // Reset to a "broken" but realistic state (matches the common traps we discussed)
+  // Reset to a "broken" but realistic state
   state.os.playback = "HDMI Output (Monitor)";
   state.os.recording = "Webcam Microphone";
   state.os.privacyAppsAllowed = false;
@@ -857,7 +937,7 @@ function resetScenario(){
 `[System] Environment loaded.
 [User Report] "We can't hear anything during meetings."
 [User Report] "The microphone isn't working in the meeting app."
-[Hint] Validate the chain: Output -> Input -> Permissions -> Services -> App override.`;
+[Hint] Check the Workstation Baseline & Connected Hardware, then validate: Output -> Input -> Permissions -> Services -> App override.`;
 
   badgeSet(els.scenarioBadge, "Multiple misconfigs present", "warn");
   updateOSView();
@@ -877,8 +957,6 @@ els.toggleModeBtn.addEventListener("click", () => {
    Init
    ========================= */
 (function init(){
-  // Preload app output dropdown with "Use System Default" option first
-  // (kept already in markup)
   updateModeUI();
   updateOSView();
 })();
