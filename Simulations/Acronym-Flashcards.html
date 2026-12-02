@@ -1,403 +1,682 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CompTIA A+ 220-1201 Acronym Flashcards</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA A+ Core 1 (220-1201) — Acronym Bucket Handout</title>
+  <!-- Load Inter font for clean, legible typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    /* --- CUSTOM REPO CSS VARIABLES --- */
-    :root {
-      --bg: #090d1a;                          
-      --panel: #111827;                       
-      --panel-hdr: #1f2937;                   
-      --text: #f3f4f6;                        
-      --muted: #9ca3af;                       
-      --accent: #3b82f6; /* Adjust this to match your Tier-specific color */
-      --good: #10b981;                        
-      --bad: #ef4444;                         
-      --border: rgba(255, 255, 255, 0.1);     
+    /* Print-specific rules to ensure a crisp, professional PDF handout */
+    @media print {
+      @page {
+        margin: 0.45in;
+        size: letter portrait;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .bucket-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 14px !important;
+      }
+      .triage-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      /* Ensure hidden study definitions are always revealed when printing */
+      .def-text {
+        filter: none !important;
+        opacity: 1 !important;
+        user-select: auto !important;
+      }
     }
 
-    /* --- GLOBAL STYLES --- */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    /* --- SPLASH SCREEN --- */
-    #splash-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      padding: 20px;
-      text-align: center;
-      z-index: 50;
-    }
-    .warning-box {
-      background-color: var(--panel-hdr);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 25px;
-      max-width: 500px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.4;
-    }
-    .warning-box strong { color: var(--accent); }
-    .btn {
-      background-color: var(--accent);
-      color: var(--text);
-      border: none;
-      padding: 15px 30px;
-      font-size: 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.9; }
-    .btn:active { opacity: 0.8; }
-
-    /* --- MAIN APP UI --- */
-    #app-container {
-      display: none;
-      flex-direction: column;
-      height: 100%;
-    }
-    header {
-      background-color: var(--panel-hdr);
-      padding: 15px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    select {
-      background-color: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 4px;
-      font-size: 1rem;
+    /* Smooth blur transition for Study Mode */
+    .study-hidden .def-text {
+      filter: blur(6px);
+      opacity: 0.35;
+      transition: filter 0.2s ease, opacity 0.2s ease;
       cursor: pointer;
     }
-    select:focus { outline: 1px solid var(--accent); }
-    .progress-text {
-      color: var(--muted);
-      font-size: 0.9rem;
+    .study-hidden .def-text.revealed,
+    .study-hidden .def-text:hover {
+      filter: none;
+      opacity: 1;
     }
-
-    /* --- FLASHCARD AREA --- */
-    #flashcard-area {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      perspective: 1000px;
-    }
-    .card {
-      width: 100%;
-      max-width: 500px;
-      height: 350px;
-      background-color: transparent;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.6s;
-      transform-style: preserve-3d;
-    }
-    .card.is-flipped {
-      transform: rotateY(180deg);
-    }
-    .card-face {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      background-color: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 30px;
-      text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    }
-    .card-back {
-      transform: rotateY(180deg);
-      background-color: var(--panel-hdr);
-    }
-    .card-title { font-size: 2.5rem; font-weight: bold; margin-bottom: 10px; color: var(--accent); }
-    .card-subtitle { font-size: 1.1rem; color: var(--muted); font-style: italic; }
-    .card-desc { font-size: 1.1rem; color: var(--text); margin-top: 15px; line-height: 1.5; }
-
-    /* --- PHASE 3 QUIZ UI --- */
-    .quiz-layout {
-      width: 100%;
-      max-width: 700px;
-      background-color: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 25px;
-      display: none;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    }
-    .scenario-text { font-size: 1.15rem; margin-bottom: 25px; line-height: 1.6; }
-    .quiz-option {
-      background-color: var(--panel-hdr);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 15px 20px;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      font-size: 1rem;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .quiz-option:hover { background-color: var(--bg); border-color: var(--accent); }
-    .quiz-option.correct { background-color: var(--good); border-color: var(--good); color: #fff; }
-    .quiz-option.incorrect { background-color: var(--bad); border-color: var(--bad); color: #fff; }
-
-    /* --- ACTION BAR (MOBILE FIRST) --- */
-    .action-bar {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      padding: 20px;
-      background-color: var(--panel-hdr);
-      border-top: 1px solid var(--border);
-    }
-    .action-btn {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      border: none;
-      font-size: 1.8rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-      transition: transform 0.1s;
-    }
-    .action-btn:active { transform: scale(0.95); }
-    .btn-bad { background-color: var(--bad); }
-    .btn-good { background-color: var(--good); }
-
   </style>
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <div id="splash-screen">
-    <h1 style="margin-bottom: 20px; color: var(--accent);">CompTIA A+ Core 1 Acronyms</h1>
-    <div class="warning-box">
-      <strong>Note on Progress Tracking:</strong><br><br>
-      Your study progress is saved locally in this browser to keep things fast and private. If you clear your browser cache, use incognito mode, or switch to a different device, your progress will reset.
+  <!-- Sticky Instructor/Student Control Bar (Hidden in Print/PDF) -->
+  <div class="no-print sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <!-- Search Input -->
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search acronym or keyword (e.g., RADIUS, port 22, fiber)..."
+          class="w-full pl-9 pr-8 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1"
+          aria-label="Clear search"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          id="studyModeBtn"
+          type="button"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
+        >
+          <span id="studyModeIcon">👁️</span>
+          <span id="studyModeLabel">Study Mode</span>
+        </button>
+
+        <button
+          id="printBtn"
+          type="button"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
     </div>
-    <button class="btn" onclick="startApp()">Start Studying</button>
+
+    <!-- Quick Bucket Filter Pills -->
+    <div id="filterPills" class="max-w-5xl mx-auto px-4 pb-3 flex items-center gap-1.5 overflow-x-auto">
+      <!-- Populated dynamically by JS -->
+    </div>
   </div>
 
-  <div id="app-container">
-    <header>
-      <select id="phase-select" onchange="loadDeck()">
-        <option value="1">Phase 1: Memorization</option>
-        <option value="2">Phase 2: Use Cases</option>
-        <option value="3">Phase 3: Scenarios</option>
-      </select>
-      <div class="progress-text" id="progress-indicator">Card 1 / 10</div>
+  <!-- Main Printable Handout Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Handout Header Banner -->
+    <header class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg mb-6 border-t-4 border-amber-500">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold tracking-wider uppercase mb-2 border border-amber-500/30">
+            CompTIA A+ Core 1 (220-1201) • Exam Prep Handout
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Acronym "Bucket" Quick-Reference Guide
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1">
+            Master the exam by knowing <span class="text-white font-semibold">which bucket</span> an acronym belongs in—not memorizing every word verbatim.
+          </p>
+        </div>
+        <div class="shrink-0 bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3 text-left sm:text-right">
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Coverage</div>
+          <div class="text-xl font-extrabold text-amber-400">9 Buckets</div>
+          <div class="text-xs text-slate-300">Official 220-1201 List</div>
+        </div>
+      </div>
+
+      <!-- How to Use Callout -->
+      <div class="mt-5 bg-slate-800/80 border-l-4 border-amber-400 rounded-r-xl p-4 text-sm text-slate-200 leading-relaxed">
+        <strong class="text-amber-300">How to Use This Sheet:</strong> You do <strong>not</strong> need to memorize the exact word-for-word definition of every acronym to pass. Focus on knowing <strong>which bucket</strong> it belongs in and <strong>what job it does</strong>. On exam day, if a question asks about email security and you see <code class="bg-slate-700 px-1.5 py-0.5 rounded text-amber-200 font-semibold">NVMe</code> or <code class="bg-slate-700 px-1.5 py-0.5 rounded text-amber-200 font-semibold">HDMI</code> in the choices, you can eliminate them instantly because they belong in the wrong bucket.
+      </div>
     </header>
 
-    <div id="flashcard-area">
-      <div class="card" id="study-card" onclick="flipCard()">
-        <div class="card-face card-front">
-          <div class="card-title" id="front-title">...</div>
-          <div class="card-subtitle" id="front-subtitle">Tap to flip</div>
-        </div>
-        <div class="card-face card-back">
-          <div class="card-title" id="back-title" style="font-size: 1.8rem;">...</div>
-          <div class="card-desc" id="back-desc"></div>
-        </div>
+    <!-- Study Mode Banner (Only visible when Study Mode is active) -->
+    <div id="studyBanner" class="no-print hidden mb-5 bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3">
+      <div>
+        <span class="font-bold">Study Mode Active:</span> Definitions are blurred. Hover over or tap any definition to reveal it and test your bucket recall!
       </div>
-
-      <div class="quiz-layout" id="quiz-card">
-        <div class="scenario-text" id="scenario-text">...</div>
-        <div id="quiz-options"></div>
-      </div>
+      <button id="exitStudyBtn" type="button" class="shrink-0 text-xs font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer">
+        Show All
+      </button>
     </div>
 
-    <div class="action-bar" id="action-bar">
-      <button class="action-btn btn-bad" onclick="handleResult(false)">✕</button>
-      <button class="action-btn btn-good" onclick="handleResult(true)">✓</button>
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 shadow-sm mb-6">
+      <p class="text-slate-600 font-semibold text-base">No matching acronyms found.</p>
+      <p class="text-slate-400 text-sm mt-1">Try a different keyword or click "All Buckets" above.</p>
     </div>
-  </div>
 
-  <script src="acronym-data-bank.js"></script>
+    <!-- Dynamic Buckets Container -->
+    <div id="bucketsContainer" class="space-y-5">
+      <!-- Rendered via JavaScript -->
+    </div>
+
+    <!-- Exam-Day Triage Strategy Box -->
+    <section class="triage-card mt-8 bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-700">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm">
+          3
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
+          Exam-Day Triage: The 3-Step Acronym Strategy
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
+          <div class="text-amber-400 font-extrabold text-xs uppercase tracking-wider mb-1">Step 1 • Locate</div>
+          <h3 class="font-bold text-white text-sm mb-1.5">Identify the Scenario's Bucket</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Read the <em>last sentence</em> of the CompTIA question first. Is it asking about a network issue, a storage drive, email, or security?
+          </p>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
+          <div class="text-amber-400 font-extrabold text-xs uppercase tracking-wider mb-1">Step 2 • Eliminate</div>
+          <h3 class="font-bold text-white text-sm mb-1.5">Cut Wrong-Bucket Distractors</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Cross out every answer choice that belongs to a different bucket. This usually narrows a 4-option question down to a 50/50 shot immediately.
+          </p>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
+          <div class="text-amber-400 font-extrabold text-xs uppercase tracking-wider mb-1">Step 3 • Match</div>
+          <h3 class="font-bold text-white text-sm mb-1.5">Match the Job, Not the Letters</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Between the final two choices, ask yourself <em>what job</em> each acronym performs in the real world—don't get stuck trying to spell it out.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-xs text-slate-500 pb-4">
+      CompTIA A+ Core 1 (220-1201) Student Study Reference • Based on Official CompTIA 220-1201 Objectives (v2.0)
+    </footer>
+  </main>
 
   <script>
-    // --- STATE MANAGEMENT ---
-    let currentDeck = [];
-    let currentIndex = 0;
-    let userProgress = JSON.parse(localStorage.getItem('comptia_progress')) || {};
+    /**
+     * Complete structured dataset of all 9 CompTIA A+ 220-1201 acronym buckets.
+     * Color accents are chosen for high legibility on both screens and printed pages.
+     */
+    const BUCKETS = [
+      {
+        id: 'networking',
+        num: 1,
+        shortName: 'Networking',
+        title: 'Networking — Protocols, Addressing & Network Types',
+        triggers: 'IP address, traffic, ports, routing, internet connection, network size',
+        accentBg: 'bg-blue-700',
+        badgeBg: 'bg-blue-50 text-blue-800 border-blue-200',
+        items: [
+          ['APIPA', 'Automatic 169.254.x.x IP assigned when DHCP fails'],
+          ['CNAME', 'DNS record pointing one domain name (alias) to another'],
+          ['DHCP', 'Automatically assigns IP addresses to devices on a network'],
+          ['DNS', 'Translates domain names (e.g., google.com) into IP addresses'],
+          ['DSL', 'Broadband internet delivered over standard copper phone lines'],
+          ['FTP', 'Unencrypted file transfer protocol (ports 20/21)'],
+          ['HTTP / HTTPS', 'Web traffic (port 80) / Encrypted web traffic (port 443)'],
+          ['IP', 'Logical address used to route data across networks'],
+          ['LAN / MAN / WAN', 'Network sizes: Local (building), Metropolitan (city), Wide (global)'],
+          ['MAC', 'Permanent physical hardware address burned into a NIC'],
+          ['NetBIOS', 'Legacy Windows name resolution on local networks'],
+          ['NIC', 'Network Interface Card (physical port/chip for connecting to a network)'],
+          ['NTP', 'Synchronizes system clocks across a network'],
+          ['ONT', 'Fiber-optic box converting light signals to Ethernet at the premises'],
+          ['PAN', 'Personal Area Network (very short range, e.g., Bluetooth)'],
+          ['PoE', 'Delivers both electrical power and data over one Ethernet cable'],
+          ['SAN', 'Dedicated high-speed network for shared block-level storage'],
+          ['SOHO', 'Small Office / Home Office network environment'],
+          ['TCP / UDP', 'Reliable, connection-oriented transport vs. fast, connectionless transport'],
+          ['UPnP', 'Lets devices auto-discover and open router ports (common security risk)'],
+          ['VLAN', 'Logically separates one physical switch into multiple isolated networks'],
+          ['VoIP', 'Voice phone calls transmitted over an IP network'],
+          ['VPN', 'Encrypted tunnel for secure remote access over public networks'],
+          ['WISP', 'Wireless ISP (often rural broadband using directional antennas)'],
+          ['WLAN / WWAN', 'Wireless Local Area Network (Wi-Fi) / Wireless Wide Area Network (cellular)'],
+        ],
+      },
+      {
+        id: 'cables',
+        num: 2,
+        shortName: 'Cables & Ports',
+        title: 'Cables, Connectors & Physical Ports',
+        triggers: 'Plugging in, adapters, video outputs, fiber ends, expansion slots',
+        accentBg: 'bg-cyan-700',
+        badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        items: [
+          ['DB-9', '9-pin serial connector (legacy console and modem connections)'],
+          ['DVI / HDMI / VGA', 'Video cables: Digital/Analog (DVI), Audio+Video (HDMI), Legacy Analog (VGA)'],
+          ['eSATA / mSATA / SATA', 'Drive cables/interfaces: External, Mini (older laptops), Standard internal'],
+          ['KVM', 'Switch allowing one Keyboard, Video monitor, and Mouse to control multiple PCs'],
+          ['LC / SC / ST', 'Fiber-optic tips: Lucent (small/square), Subscriber (square), Straight Tip (twist-on)'],
+          ['PCI / PCIe', 'Motherboard expansion slots (PCI is legacy; PCIe is modern high-speed)'],
+          ['RJ11 / RJ45', 'Phone connector (smaller, 4/6-pin) vs. Ethernet connector (larger, 8-pin)'],
+          ['USB', 'Universal peripheral, data, and power connection standard'],
+        ],
+      },
+      {
+        id: 'hardware',
+        num: 3,
+        shortName: 'Core Hardware',
+        title: 'Core Hardware, Memory, CPU & Firmware',
+        triggers: 'Inside the case, booting up, motherboard, RAM, power',
+        accentBg: 'bg-emerald-700',
+        badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        items: [
+          ['AMD', 'Major x86 CPU and graphics processor manufacturer'],
+          ['ARM', 'Low-power CPU architecture used in phones, tablets, and modern laptops'],
+          ['ATX / ITX', 'Motherboard form factors (standard full-size vs. compact mini-ITX)'],
+          ['BIOS / UEFI', 'Motherboard firmware that initializes hardware (UEFI is modern, supports Secure Boot)'],
+          ['CPU', 'Central processor — executes system instructions'],
+          ['DDR / RAM', 'Main volatile system memory (Double Data Rate)'],
+          ['DIMM / SODIMM', 'Physical RAM sticks: Desktop size vs. Laptop (Small Outline) size'],
+          ['ECC', 'Server-grade RAM that detects and corrects memory errors'],
+          ['PC', 'Personal Computer'],
+          ['POST', 'Power-On Self-Test — hardware check run at boot before the OS loads'],
+          ['TPM', 'Motherboard security chip storing encryption keys (used by BitLocker / Win 11)'],
+          ['UPS', 'Battery backup that keeps equipment running during a power outage'],
+          ['VRAM', 'Dedicated high-speed memory built onto a graphics card'],
+        ],
+      },
+      {
+        id: 'storage',
+        num: 4,
+        shortName: 'Storage & Drives',
+        title: 'Storage, Drives & File Systems',
+        triggers: 'Hard drives, formatting, partitions, backups, disk health',
+        accentBg: 'bg-amber-700',
+        badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
+        items: [
+          ['APFS / exFAT / FAT32 / NTFS / ReFS / XFS', 'File systems: Apple (APFS), Cross-platform USB (exFAT/FAT32), Windows standard (NTFS), Resilient Windows (ReFS), Linux (XFS)'],
+          ['EFS', 'Windows built-in file- and folder-level encryption'],
+          ['GFS', 'Grandfather-Father-Son — backup rotation scheme (daily/weekly/monthly)'],
+          ['GPT / GUID / MBR', 'Partition styles: Modern large-drive table (GPT using GUID) vs. Legacy 2TB limit (MBR)'],
+          ['HDD / SSD / NVMe', 'Spinning magnetic drive vs. Flash drive vs. Ultra-fast PCIe flash protocol'],
+          ['IOPS', 'Storage speed metric measuring read/write operations per second'],
+          ['RAID', 'Combines multiple drives for redundancy, performance, or both'],
+          ['SAS / SCSI', 'Enterprise drive interfaces (Serial Attached SCSI / legacy parallel SCSI)'],
+          ['S.M.A.R.T', 'Built-in drive self-monitoring that warns of impending hardware failure'],
+        ],
+      },
+      {
+        id: 'displays',
+        num: 5,
+        shortName: 'Displays & Mobile',
+        title: 'Displays, Printers & Mobile/Wireless',
+        triggers: 'Monitors, screens, smartphones, Wi-Fi names, copiers',
+        accentBg: 'bg-purple-700',
+        badgeBg: 'bg-purple-50 text-purple-800 border-purple-200',
+        items: [
+          ['ADF', 'Automatic Document Feeder — pulls multi-page stacks into a scanner/printer'],
+          ['BYOD', 'Policy allowing employees to use personal phones/laptops for work'],
+          ['GPS', 'Satellite-based location tracking'],
+          ['IoT', 'Internet of Things — smart connected devices (cameras, thermostats, sensors)'],
+          ['IPS / LCD / LED / OLED / TN / VA', 'Display tech: LCD (umbrella), LED (backlight), OLED (self-lit/deep blacks), IPS (best color/angles), TN (fast/cheap), VA (high contrast)'],
+          ['MDM', 'Centralized tool to manage, lock, and remotely wipe company mobile devices'],
+          ['NFC / RFID', 'Short-range wireless: Tap-to-pay (inches) vs. Badge/inventory tracking'],
+          ['SIM', 'Carrier chip identifying a mobile subscriber on a cellular network'],
+          ['SMS', 'Standard cellular text messaging'],
+          ['SSID', 'The broadcasted name of a Wi-Fi network'],
+        ],
+      },
+      {
+        id: 'email',
+        num: 6,
+        shortName: 'Email & Remote',
+        title: 'Email, File Sharing & Remote Access',
+        triggers: 'Sending/receiving mail, shared folders, remoting into a machine',
+        accentBg: 'bg-indigo-700',
+        badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        items: [
+          ['BEC', 'Business Email Compromise — impersonating an exec/vendor to steal funds or data'],
+          ['CIFS / SMB', 'Windows network file and printer sharing protocols'],
+          ['DKIM / DMARC / SPF', 'Email authentication trio used to stop spoofing and phishing'],
+          ['IMAP / POP / SMTP', 'Email protocols: Sync across devices (IMAP), Download & delete (POP), Send (SMTP)'],
+          ['MX', 'DNS record that directs incoming email to the correct mail server'],
+          ['RDP / VNC', 'Graphical remote desktop tools (Windows native vs. cross-platform)'],
+          ['SSH', 'Encrypted command-line remote access (port 22)'],
+          ['WinRM', 'Windows Remote Management — runs PowerShell/admin commands remotely'],
+        ],
+      },
+      {
+        id: 'security',
+        num: 7,
+        shortName: 'Security & IAM',
+        title: 'Security, Identity & Access Management',
+        triggers: 'Logins, passwords, encryption, malware, attacks, firewalls',
+        accentBg: 'bg-rose-700',
+        badgeBg: 'bg-rose-50 text-rose-800 border-rose-200',
+        note: 'Heads-Up on CompTIA\'s Official PDF: CompTIA lists CAC as "Calling-card Authorization Computer" (though in the military/federal world it\'s Common Access Card) and has a typo listing XSS as XXS. Know the concept regardless of the typo!',
+        items: [
+          ['AAA / AAAA', 'Access control framework: Authentication, Authorization, Accounting (+ Auditing)'],
+          ['ACL', 'Access Control List — rules defining who or what is allowed/denied'],
+          ['AES', 'Modern, strong symmetric encryption standard'],
+          ['CAC / PIV', 'Smart cards used for physical and logical ID verification*'],
+          ['DDoS / DoS', 'Attacks flooding a target to knock it offline (Distributed = many sources)'],
+          ['DLP', 'Data Loss Prevention — stops sensitive data from leaving the organization'],
+          ['DRM', 'Digital Rights Management — prevents unauthorized copying of media/software'],
+          ['EDR / MDR / XDR', 'Threat detection tiers: Endpoint, Managed (outsourced), Extended (cross-layer)'],
+          ['FRT', 'Facial Recognition Technology (biometric login)'],
+          ['HSM', 'Dedicated hardware appliance that generates and protects encryption keys'],
+          ['IAM / PAM', 'Managing user identities/access vs. locking down privileged admin accounts'],
+          ['LDAP', 'Protocol used to query directory services like Active Directory'],
+          ['MFA / OTP / PIN / TOTP', 'Multi-factor login, One-Time Passcodes, Personal ID Numbers, Time-based codes'],
+          ['PII', 'Personally Identifiable Information (SSN, DOB, home address)'],
+          ['PUP', 'Potentially Unwanted Program (adware/bloatware bundled with downloads)'],
+          ['RADIUS / TACACS', 'Centralized network authentication servers (Wi-Fi/VPN vs. network gear)'],
+          ['RSR', 'Rapid Security Response — fast out-of-band security patches (Apple)'],
+          ['SAML / SSO', 'Log in once to access multiple apps (SAML is the protocol behind enterprise SSO)'],
+          ['TKIP / WPA', 'Wi-Fi security: Legacy/weak encryption (TKIP) vs. Wi-Fi Protected Access'],
+          ['UAC', 'Windows pop-up requiring admin approval before making system changes'],
+          ['UTM', 'Unified Threat Management — all-in-one firewall and security appliance'],
+          ['XSS (XXS)', 'Cross-Site Scripting — injecting malicious scripts into web pages*'],
+        ],
+      },
+      {
+        id: 'cloud',
+        num: 8,
+        shortName: 'Cloud & OS',
+        title: 'Cloud, Virtualization & OS Management',
+        triggers: 'Cloud services, virtual machines, crashes, admin tools',
+        accentBg: 'bg-sky-700',
+        badgeBg: 'bg-sky-50 text-sky-800 border-sky-200',
+        items: [
+          ['BSOD', 'Blue Screen of Death — critical Windows kernel or hardware crash'],
+          ['CMDB', 'Configuration Management Database — tracks IT assets and relationships'],
+          ['IaaS / PaaS / SaaS', 'Cloud tiers: Infrastructure (VMs), Platform (dev tools), Software (ready apps)'],
+          ['MMC', 'Microsoft Management Console — hosts Windows administrative snap-ins'],
+          ['OS', 'Operating System (Windows, macOS, Linux)'],
+          ['RMM', 'Remote Monitoring and Management — MSP tool to patch and monitor fleets'],
+          ['SCADA', 'Industrial control systems (power grids, water plants, manufacturing)'],
+          ['SPICE', 'Process improvement model (also a virtual desktop display protocol)'],
+          ['SQL', 'Language used to query and manage relational databases'],
+          ['VDI', 'Virtual Desktop Infrastructure — hosting user desktops on a central server'],
+        ],
+      },
+      {
+        id: 'business',
+        num: 9,
+        shortName: 'Business & Safety',
+        title: 'Business, Compliance, Safety & Documentation',
+        triggers: 'Contracts, legal forms, safety, lifecycle, procedures',
+        accentBg: 'bg-slate-700',
+        badgeBg: 'bg-slate-100 text-slate-800 border-slate-300',
+        items: [
+          ['EOL', 'End-of-Life — vendor stops supporting or patching a product'],
+          ['ESD', 'Electrostatic Discharge — static shock that damages internal components'],
+          ['EULA', 'End-User License Agreement — software terms of use'],
+          ['ISO', 'International standards organization (also a disc image file format)'],
+          ['MNDA / NDA', 'Mutual vs. one-way Non-Disclosure Agreement (confidentiality contract)'],
+          ['MSDS', 'Material Safety Data Sheet (now SDS) — handling/disposal of hazardous materials'],
+          ['SLA', 'Service-Level Agreement — contractual uptime and response-time guarantees'],
+          ['SOP', 'Standard Operating Procedure — step-by-step instructions for routine tasks'],
+        ],
+      },
+    ];
 
-    function startApp() {
-      // Initialize progress object if data.js loaded successfully and user is new
-      if (typeof acronymData === 'undefined') {
-        alert("Error: data.js file not found. Make sure it is in the same folder.");
-        return;
-      }
-      
-      if(Object.keys(userProgress).length === 0) {
-        acronymData.forEach(item => { userProgress[item.id] = 1; });
-        saveProgress();
-      }
+    // Application state
+    let activeBucket = 'all';
+    let searchQuery = '';
+    let studyMode = false;
 
-      document.getElementById('splash-screen').style.display = 'none';
-      document.getElementById('app-container').style.display = 'flex';
-      loadDeck();
+    // DOM elements
+    const bucketsContainer = document.getElementById('bucketsContainer');
+    const filterPills = document.getElementById('filterPills');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const emptyState = document.getElementById('emptyState');
+    const studyModeBtn = document.getElementById('studyModeBtn');
+    const studyModeLabel = document.getElementById('studyModeLabel');
+    const studyModeIcon = document.getElementById('studyModeIcon');
+    const studyBanner = document.getElementById('studyBanner');
+    const exitStudyBtn = document.getElementById('exitStudyBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    /**
+     * Escapes HTML special characters to prevent injection when rendering strings.
+     */
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function saveProgress() {
-      localStorage.setItem('comptia_progress', JSON.stringify(userProgress));
-    }
+    /**
+     * Renders the horizontal bucket filter pills in the top navigation bar.
+     */
+    function renderFilterPills() {
+      const pills = [
+        { id: 'all', label: 'All Buckets' },
+        ...BUCKETS.map((b) => ({ id: b.id, label: `${b.num}. ${b.shortName}` })),
+      ];
 
-    function loadDeck() {
-      const selectedPhase = parseInt(document.getElementById('phase-select').value);
-      
-      // Filter deck: Only show items where userProgress is EXACTLY or GREATER than selected phase
-      currentDeck = acronymData.filter(item => (userProgress[item.id] || 1) >= selectedPhase);
-      
-      // Shuffle deck for better studying
-      currentDeck = currentDeck.sort(() => Math.random() - 0.5);
-      
-      currentIndex = 0;
-      document.getElementById('study-card').classList.remove('is-flipped');
-      
-      if (currentDeck.length === 0) {
-        showEmptyState();
-      } else {
-        renderCard();
-      }
-    }
+      filterPills.innerHTML = pills
+        .map((pill) => {
+          const isActive = activeBucket === pill.id;
+          const classes = isActive
+            ? 'bg-amber-500 text-slate-950 font-bold border-amber-400'
+            : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border-slate-700 font-medium';
+          return `
+            <button
+              type="button"
+              data-bucket="${pill.id}"
+              class="pill-btn shrink-0 px-3 py-1 rounded-full text-xs border transition cursor-pointer ${classes}"
+            >
+              ${escapeHtml(pill.label)}
+            </button>
+          `;
+        })
+        .join('');
 
-    function renderCard() {
-      const selectedPhase = parseInt(document.getElementById('phase-select').value);
-      const currentItem = currentDeck[currentIndex];
-      const studyCard = document.getElementById('study-card');
-      const quizCard = document.getElementById('quiz-card');
-      const actionBar = document.getElementById('action-bar');
-      
-      document.getElementById('progress-indicator').innerText = `Card ${currentIndex + 1} / ${currentDeck.length}`;
-
-      if (selectedPhase === 1 || selectedPhase === 2) {
-        studyCard.style.display = 'block';
-        quizCard.style.display = 'none';
-        actionBar.style.display = 'flex';
-
-        if (selectedPhase === 1) {
-          // Phase 1: Acronym -> Term
-          document.getElementById('front-title').innerText = currentItem.acronym;
-          document.getElementById('front-subtitle').innerText = "Tap to view term";
-          document.getElementById('back-title').innerText = currentItem.term;
-          document.getElementById('back-desc').innerText = "";
-        } else {
-          // Phase 2: Term -> Use Case
-          document.getElementById('front-title').innerText = currentItem.term;
-          document.getElementById('front-subtitle').innerText = "Tap to view use case";
-          document.getElementById('back-title').innerText = currentItem.acronym;
-          document.getElementById('back-desc').innerText = currentItem.useCase;
-        }
-      } else {
-        // Phase 3: Scenario Quiz
-        studyCard.style.display = 'none';
-        quizCard.style.display = 'block';
-        actionBar.style.display = 'none'; // Hide X/Check, handled by quiz
-        
-        document.getElementById('scenario-text').innerText = currentItem.scenario;
-        const optionsContainer = document.getElementById('quiz-options');
-        optionsContainer.innerHTML = "";
-        
-        currentItem.options.forEach((opt, idx) => {
-          const btn = document.createElement('button');
-          btn.className = 'quiz-option';
-          btn.innerText = opt;
-          btn.onclick = () => handleQuizAnswer(btn, idx, currentItem.answer, currentItem.id);
-          optionsContainer.appendChild(btn);
+      // Attach click handlers to pills
+      filterPills.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBucket = btn.dataset.bucket;
+          renderFilterPills();
+          renderBuckets();
         });
-      }
+      });
     }
 
-    function flipCard() {
-      document.getElementById('study-card').classList.toggle('is-flipped');
+    /**
+     * Renders the filtered list of acronym buckets and tables.
+     */
+    function renderBuckets() {
+      const q = searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      const html = BUCKETS.map((bucket) => {
+        if (activeBucket !== 'all' && bucket.id !== activeBucket) {
+          return '';
+        }
+
+        // Filter items if search query is present
+        const filteredItems = bucket.items.filter(([acronym, desc]) => {
+          if (!q) return true;
+          return (
+            acronym.toLowerCase().includes(q) ||
+            desc.toLowerCase().includes(q) ||
+            bucket.title.toLowerCase().includes(q) ||
+            bucket.triggers.toLowerCase().includes(q)
+          );
+        });
+
+        if (filteredItems.length === 0) {
+          return '';
+        }
+
+        visibleCount++;
+
+        const rowsHtml = filteredItems
+          .map(
+            ([acronym, desc], idx) => `
+              <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'} border-t border-slate-200/80">
+                <td class="py-2.5 px-3 sm:px-4 align-top w-1/3 sm:w-2/5">
+                  <span class="inline-block font-bold text-slate-900 text-xs sm:text-sm tracking-tight">
+                    ${escapeHtml(acronym)}
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 sm:px-4 align-top text-xs sm:text-sm text-slate-700 leading-snug">
+                  <span class="def-text inline-block" title="Tap to reveal/hide in Study Mode">
+                    ${escapeHtml(desc)}
+                  </span>
+                </td>
+              </tr>
+            `
+          )
+          .join('');
+
+        const noteHtml = bucket.note
+          ? `
+            <div class="px-4 py-2.5 bg-amber-50 border-t border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <span class="font-bold">⚠️ Note:</span> ${escapeHtml(bucket.note)}
+            </div>
+          `
+          : '';
+
+        return `
+          <section class="bucket-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Bucket Header -->
+            <div class="${bucket.accentBg} text-white px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/20 text-white font-extrabold text-xs shrink-0">
+                  ${bucket.num}
+                </span>
+                <h2 class="font-bold text-sm sm:text-base tracking-tight">
+                  ${escapeHtml(bucket.title)}
+                </h2>
+              </div>
+              <span class="text-xs text-white/85 font-medium pl-8 sm:pl-0">
+                ${filteredItems.length} ${filteredItems.length === 1 ? 'entry' : 'entries'}
+              </span>
+            </div>
+
+            <!-- Trigger Words Bar -->
+            <div class="px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200 text-xs text-slate-600 flex items-start gap-1.5">
+              <span class="font-bold text-slate-700 shrink-0">Trigger words:</span>
+              <span class="italic">${escapeHtml(bucket.triggers)}</span>
+            </div>
+
+            <!-- Acronym Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100/70 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                    <th class="py-2 px-3 sm:px-4">Acronym</th>
+                    <th class="py-2 px-3 sm:px-4">What It Does / Exam Trigger</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+
+            ${noteHtml}
+          </section>
+        `;
+      }).join('');
+
+      bucketsContainer.innerHTML = html;
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+
+      // Enable tap-to-reveal on individual definitions when in Study Mode
+      bucketsContainer.querySelectorAll('.def-text').forEach((el) => {
+        el.addEventListener('click', () => {
+          if (studyMode) {
+            el.classList.toggle('revealed');
+          }
+        });
+      });
     }
 
-    function showEmptyState() {
-      document.getElementById('study-card').style.display = 'block';
-      document.getElementById('quiz-card').style.display = 'none';
-      document.getElementById('action-bar').style.display = 'none';
-      document.getElementById('progress-indicator').innerText = "0 / 0";
-      
-      document.getElementById('front-title').innerText = "Deck Complete!";
-      document.getElementById('front-subtitle').innerText = "You have mastered all available terms for this phase.";
-      document.getElementById('back-title').innerText = "";
-      document.getElementById('back-desc').innerText = "";
-    }
+    /**
+     * Toggles Study Mode (blurring definitions for self-quizzing).
+     */
+    function setStudyMode(enabled) {
+      studyMode = enabled;
+      document.body.classList.toggle('study-hidden', studyMode);
+      studyBanner.classList.toggle('hidden', !studyMode);
 
-    function handleResult(isCorrect) {
-      const currentItem = currentDeck[currentIndex];
-      const selectedPhase = parseInt(document.getElementById('phase-select').value);
-
-      // If correct, promote the word to the next phase (Max phase 3)
-      if (isCorrect && (userProgress[currentItem.id] || 1) == selectedPhase && selectedPhase < 3) {
-        userProgress[currentItem.id] = selectedPhase + 1;
-        saveProgress();
-      }
-
-      document.getElementById('study-card').classList.remove('is-flipped');
-      setTimeout(nextCard, 150); // Small delay to let card flip back down
-    }
-
-    function handleQuizAnswer(btn, selectedIdx, correctIdx, itemId) {
-      const options = document.querySelectorAll('.quiz-option');
-      options.forEach(o => o.onclick = null); // Disable further clicks
-
-      if (selectedIdx === correctIdx) {
-        btn.classList.add('correct');
-        // Scenario correct, no further phase to promote to currently, just move on
-        setTimeout(() => nextCard(), 1500);
+      if (studyMode) {
+        studyModeLabel.textContent = 'Exit Study Mode';
+        studyModeIcon.textContent = '🔓';
+        studyModeBtn.classList.add('bg-indigo-600', 'border-indigo-500', 'hover:bg-indigo-500');
+        studyModeBtn.classList.remove('bg-slate-800', 'border-slate-600', 'hover:bg-slate-700');
       } else {
-        btn.classList.add('incorrect');
-        options[correctIdx].classList.add('correct'); // Show correct answer
-        setTimeout(() => nextCard(), 3000); // Give user more time to read correct answer
+        studyModeLabel.textContent = 'Study Mode';
+        studyModeIcon.textContent = '👁️';
+        studyModeBtn.classList.remove('bg-indigo-600', 'border-indigo-500', 'hover:bg-indigo-500');
+        studyModeBtn.classList.add('bg-slate-800', 'border-slate-600', 'hover:bg-slate-700');
+        // Clear any individually revealed items
+        document.querySelectorAll('.def-text.revealed').forEach((el) => el.classList.remove('revealed'));
       }
     }
 
-    function nextCard() {
-      currentIndex++;
-      if (currentIndex >= currentDeck.length) {
-        loadDeck(); // Refresh deck based on updated progress
-      } else {
-        renderCard();
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderBuckets();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderBuckets();
+      searchInput.focus();
+    });
+
+    studyModeBtn.addEventListener('click', () => setStudyMode(!studyMode));
+    exitStudyBtn.addEventListener('click', () => setStudyMode(false));
+
+    printBtn.addEventListener('click', () => {
+      // Reset filters before printing so the full handout prints cleanly
+      if (activeBucket !== 'all' || searchQuery !== '') {
+        activeBucket = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderFilterPills();
+        renderBuckets();
       }
-    }
+      window.print();
+    });
+
+    // Initial render on page load
+    renderFilterPills();
+    renderBuckets();
   </script>
 </body>
 </html>
