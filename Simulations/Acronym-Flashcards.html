@@ -1,682 +1,633 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CompTIA A+ Core 1 (220-1201) — Acronym Bucket Handout</title>
-  <!-- Load Inter font for clean, legible typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    /* Print-specific rules to ensure a crisp, professional PDF handout */
-    @media print {
-      @page {
-        margin: 0.45in;
-        size: letter portrait;
-      }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .bucket-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        margin-bottom: 14px !important;
-      }
-      .triage-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      /* Ensure hidden study definitions are always revealed when printing */
-      .def-text {
-        filter: none !important;
-        opacity: 1 !important;
-        user-select: auto !important;
-      }
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CompTIA A+ (220-1201) Acronym Buckets Handout</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+  }
 
-    /* Smooth blur transition for Study Mode */
-    .study-hidden .def-text {
-      filter: blur(6px);
-      opacity: 0.35;
-      transition: filter 0.2s ease, opacity 0.2s ease;
-      cursor: pointer;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  }
+
+  header h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    max-width: 660px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .badge-count {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .search-wrap {
+    flex: 1 1 240px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 14px 10px 36px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-wrap input:focus {
+    border-color: var(--accent);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-study.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+    color: #fff;
+  }
+
+  .btn-print {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #fff;
+  }
+
+  .btn-print:hover {
+    background: #1e293b;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill:hover {
+    border-color: #94a3b8;
+    color: var(--text);
+  }
+
+  .pill.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #fff;
+  }
+
+  .tip-banner {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tip-banner strong { color: var(--text); }
+
+  /* Bucket Cards */
+  .bucket {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    break-inside: avoid;
+  }
+
+  .bucket-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bucket-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bucket-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bucket-header h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .bucket-header .sub {
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+
+  .bucket-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(255,255,255,0.8);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.1s;
+  }
+
+  tr:last-child { border-bottom: none; }
+  tr:hover { background: #f8fafc; }
+
+  td {
+    padding: 9px 18px;
+    vertical-align: top;
+  }
+
+  .col-acr {
+    width: 240px;
+    cursor: pointer;
+  }
+
+  .acr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .col-acr:hover .acr-badge {
+    border-color: #94a3b8;
+    background: #e2e8f0;
+  }
+
+  .full-name {
+    display: none;
+    margin-top: 4px;
+    font-size: 0.79rem;
+    color: #475569;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  body.show-full-names .full-name,
+  tr.reveal-name .full-name {
+    display: block;
+  }
+
+  .col-desc {
+    font-size: 0.92rem;
+    color: #1e293b;
+  }
+
+  /* Study Mode */
+  body.study-mode .col-desc {
+    filter: blur(6px);
+    user-select: none;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+
+  body.study-mode tr:hover .col-desc,
+  body.study-mode tr.unblur .col-desc {
+    filter: none;
+  }
+
+  /* Footer Cards */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    break-inside: avoid;
+  }
+
+  .info-card h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-card ol, .info-card ul {
+    padding-left: 18px;
+    font-size: 0.88rem;
+    color: #334155;
+  }
+
+  .info-card li {
+    margin-bottom: 7px;
+  }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    .col-acr { width: 130px; padding-right: 8px; }
+    td { padding: 9px 12px; }
+    .header-meta { align-items: flex-start; }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+      font-size: 10.5pt;
     }
-    .study-hidden .def-text.revealed,
-    .study-hidden .def-text:hover {
-      filter: none;
-      opacity: 1;
+    .toolbar, .tip-banner { display: none !important; }
+    header {
+      background: #0f172a !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      box-shadow: none;
+      padding: 16px 20px;
+      margin-bottom: 14px;
     }
-  </style>
+    .bucket {
+      box-shadow: none;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 14px;
+      page-break-inside: auto;
+    }
+    .bucket-header {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 10px 14px;
+      page-break-after: avoid;
+    }
+    tr { page-break-inside: avoid; }
+    td { padding: 6px 14px; }
+    body.study-mode .col-desc { filter: none !important; }
+    .bottom-grid { display: block; }
+    .info-card { margin-bottom: 12px; }
+  }
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
-
-  <!-- Sticky Instructor/Student Control Bar (Hidden in Print/PDF) -->
-  <div class="no-print sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-700 text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-      <!-- Search Input -->
-      <div class="relative flex-1 max-w-md">
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-        </svg>
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search acronym or keyword (e.g., RADIUS, port 22, fiber)..."
-          class="w-full pl-9 pr-8 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
-        />
-        <button
-          id="clearSearchBtn"
-          type="button"
-          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1"
-          aria-label="Clear search"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <button
-          id="studyModeBtn"
-          type="button"
-          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition cursor-pointer"
-        >
-          <span id="studyModeIcon">👁️</span>
-          <span id="studyModeLabel">Study Mode</span>
-        </button>
-
-        <button
-          id="printBtn"
-          type="button"
-          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6v-8z" />
-          </svg>
-          <span>Print / Save PDF</span>
-        </button>
-      </div>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>CompTIA A+ Core 1 (220-1201) — Acronym Buckets</h1>
+      <p>Don't burn energy memorizing every word verbatim. Learn which <strong>functional bucket</strong> each acronym lives in so you can spot the right answer—and eliminate wrong ones—in seconds.</p>
     </div>
+    <div class="header-meta">
+      <span class="badge-count" id="visibleCount">167 of 167 Acronyms</span>
+    </div>
+  </header>
 
-    <!-- Quick Bucket Filter Pills -->
-    <div id="filterPills" class="max-w-5xl mx-auto px-4 pb-3 flex items-center gap-1.5 overflow-x-auto">
-      <!-- Populated dynamically by JS -->
+  <div class="toolbar">
+    <div class="toolbar-top">
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search acronym, full name, or keyword (e.g., RADIUS, fiber, port 22)...">
+      </div>
+      <button class="btn" id="toggleNamesBtn" type="button" title="Reveal what each acronym stands for">
+        <span>&#128214;</span> Show Full Names
+      </button>
+      <button class="btn btn-study" id="toggleStudyBtn" type="button" title="Blur descriptions to quiz yourself">
+        <span>&#129504;</span> Study Mode
+      </button>
+      <button class="btn btn-print" id="printBtn" type="button">
+        <span>&#128424;</span> Print / Save PDF
+      </button>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-bucket="all">All 9 Buckets</button>
     </div>
   </div>
 
-  <!-- Main Printable Handout Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <div class="tip-banner">
+    <div><strong>Pro Tip:</strong> Full names are hidden by default to keep your focus on <em>what the tech does</em>. Click <strong>Show Full Names</strong> above—or click any individual acronym—to peek at the verbatim expansion.</div>
+  </div>
 
-    <!-- Handout Header Banner -->
-    <header class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg mb-6 border-t-4 border-amber-500">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold tracking-wider uppercase mb-2 border border-amber-500/30">
-            CompTIA A+ Core 1 (220-1201) • Exam Prep Handout
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Acronym "Bucket" Quick-Reference Guide
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base mt-1">
-            Master the exam by knowing <span class="text-white font-semibold">which bucket</span> an acronym belongs in—not memorizing every word verbatim.
-          </p>
-        </div>
-        <div class="shrink-0 bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3 text-left sm:text-right">
-          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Coverage</div>
-          <div class="text-xl font-extrabold text-amber-400">9 Buckets</div>
-          <div class="text-xs text-slate-300">Official 220-1201 List</div>
-        </div>
-      </div>
+  <div id="bucketsContainer"></div>
 
-      <!-- How to Use Callout -->
-      <div class="mt-5 bg-slate-800/80 border-l-4 border-amber-400 rounded-r-xl p-4 text-sm text-slate-200 leading-relaxed">
-        <strong class="text-amber-300">How to Use This Sheet:</strong> You do <strong>not</strong> need to memorize the exact word-for-word definition of every acronym to pass. Focus on knowing <strong>which bucket</strong> it belongs in and <strong>what job it does</strong>. On exam day, if a question asks about email security and you see <code class="bg-slate-700 px-1.5 py-0.5 rounded text-amber-200 font-semibold">NVMe</code> or <code class="bg-slate-700 px-1.5 py-0.5 rounded text-amber-200 font-semibold">HDMI</code> in the choices, you can eliminate them instantly because they belong in the wrong bucket.
-      </div>
-    </header>
+  <div class="empty-state" id="emptyState">
+    <h3>No matching acronyms found</h3>
+    <p>Try clearing your search or switching back to "All 9 Buckets."</p>
+  </div>
 
-    <!-- Study Mode Banner (Only visible when Study Mode is active) -->
-    <div id="studyBanner" class="no-print hidden mb-5 bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3">
-      <div>
-        <span class="font-bold">Study Mode Active:</span> Definitions are blurred. Hover over or tap any definition to reveal it and test your bucket recall!
-      </div>
-      <button id="exitStudyBtn" type="button" class="shrink-0 text-xs font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer">
-        Show All
-      </button>
+  <div class="bottom-grid">
+    <div class="info-card">
+      <h3>&#127919; 3-Step Exam-Day Triage</h3>
+      <ol>
+        <li><strong>Identify the Scenario's Bucket:</strong> Is the question asking about a cable, a drive, an email problem, or a login issue?</li>
+        <li><strong>Eliminate Wrong Buckets First:</strong> On CompTIA exams, 2 of the 4 choices usually belong to completely different buckets. Cross them out immediately.</li>
+        <li><strong>Compare the Final Two:</strong> Now you only need the key trigger word (e.g., <em>IMAP syncs</em> vs. <em>POP downloads</em>; <em>RJ11 phone</em> vs. <em>RJ45 Ethernet</em>).</li>
+      </ol>
     </div>
-
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 shadow-sm mb-6">
-      <p class="text-slate-600 font-semibold text-base">No matching acronyms found.</p>
-      <p class="text-slate-400 text-sm mt-1">Try a different keyword or click "All Buckets" above.</p>
+    <div class="info-card">
+      <h3>&#9888;&#65039; Watch Out: Quirks in CompTIA's Official PDF</h3>
+      <ul>
+        <li><strong>CAC:</strong> CompTIA's list prints <em>"Computer Calling-card Authorization,"</em> though military/veteran students know it as <strong>Common Access Card</strong>. Either way, put it in the smart-card / authentication bucket.</li>
+        <li><strong>XXS:</strong> Typo in CompTIA's PDF for <strong>XSS</strong> (Cross-Site Scripting)—malicious script injection on web pages.</li>
+        <li><strong>WISP:</strong> CompTIA's PDF prints <em>"Written Internet Service Provider,"</em> while the industry standard is <strong>Wireless ISP</strong> (rural directional wireless broadband).</li>
+      </ul>
     </div>
+  </div>
+</div>
 
-    <!-- Dynamic Buckets Container -->
-    <div id="bucketsContainer" class="space-y-5">
-      <!-- Rendered via JavaScript -->
-    </div>
+<script>
+  const BUCKETS = [{"id": "networking", "num": 1, "title": "Networking: Protocols, Addressing & Network Types", "subtitle": "Traffic, IP addresses, name resolution, and network boundaries", "color": "#2563eb", "bg": "#eff6ff", "items": [["APIPA", "Automatic Private Internet Protocol Addressing", "Automatic 169.254.x.x IP assigned when DHCP fails"], ["CNAME", "Canonical Name", "DNS record that points one domain name (alias) to another"], ["DHCP", "Dynamic Host Configuration Protocol", "Automatically hands out IP addresses on a network"], ["DNS", "Domain Name System", "Translates human domain names into IP addresses"], ["DSL", "Digital Subscriber Line", "Broadband internet delivered over standard phone lines"], ["FTP", "File Transfer Protocol", "Unencrypted file transfer protocol (ports 20/21)"], ["HTTP", "Hypertext Transfer Protocol", "Unencrypted web traffic (port 80)"], ["HTTPS", "Hypertext Transfer Protocol Secure", "Encrypted web traffic (port 443)"], ["IP", "Internet Protocol", "Logical address used to route packets across networks"], ["LAN", "Local Area Network", "Network inside a single building or campus"], ["MAC", "Media Access Control", "Permanent hardware (physical) address burned into a NIC"], ["MAN", "Metropolitan Area Network", "Network spanning a city or metro area"], ["NetBIOS", "Network Basic Input/Output System", "Legacy Windows name resolution on local networks"], ["NIC", "Network Interface Card", "Hardware port or chip that connects a device to a network"], ["NTP", "Network Time Protocol", "Synchronizes system clocks across a network"], ["ONT", "Optical Network Terminal", "Fiber-optic box that converts light signals to Ethernet"], ["PAN", "Personal Area Network", "Short-range network around one person (e.g., Bluetooth)"], ["PoE", "Power over Ethernet", "Delivers electrical power and data over the same Ethernet cable"], ["SAN", "Storage Area Network", "Dedicated high-speed network for shared block-level storage"], ["SOHO", "Small Office/Home Office", "Small business or home network setup"], ["TCP", "Transmission Control Protocol", "Connection-oriented, reliable transport protocol (3-way handshake)"], ["UDP", "User Datagram Protocol", "Connectionless, fast transport protocol (streaming, DNS, VoIP)"], ["UPnP", "Universal Plug and Play", "Lets network devices auto-discover and open ports (security risk)"], ["VLAN", "Virtual LAN (Local Area Network)", "Logically segments one physical switch into separate networks"], ["VoIP", "Voice over Internet Protocol", "Voice phone calls carried over an IP network"], ["VPN", "Virtual Private Network", "Encrypted tunnel for secure remote access over public networks"], ["WAN", "Wide Area Network", "Network spanning large geographic distances (e.g., the internet)"], ["WISP", "Written Internet Service Provider*", "Rural broadband via directional wireless antennas (*CompTIA PDF prints 'Written ISP'; industry uses Wireless ISP)"], ["WLAN", "Wireless LAN (Local Area Network)", "Local wireless network (Wi-Fi)"], ["WWAN", "Wireless Wide Area Network", "Wide-area wireless network (cellular 4G/5G)"]]}, {"id": "cables", "num": 2, "title": "Cables, Connectors & Physical Ports", "subtitle": "Plugging things in, video outputs, drive cables, and fiber tips", "color": "#0891b2", "bg": "#ecfeff", "items": [["DB-9", "Serial Communications D-Shell Connector, 9 pins", "Legacy 9-pin serial connector (console/modem links)"], ["DVI", "Digital Visual Interface", "Legacy video connector (supports digital and/or analog)"], ["eSATA", "External Serial Advanced Technology Attachment", "External port for connecting SATA hard drives"], ["HDMI", "High-definition Media Interface", "Standard digital cable carrying both audio and video"], ["KVM", "Keyboard-Video-Mouse", "Switch letting one keyboard, monitor, and mouse control multiple PCs"], ["LC", "Lucent Connector", "Small, square, push-pull fiber-optic connector"], ["mSATA", "Mini-serial Advanced Technology Attachment", "Compact internal SATA card interface (older laptops)"], ["PCI", "Peripheral Component Interconnect", "Legacy motherboard expansion slot"], ["PCIe", "Peripheral Component Interconnect Express", "Modern high-speed motherboard expansion slot (GPUs, NVMe)"], ["RJ11", "Registered Jack Function 11", "Smaller phone line connector (4/6-pin)"], ["RJ45", "Registered Jack Function 45", "Standard Ethernet network cable connector (8-pin)"], ["SATA", "Serial Advanced Technology Attachment", "Standard internal cable/interface for HDDs and 2.5\" SSDs"], ["SC", "Subscriber Connector", "Larger square, snap-in fiber-optic connector"], ["ST", "Straight Tip", "Round, twist-lock (bayonet) fiber-optic connector"], ["USB", "Universal Serial Bus", "Universal peripheral data and power connection standard"], ["VGA", "Video Graphics Array", "Legacy 15-pin blue analog video connector"]]}, {"id": "hardware", "num": 3, "title": "Core Hardware, Memory, CPU & Firmware", "subtitle": "Everything inside the case that boots, computes, and stays powered", "color": "#7c3aed", "bg": "#f5f3ff", "items": [["AMD", "Advanced Micro Devices, Inc.", "Major x86 CPU and GPU manufacturer"], ["ARM", "Advanced RISC (Reduced Instruction Set Computer) Machine", "Low-power CPU architecture used in phones, tablets, and modern laptops"], ["ATX", "Advanced Technology Extended", "Standard full-size desktop motherboard form factor"], ["BIOS", "Basic Input/Output System", "Legacy motherboard firmware that initializes hardware at boot"], ["CPU", "Central Processing Unit", "Main processor\u2014the 'brain' executing instructions"], ["DDR", "Double Data Rate", "Modern RAM technology (DDR4, DDR5) transferring data twice per clock cycle"], ["DIMM", "Dual In-line Memory Module", "Full-size desktop RAM stick"], ["ECC", "Error-correcting Code", "Server-grade RAM that detects and fixes single-bit memory errors"], ["ITX", "Information Technology eXtended", "Compact motherboard form factor (Mini-ITX)"], ["PC", "Personal Computer", "Standard desktop or laptop workstation"], ["POST", "Power-on Self-test", "Hardware diagnostic check run at boot before the OS loads"], ["RAM", "Random-access Memory", "Main volatile system memory for active programs and data"], ["SODIMM", "Small Outline Dual In-line Memory Module", "Smaller RAM stick designed for laptops and compact PCs"], ["TPM", "Trusted Platform Module", "Motherboard security chip storing encryption keys (Windows 11/BitLocker)"], ["UEFI", "Unified Extensible Firmware Interface", "Modern replacement for BIOS; supports Secure Boot and >2TB drives"], ["UPS", "Uninterruptible Power Supply", "Battery backup keeping systems running during a power outage"], ["VRAM", "Video Random-access Memory", "Dedicated high-speed memory on a graphics card"]]}, {"id": "storage", "num": 4, "title": "Storage, Drives & File Systems", "subtitle": "Saving data, partitioning disks, drive health, and backup rotation", "color": "#d97706", "bg": "#fffbeb", "items": [["APFS", "Apple File System", "Modern default file system for macOS and iOS"], ["EFS", "Encrypting File System", "Windows built-in file- and folder-level encryption"], ["exFAT", "Extended File Allocation Table", "Cross-platform file system for large USB drives/SD cards (>4GB files)"], ["FAT32", "32-bit File Allocation Table", "Legacy cross-platform file system with a 4GB max file size limit"], ["GFS", "Grandfather-Father-Son", "Backup rotation scheme (monthly, weekly, daily)"], ["GPT", "GUID Partition Table", "Modern partitioning style supporting drives over 2TB and 128 partitions"], ["GUID", "Globally Unique Identifier", "128-bit unique ID used by GPT to identify disk partitions"], ["HDD", "Hard Disk Drive", "Traditional mechanical drive with spinning magnetic platters"], ["IOPS", "Input/Output Operations Per Second", "Speed metric measuring storage read/write operations per second"], ["MBR", "Master Boot Record", "Legacy partitioning style limited to 2TB drives and 4 primary partitions"], ["NTFS", "New Technology File System", "Standard Windows file system supporting permissions and encryption"], ["NVMe", "Non-volatile Memory Express", "Ultra-fast flash storage protocol running over PCIe lanes"], ["RAID", "Redundant Array of Independent Disks", "Combines multiple drives for redundancy, speed, or both"], ["ReFS", "Resilient File System", "Modern Windows file system designed for data integrity and huge volumes"], ["S.M.A.R.T", "Self-monitoring Analysis and Reporting Technology", "Built-in drive health monitoring that warns of impending failure"], ["SAS", "Serial Attached SCSI", "High-speed, enterprise-grade server drive interface"], ["SCSI", "Small Computer System Interface", "Legacy enterprise standard for connecting drives and peripherals"], ["SSD", "Solid-state Drive", "Fast, shock-resistant flash memory drive with no moving parts"], ["XFS", "Extended File System", "High-performance 64-bit journaling file system used in Linux"]]}, {"id": "mobile", "num": 5, "title": "Displays, Printers & Mobile/Wireless", "subtitle": "Screens, phones, short-range taps, and multifunction printers", "color": "#db2777", "bg": "#fdf2f8", "items": [["ADF", "Automatic Document Feeder", "Pulls multi-page stacks into a scanner or multifunction printer"], ["BYOD", "Bring Your Own Device", "Policy letting employees use personal phones or laptops for work"], ["GPS", "Global Positioning System", "Satellite-based navigation and location tracking"], ["IoT", "Internet of Things", "Smart connected devices (thermostats, cameras, sensors)"], ["IPS", "In-plane Switching", "LCD panel type known for best color accuracy and viewing angles"], ["LCD", "Liquid Crystal Display", "Umbrella term for flat-panel screens using liquid crystals and a backlight"], ["LED", "Light-emitting Diode", "Energy-efficient backlight technology used in modern LCD displays"], ["MDM", "Mobile Device Management", "Centralized tool to manage, lock, enforce policy, and wipe mobile devices"], ["NFC", "Near-field Communication", "Ultra-short-range wireless (inches) used for tap-to-pay and pairing"], ["OLED", "Organic Light-emitting Diode", "Self-lit pixel display with true blacks and no separate backlight"], ["RFID", "Radio-frequency Identification", "Wireless tags used for badge access and inventory tracking"], ["SIM", "Subscriber Identity Module", "Carrier chip identifying a mobile subscriber on a cellular network"], ["SMS", "Short Message Service", "Standard cellular text messaging"], ["SSID", "Service Set Identifier", "The broadcasted name of a Wi-Fi network"], ["TN", "Twisted Nematic", "Budget LCD panel with fast response times but narrow viewing angles"], ["VA", "Vertical Alignment", "LCD panel offering high contrast ratios between TN and IPS"]]}, {"id": "email", "num": 6, "title": "Email, File Sharing & Remote Access", "subtitle": "Moving messages, sharing folders, and controlling screens from afar", "color": "#059669", "bg": "#ecfdf5", "items": [["BEC", "Business Email Compromise", "Attack impersonating an exec or vendor to steal money or data"], ["CIFS", "Common Internet File System", "Legacy dialect of SMB used for Windows network file sharing"], ["DKIM", "DomainKeys Identified Mail", "Cryptographically signs outgoing email to prove it wasn't tampered with"], ["DMARC", "Domain-based Message Authentication, Reporting, and Conformance", "Tells receiving servers how to handle emails that fail SPF or DKIM"], ["IMAP", "Internet Mail Access Protocol", "Syncs email across multiple devices while leaving copies on the server"], ["MX", "Mail Exchange", "DNS record that directs incoming email to the right mail server"], ["POP", "Post Office Protocol", "Downloads email to one device and typically deletes it from the server"], ["RDP", "Remote Desktop Protocol", "Windows-native graphical remote desktop connection (port 3389)"], ["SMB", "Server Message Block", "Windows network file and printer sharing protocol (port 445)"], ["SMTP", "Simple Mail Transfer Protocol", "Protocol used to send and relay outgoing email (port 25/587)"], ["SPF", "Sender Policy Framework", "DNS record listing which mail servers are authorized to send for a domain"], ["SSH", "Secure Shell", "Encrypted command-line remote access protocol (port 22)"], ["VNC", "Virtual Network Computer", "Cross-platform graphical remote desktop tool"], ["WinRM", "Windows Remote Management", "Runs PowerShell and management commands remotely on Windows"]]}, {"id": "security", "num": 7, "title": "Security, Identity & Access Management", "subtitle": "The 'Who Are You?' bucket\u2014authentication, encryption, attacks & defense", "color": "#dc2626", "bg": "#fef2f2", "items": [["AAA", "Authentication, Authorization, and Accounting", "Core access control framework (who you are, what you can do, what you did)"], ["AAAA", "Authentication, Authorization, Accounting, and Auditing", "AAA framework with formal compliance auditing added"], ["ACL", "Access Control List", "List of rules deciding which users or traffic are allowed or denied"], ["AES", "Advanced Encryption Standard", "Modern, strong symmetric encryption standard"], ["CAC", "Computer Calling-card Authorization*", "Smart card for physical/logical ID (*CompTIA PDF wording; military knows it as Common Access Card)"], ["DDoS", "Distributed Denial of Service", "Flooding a target from many compromised machines to take it offline"], ["DLP", "Data Loss Prevention", "Tools/policies that stop sensitive data from leaving the network"], ["DoS", "Denial of Service", "Single-source attack overwhelming a system to make it unavailable"], ["DRM", "Digital Rights Management", "Tech that prevents unauthorized copying of media or software"], ["EDR", "Endpoint Detection and Response", "Monitors individual laptops/servers to detect and isolate threats"], ["FRT", "Facial Recognition Technology", "Biometric authentication using facial features"], ["HSM", "Hardware Security Module", "Dedicated tamper-resistant appliance storing cryptographic keys"], ["IAM", "Identity and Access Management", "Policies and tools managing user identities and permissions"], ["LDAP", "Lightweight Directory Access Protocol", "Protocol used to query directory services like Active Directory"], ["MDR", "Managed Detection and Response", "Outsourced 24/7 threat monitoring and incident response service"], ["MFA", "Multifactor Authentication", "Requires two or more different factor types to log in"], ["OTP", "One-time Password (or Passcode)", "Single-use login code that expires after use"], ["PAM", "Privileged Access Management", "Secures, monitors, and restricts high-level admin accounts"], ["PII", "Personally Identifiable Information", "Sensitive personal data (SSN, DOB, address) that can ID a person"], ["PIN", "Personal Identification Number", "Short numeric code used as a 'something you know' factor"], ["PIV", "Personal Identity Verification", "Federal smart card standard for employee/contractor access"], ["PUP", "Potentially Unwanted Program", "Adware, toolbars, or bloatware bundled with free downloads"], ["RADIUS", "Remote Authentication Dial-in User Server", "Centralized network authentication server (common for Wi-Fi/VPN)"], ["RSR", "Rapid Security Response", "Fast, out-of-band Apple security patches between full OS updates"], ["SAML", "Security Assertions Markup Language", "XML-based protocol powering enterprise Single Sign-On"], ["SSO", "Single Sign-on", "Log in once to access multiple connected applications"], ["TACACS", "Terminal Access Controller Access-control System", "Centralized authentication server often used for routers and switches"], ["TKIP", "Temporal Key Integrity Protocol", "Legacy, weak Wi-Fi encryption (replaced by AES)"], ["TOTP", "Time-based One-time Password", "6-digit authenticator app code that refreshes every 30 seconds"], ["UAC", "User Account Control", "Windows prompt asking for admin approval before system changes"], ["UTM", "Unified Threat Management", "All-in-one security appliance (firewall, IDS/IPS, web filter, AV)"], ["WPA", "Wi-Fi Protected Access", "Wireless security protocol family (WPA2/WPA3)"], ["XDR", "Extended Detection and Response", "Cross-layer threat detection across endpoints, network, email, and cloud"], ["XXS", "Cross-site Scripting*", "Injecting malicious scripts into web pages (*typo in CompTIA's PDF; standard acronym is XSS)"]]}, {"id": "cloud", "num": 8, "title": "Cloud, Virtualization & OS Management", "subtitle": "Cloud tiers, virtual desktops, databases, and admin consoles", "color": "#4f46e5", "bg": "#eef2ff", "items": [["BSOD", "Blue Screen of Death", "Critical Windows kernel or hardware crash screen"], ["CMDB", "Configuration Management Database", "Tracks IT assets, versions, and how systems depend on each other"], ["IaaS", "Infrastructure as a Service", "Renting virtualized hardware/VMs and networks in the cloud"], ["MMC", "Microsoft Management Console", "Windows framework hosting admin snap-ins (Disk Mgmt, Device Mgr)"], ["OS", "Operating System", "Core system software managing hardware and apps (Windows, macOS, Linux)"], ["PaaS", "Platform as a Service", "Cloud environment giving developers tools to build apps without managing OS"], ["RMM", "Remote Monitoring and Management", "MSP tool to patch, monitor, and support client computer fleets"], ["SaaS", "Software as a Service", "Ready-to-use cloud apps accessed in a browser (Microsoft 365, Gmail)"], ["SCADA", "Supervisory Control and Data Acquisition", "Industrial control systems (power grids, water plants, factories)"], ["SPICE", "Software Process Improvement and Capability Determination", "Software quality/process framework (also a virtual desktop protocol)"], ["SQL", "Structured Query Language", "Language used to query and manage relational databases"], ["VDI", "Virtual Desktop Infrastructure", "Hosting user desktop environments on a central server"]]}, {"id": "business", "num": 9, "title": "Business, Compliance, Safety & Documentation", "subtitle": "Legal agreements, safety sheets, lifecycles, and standard procedures", "color": "#475569", "bg": "#f8fafc", "items": [["EOL", "End-of-life", "Point when a vendor stops supporting or patching a product"], ["ESD", "Electrostatic Discharge", "Static electricity shock that can fry internal PC components"], ["EULA", "End-user License Agreement", "Legal contract defining how software may be used"], ["ISO", "International Organization for Standardization", "Global standards body (also a common disc image file format)"], ["MNDA", "Mutual Nondisclosure Agreement", "Two-way confidentiality agreement protecting both parties"], ["MSDS", "Material Safety Data Sheet", "Safety document (now SDS) for handling/disposing of hazardous materials"], ["NDA", "Non-disclosure Agreement", "One-way confidentiality contract protecting sensitive info"], ["SLA", "Service-level Agreement", "Contract guaranteeing uptime, response times, and support metrics"], ["SOP", "Standard Operating Procedure", "Step-by-step instructions for completing routine tasks consistently"]]}];
 
-    <!-- Exam-Day Triage Strategy Box -->
-    <section class="triage-card mt-8 bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-700">
-      <div class="flex items-center gap-2.5 mb-4">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm">
-          3
-        </span>
-        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
-          Exam-Day Triage: The 3-Step Acronym Strategy
-        </h2>
+  const container = document.getElementById('bucketsContainer');
+  const filterPills = document.getElementById('filterPills');
+  const searchInput = document.getElementById('searchInput');
+  const toggleNamesBtn = document.getElementById('toggleNamesBtn');
+  const toggleStudyBtn = document.getElementById('toggleStudyBtn');
+  const printBtn = document.getElementById('printBtn');
+  const visibleCount = document.getElementById('visibleCount');
+  const emptyState = document.getElementById('emptyState');
+
+  const totalCount = BUCKETS.reduce((acc, b) => acc + b.items.length, 0);
+  let activeBucket = 'all';
+
+  // Build filter pills
+  BUCKETS.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.dataset.bucket = b.id;
+    btn.textContent = `${b.num}. ${b.title.split(':')[0].split(',')[0]}`;
+    filterPills.appendChild(btn);
+  });
+
+  // Build bucket tables
+  BUCKETS.forEach(b => {
+    const section = document.createElement('section');
+    section.className = 'bucket';
+    section.dataset.bucket = b.id;
+
+    const rowsHtml = b.items.map(([acr, full, desc]) => `
+      <tr data-search="${(acr + ' ' + full + ' ' + desc).toLowerCase().replace(/"/g, '&quot;')}">
+        <td class="col-acr" title="Click to toggle full name">
+          <span class="acr-badge">${acr}</span>
+          <div class="full-name">${full}</div>
+        </td>
+        <td class="col-desc">${desc}</td>
+      </tr>
+    `).join('');
+
+    section.innerHTML = `
+      <div class="bucket-header" style="background: ${b.bg};">
+        <div class="bucket-title-wrap">
+          <div class="bucket-num" style="background: ${b.color};">${b.num}</div>
+          <div>
+            <h2>${b.title}</h2>
+            <div class="sub">${b.subtitle}</div>
+          </div>
+        </div>
+        <span class="bucket-count">${b.items.length} terms</span>
       </div>
+      <table><tbody>${rowsHtml}</tbody></table>
+    `;
+    container.appendChild(section);
+  });
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
-          <div class="text-amber-400 font-extrabold text-xs uppercase tracking-wider mb-1">Step 1 • Locate</div>
-          <h3 class="font-bold text-white text-sm mb-1.5">Identify the Scenario's Bucket</h3>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Read the <em>last sentence</em> of the CompTIA question first. Is it asking about a network issue, a storage drive, email, or security?
-          </p>
-        </div>
-
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
-          <div class="text-amber-400 font-extrabold text-xs uppercase tracking-wider mb-1">Step 2 • Eliminate</div>
-          <h3 class="font-bold text-white text-sm mb-1.5">Cut Wrong-Bucket Distractors</h3>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Cross out every answer choice that belongs to a different bucket. This usually narrows a 4-option question down to a 50/50 shot immediately.
-          </p>
-        </div>
-
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4">
-          <div class="text-amber-400 font-extrabold text-xs uppercase tracking-wider mb-1">Step 3 • Match</div>
-          <h3 class="font-bold text-white text-sm mb-1.5">Match the Job, Not the Letters</h3>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Between the final two choices, ask yourself <em>what job</em> each acronym performs in the real world—don't get stuck trying to spell it out.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="mt-6 text-center text-xs text-slate-500 pb-4">
-      CompTIA A+ Core 1 (220-1201) Student Study Reference • Based on Official CompTIA 220-1201 Objectives (v2.0)
-    </footer>
-  </main>
-
-  <script>
-    /**
-     * Complete structured dataset of all 9 CompTIA A+ 220-1201 acronym buckets.
-     * Color accents are chosen for high legibility on both screens and printed pages.
-     */
-    const BUCKETS = [
-      {
-        id: 'networking',
-        num: 1,
-        shortName: 'Networking',
-        title: 'Networking — Protocols, Addressing & Network Types',
-        triggers: 'IP address, traffic, ports, routing, internet connection, network size',
-        accentBg: 'bg-blue-700',
-        badgeBg: 'bg-blue-50 text-blue-800 border-blue-200',
-        items: [
-          ['APIPA', 'Automatic 169.254.x.x IP assigned when DHCP fails'],
-          ['CNAME', 'DNS record pointing one domain name (alias) to another'],
-          ['DHCP', 'Automatically assigns IP addresses to devices on a network'],
-          ['DNS', 'Translates domain names (e.g., google.com) into IP addresses'],
-          ['DSL', 'Broadband internet delivered over standard copper phone lines'],
-          ['FTP', 'Unencrypted file transfer protocol (ports 20/21)'],
-          ['HTTP / HTTPS', 'Web traffic (port 80) / Encrypted web traffic (port 443)'],
-          ['IP', 'Logical address used to route data across networks'],
-          ['LAN / MAN / WAN', 'Network sizes: Local (building), Metropolitan (city), Wide (global)'],
-          ['MAC', 'Permanent physical hardware address burned into a NIC'],
-          ['NetBIOS', 'Legacy Windows name resolution on local networks'],
-          ['NIC', 'Network Interface Card (physical port/chip for connecting to a network)'],
-          ['NTP', 'Synchronizes system clocks across a network'],
-          ['ONT', 'Fiber-optic box converting light signals to Ethernet at the premises'],
-          ['PAN', 'Personal Area Network (very short range, e.g., Bluetooth)'],
-          ['PoE', 'Delivers both electrical power and data over one Ethernet cable'],
-          ['SAN', 'Dedicated high-speed network for shared block-level storage'],
-          ['SOHO', 'Small Office / Home Office network environment'],
-          ['TCP / UDP', 'Reliable, connection-oriented transport vs. fast, connectionless transport'],
-          ['UPnP', 'Lets devices auto-discover and open router ports (common security risk)'],
-          ['VLAN', 'Logically separates one physical switch into multiple isolated networks'],
-          ['VoIP', 'Voice phone calls transmitted over an IP network'],
-          ['VPN', 'Encrypted tunnel for secure remote access over public networks'],
-          ['WISP', 'Wireless ISP (often rural broadband using directional antennas)'],
-          ['WLAN / WWAN', 'Wireless Local Area Network (Wi-Fi) / Wireless Wide Area Network (cellular)'],
-        ],
-      },
-      {
-        id: 'cables',
-        num: 2,
-        shortName: 'Cables & Ports',
-        title: 'Cables, Connectors & Physical Ports',
-        triggers: 'Plugging in, adapters, video outputs, fiber ends, expansion slots',
-        accentBg: 'bg-cyan-700',
-        badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200',
-        items: [
-          ['DB-9', '9-pin serial connector (legacy console and modem connections)'],
-          ['DVI / HDMI / VGA', 'Video cables: Digital/Analog (DVI), Audio+Video (HDMI), Legacy Analog (VGA)'],
-          ['eSATA / mSATA / SATA', 'Drive cables/interfaces: External, Mini (older laptops), Standard internal'],
-          ['KVM', 'Switch allowing one Keyboard, Video monitor, and Mouse to control multiple PCs'],
-          ['LC / SC / ST', 'Fiber-optic tips: Lucent (small/square), Subscriber (square), Straight Tip (twist-on)'],
-          ['PCI / PCIe', 'Motherboard expansion slots (PCI is legacy; PCIe is modern high-speed)'],
-          ['RJ11 / RJ45', 'Phone connector (smaller, 4/6-pin) vs. Ethernet connector (larger, 8-pin)'],
-          ['USB', 'Universal peripheral, data, and power connection standard'],
-        ],
-      },
-      {
-        id: 'hardware',
-        num: 3,
-        shortName: 'Core Hardware',
-        title: 'Core Hardware, Memory, CPU & Firmware',
-        triggers: 'Inside the case, booting up, motherboard, RAM, power',
-        accentBg: 'bg-emerald-700',
-        badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-        items: [
-          ['AMD', 'Major x86 CPU and graphics processor manufacturer'],
-          ['ARM', 'Low-power CPU architecture used in phones, tablets, and modern laptops'],
-          ['ATX / ITX', 'Motherboard form factors (standard full-size vs. compact mini-ITX)'],
-          ['BIOS / UEFI', 'Motherboard firmware that initializes hardware (UEFI is modern, supports Secure Boot)'],
-          ['CPU', 'Central processor — executes system instructions'],
-          ['DDR / RAM', 'Main volatile system memory (Double Data Rate)'],
-          ['DIMM / SODIMM', 'Physical RAM sticks: Desktop size vs. Laptop (Small Outline) size'],
-          ['ECC', 'Server-grade RAM that detects and corrects memory errors'],
-          ['PC', 'Personal Computer'],
-          ['POST', 'Power-On Self-Test — hardware check run at boot before the OS loads'],
-          ['TPM', 'Motherboard security chip storing encryption keys (used by BitLocker / Win 11)'],
-          ['UPS', 'Battery backup that keeps equipment running during a power outage'],
-          ['VRAM', 'Dedicated high-speed memory built onto a graphics card'],
-        ],
-      },
-      {
-        id: 'storage',
-        num: 4,
-        shortName: 'Storage & Drives',
-        title: 'Storage, Drives & File Systems',
-        triggers: 'Hard drives, formatting, partitions, backups, disk health',
-        accentBg: 'bg-amber-700',
-        badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
-        items: [
-          ['APFS / exFAT / FAT32 / NTFS / ReFS / XFS', 'File systems: Apple (APFS), Cross-platform USB (exFAT/FAT32), Windows standard (NTFS), Resilient Windows (ReFS), Linux (XFS)'],
-          ['EFS', 'Windows built-in file- and folder-level encryption'],
-          ['GFS', 'Grandfather-Father-Son — backup rotation scheme (daily/weekly/monthly)'],
-          ['GPT / GUID / MBR', 'Partition styles: Modern large-drive table (GPT using GUID) vs. Legacy 2TB limit (MBR)'],
-          ['HDD / SSD / NVMe', 'Spinning magnetic drive vs. Flash drive vs. Ultra-fast PCIe flash protocol'],
-          ['IOPS', 'Storage speed metric measuring read/write operations per second'],
-          ['RAID', 'Combines multiple drives for redundancy, performance, or both'],
-          ['SAS / SCSI', 'Enterprise drive interfaces (Serial Attached SCSI / legacy parallel SCSI)'],
-          ['S.M.A.R.T', 'Built-in drive self-monitoring that warns of impending hardware failure'],
-        ],
-      },
-      {
-        id: 'displays',
-        num: 5,
-        shortName: 'Displays & Mobile',
-        title: 'Displays, Printers & Mobile/Wireless',
-        triggers: 'Monitors, screens, smartphones, Wi-Fi names, copiers',
-        accentBg: 'bg-purple-700',
-        badgeBg: 'bg-purple-50 text-purple-800 border-purple-200',
-        items: [
-          ['ADF', 'Automatic Document Feeder — pulls multi-page stacks into a scanner/printer'],
-          ['BYOD', 'Policy allowing employees to use personal phones/laptops for work'],
-          ['GPS', 'Satellite-based location tracking'],
-          ['IoT', 'Internet of Things — smart connected devices (cameras, thermostats, sensors)'],
-          ['IPS / LCD / LED / OLED / TN / VA', 'Display tech: LCD (umbrella), LED (backlight), OLED (self-lit/deep blacks), IPS (best color/angles), TN (fast/cheap), VA (high contrast)'],
-          ['MDM', 'Centralized tool to manage, lock, and remotely wipe company mobile devices'],
-          ['NFC / RFID', 'Short-range wireless: Tap-to-pay (inches) vs. Badge/inventory tracking'],
-          ['SIM', 'Carrier chip identifying a mobile subscriber on a cellular network'],
-          ['SMS', 'Standard cellular text messaging'],
-          ['SSID', 'The broadcasted name of a Wi-Fi network'],
-        ],
-      },
-      {
-        id: 'email',
-        num: 6,
-        shortName: 'Email & Remote',
-        title: 'Email, File Sharing & Remote Access',
-        triggers: 'Sending/receiving mail, shared folders, remoting into a machine',
-        accentBg: 'bg-indigo-700',
-        badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-        items: [
-          ['BEC', 'Business Email Compromise — impersonating an exec/vendor to steal funds or data'],
-          ['CIFS / SMB', 'Windows network file and printer sharing protocols'],
-          ['DKIM / DMARC / SPF', 'Email authentication trio used to stop spoofing and phishing'],
-          ['IMAP / POP / SMTP', 'Email protocols: Sync across devices (IMAP), Download & delete (POP), Send (SMTP)'],
-          ['MX', 'DNS record that directs incoming email to the correct mail server'],
-          ['RDP / VNC', 'Graphical remote desktop tools (Windows native vs. cross-platform)'],
-          ['SSH', 'Encrypted command-line remote access (port 22)'],
-          ['WinRM', 'Windows Remote Management — runs PowerShell/admin commands remotely'],
-        ],
-      },
-      {
-        id: 'security',
-        num: 7,
-        shortName: 'Security & IAM',
-        title: 'Security, Identity & Access Management',
-        triggers: 'Logins, passwords, encryption, malware, attacks, firewalls',
-        accentBg: 'bg-rose-700',
-        badgeBg: 'bg-rose-50 text-rose-800 border-rose-200',
-        note: 'Heads-Up on CompTIA\'s Official PDF: CompTIA lists CAC as "Calling-card Authorization Computer" (though in the military/federal world it\'s Common Access Card) and has a typo listing XSS as XXS. Know the concept regardless of the typo!',
-        items: [
-          ['AAA / AAAA', 'Access control framework: Authentication, Authorization, Accounting (+ Auditing)'],
-          ['ACL', 'Access Control List — rules defining who or what is allowed/denied'],
-          ['AES', 'Modern, strong symmetric encryption standard'],
-          ['CAC / PIV', 'Smart cards used for physical and logical ID verification*'],
-          ['DDoS / DoS', 'Attacks flooding a target to knock it offline (Distributed = many sources)'],
-          ['DLP', 'Data Loss Prevention — stops sensitive data from leaving the organization'],
-          ['DRM', 'Digital Rights Management — prevents unauthorized copying of media/software'],
-          ['EDR / MDR / XDR', 'Threat detection tiers: Endpoint, Managed (outsourced), Extended (cross-layer)'],
-          ['FRT', 'Facial Recognition Technology (biometric login)'],
-          ['HSM', 'Dedicated hardware appliance that generates and protects encryption keys'],
-          ['IAM / PAM', 'Managing user identities/access vs. locking down privileged admin accounts'],
-          ['LDAP', 'Protocol used to query directory services like Active Directory'],
-          ['MFA / OTP / PIN / TOTP', 'Multi-factor login, One-Time Passcodes, Personal ID Numbers, Time-based codes'],
-          ['PII', 'Personally Identifiable Information (SSN, DOB, home address)'],
-          ['PUP', 'Potentially Unwanted Program (adware/bloatware bundled with downloads)'],
-          ['RADIUS / TACACS', 'Centralized network authentication servers (Wi-Fi/VPN vs. network gear)'],
-          ['RSR', 'Rapid Security Response — fast out-of-band security patches (Apple)'],
-          ['SAML / SSO', 'Log in once to access multiple apps (SAML is the protocol behind enterprise SSO)'],
-          ['TKIP / WPA', 'Wi-Fi security: Legacy/weak encryption (TKIP) vs. Wi-Fi Protected Access'],
-          ['UAC', 'Windows pop-up requiring admin approval before making system changes'],
-          ['UTM', 'Unified Threat Management — all-in-one firewall and security appliance'],
-          ['XSS (XXS)', 'Cross-Site Scripting — injecting malicious scripts into web pages*'],
-        ],
-      },
-      {
-        id: 'cloud',
-        num: 8,
-        shortName: 'Cloud & OS',
-        title: 'Cloud, Virtualization & OS Management',
-        triggers: 'Cloud services, virtual machines, crashes, admin tools',
-        accentBg: 'bg-sky-700',
-        badgeBg: 'bg-sky-50 text-sky-800 border-sky-200',
-        items: [
-          ['BSOD', 'Blue Screen of Death — critical Windows kernel or hardware crash'],
-          ['CMDB', 'Configuration Management Database — tracks IT assets and relationships'],
-          ['IaaS / PaaS / SaaS', 'Cloud tiers: Infrastructure (VMs), Platform (dev tools), Software (ready apps)'],
-          ['MMC', 'Microsoft Management Console — hosts Windows administrative snap-ins'],
-          ['OS', 'Operating System (Windows, macOS, Linux)'],
-          ['RMM', 'Remote Monitoring and Management — MSP tool to patch and monitor fleets'],
-          ['SCADA', 'Industrial control systems (power grids, water plants, manufacturing)'],
-          ['SPICE', 'Process improvement model (also a virtual desktop display protocol)'],
-          ['SQL', 'Language used to query and manage relational databases'],
-          ['VDI', 'Virtual Desktop Infrastructure — hosting user desktops on a central server'],
-        ],
-      },
-      {
-        id: 'business',
-        num: 9,
-        shortName: 'Business & Safety',
-        title: 'Business, Compliance, Safety & Documentation',
-        triggers: 'Contracts, legal forms, safety, lifecycle, procedures',
-        accentBg: 'bg-slate-700',
-        badgeBg: 'bg-slate-100 text-slate-800 border-slate-300',
-        items: [
-          ['EOL', 'End-of-Life — vendor stops supporting or patching a product'],
-          ['ESD', 'Electrostatic Discharge — static shock that damages internal components'],
-          ['EULA', 'End-User License Agreement — software terms of use'],
-          ['ISO', 'International standards organization (also a disc image file format)'],
-          ['MNDA / NDA', 'Mutual vs. one-way Non-Disclosure Agreement (confidentiality contract)'],
-          ['MSDS', 'Material Safety Data Sheet (now SDS) — handling/disposal of hazardous materials'],
-          ['SLA', 'Service-Level Agreement — contractual uptime and response-time guarantees'],
-          ['SOP', 'Standard Operating Procedure — step-by-step instructions for routine tasks'],
-        ],
-      },
-    ];
-
-    // Application state
-    let activeBucket = 'all';
-    let searchQuery = '';
-    let studyMode = false;
-
-    // DOM elements
-    const bucketsContainer = document.getElementById('bucketsContainer');
-    const filterPills = document.getElementById('filterPills');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const emptyState = document.getElementById('emptyState');
-    const studyModeBtn = document.getElementById('studyModeBtn');
-    const studyModeLabel = document.getElementById('studyModeLabel');
-    const studyModeIcon = document.getElementById('studyModeIcon');
-    const studyBanner = document.getElementById('studyBanner');
-    const exitStudyBtn = document.getElementById('exitStudyBtn');
-    const printBtn = document.getElementById('printBtn');
-
-    /**
-     * Escapes HTML special characters to prevent injection when rendering strings.
-     */
-    function escapeHtml(text) {
-      return text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+  // Click individual acronym to peek full name; click desc in study mode to unblur
+  container.addEventListener('click', (e) => {
+    const acrCell = e.target.closest('.col-acr');
+    if (acrCell) {
+      acrCell.closest('tr').classList.toggle('reveal-name');
+      return;
     }
-
-    /**
-     * Renders the horizontal bucket filter pills in the top navigation bar.
-     */
-    function renderFilterPills() {
-      const pills = [
-        { id: 'all', label: 'All Buckets' },
-        ...BUCKETS.map((b) => ({ id: b.id, label: `${b.num}. ${b.shortName}` })),
-      ];
-
-      filterPills.innerHTML = pills
-        .map((pill) => {
-          const isActive = activeBucket === pill.id;
-          const classes = isActive
-            ? 'bg-amber-500 text-slate-950 font-bold border-amber-400'
-            : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border-slate-700 font-medium';
-          return `
-            <button
-              type="button"
-              data-bucket="${pill.id}"
-              class="pill-btn shrink-0 px-3 py-1 rounded-full text-xs border transition cursor-pointer ${classes}"
-            >
-              ${escapeHtml(pill.label)}
-            </button>
-          `;
-        })
-        .join('');
-
-      // Attach click handlers to pills
-      filterPills.querySelectorAll('.pill-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeBucket = btn.dataset.bucket;
-          renderFilterPills();
-          renderBuckets();
-        });
-      });
+    const descCell = e.target.closest('.col-desc');
+    if (descCell && document.body.classList.contains('study-mode')) {
+      descCell.closest('tr').classList.toggle('unblur');
     }
+  });
 
-    /**
-     * Renders the filtered list of acronym buckets and tables.
-     */
-    function renderBuckets() {
-      const q = searchQuery.trim().toLowerCase();
-      let visibleCount = 0;
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    let shown = 0;
 
-      const html = BUCKETS.map((bucket) => {
-        if (activeBucket !== 'all' && bucket.id !== activeBucket) {
-          return '';
-        }
-
-        // Filter items if search query is present
-        const filteredItems = bucket.items.filter(([acronym, desc]) => {
-          if (!q) return true;
-          return (
-            acronym.toLowerCase().includes(q) ||
-            desc.toLowerCase().includes(q) ||
-            bucket.title.toLowerCase().includes(q) ||
-            bucket.triggers.toLowerCase().includes(q)
-          );
-        });
-
-        if (filteredItems.length === 0) {
-          return '';
-        }
-
-        visibleCount++;
-
-        const rowsHtml = filteredItems
-          .map(
-            ([acronym, desc], idx) => `
-              <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'} border-t border-slate-200/80">
-                <td class="py-2.5 px-3 sm:px-4 align-top w-1/3 sm:w-2/5">
-                  <span class="inline-block font-bold text-slate-900 text-xs sm:text-sm tracking-tight">
-                    ${escapeHtml(acronym)}
-                  </span>
-                </td>
-                <td class="py-2.5 px-3 sm:px-4 align-top text-xs sm:text-sm text-slate-700 leading-snug">
-                  <span class="def-text inline-block" title="Tap to reveal/hide in Study Mode">
-                    ${escapeHtml(desc)}
-                  </span>
-                </td>
-              </tr>
-            `
-          )
-          .join('');
-
-        const noteHtml = bucket.note
-          ? `
-            <div class="px-4 py-2.5 bg-amber-50 border-t border-amber-200 text-xs text-amber-950 leading-relaxed">
-              <span class="font-bold">⚠️ Note:</span> ${escapeHtml(bucket.note)}
-            </div>
-          `
-          : '';
-
-        return `
-          <section class="bucket-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <!-- Bucket Header -->
-            <div class="${bucket.accentBg} text-white px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <div class="flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/20 text-white font-extrabold text-xs shrink-0">
-                  ${bucket.num}
-                </span>
-                <h2 class="font-bold text-sm sm:text-base tracking-tight">
-                  ${escapeHtml(bucket.title)}
-                </h2>
-              </div>
-              <span class="text-xs text-white/85 font-medium pl-8 sm:pl-0">
-                ${filteredItems.length} ${filteredItems.length === 1 ? 'entry' : 'entries'}
-              </span>
-            </div>
-
-            <!-- Trigger Words Bar -->
-            <div class="px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200 text-xs text-slate-600 flex items-start gap-1.5">
-              <span class="font-bold text-slate-700 shrink-0">Trigger words:</span>
-              <span class="italic">${escapeHtml(bucket.triggers)}</span>
-            </div>
-
-            <!-- Acronym Table -->
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-100/70 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
-                    <th class="py-2 px-3 sm:px-4">Acronym</th>
-                    <th class="py-2 px-3 sm:px-4">What It Does / Exam Trigger</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${rowsHtml}
-                </tbody>
-              </table>
-            </div>
-
-            ${noteHtml}
-          </section>
-        `;
-      }).join('');
-
-      bucketsContainer.innerHTML = html;
-      emptyState.classList.toggle('hidden', visibleCount > 0);
-
-      // Enable tap-to-reveal on individual definitions when in Study Mode
-      bucketsContainer.querySelectorAll('.def-text').forEach((el) => {
-        el.addEventListener('click', () => {
-          if (studyMode) {
-            el.classList.toggle('revealed');
-          }
-        });
-      });
-    }
-
-    /**
-     * Toggles Study Mode (blurring definitions for self-quizzing).
-     */
-    function setStudyMode(enabled) {
-      studyMode = enabled;
-      document.body.classList.toggle('study-hidden', studyMode);
-      studyBanner.classList.toggle('hidden', !studyMode);
-
-      if (studyMode) {
-        studyModeLabel.textContent = 'Exit Study Mode';
-        studyModeIcon.textContent = '🔓';
-        studyModeBtn.classList.add('bg-indigo-600', 'border-indigo-500', 'hover:bg-indigo-500');
-        studyModeBtn.classList.remove('bg-slate-800', 'border-slate-600', 'hover:bg-slate-700');
-      } else {
-        studyModeLabel.textContent = 'Study Mode';
-        studyModeIcon.textContent = '👁️';
-        studyModeBtn.classList.remove('bg-indigo-600', 'border-indigo-500', 'hover:bg-indigo-500');
-        studyModeBtn.classList.add('bg-slate-800', 'border-slate-600', 'hover:bg-slate-700');
-        // Clear any individually revealed items
-        document.querySelectorAll('.def-text.revealed').forEach((el) => el.classList.remove('revealed'));
+    document.querySelectorAll('.bucket').forEach(sec => {
+      const matchBucket = activeBucket === 'all' || sec.dataset.bucket === activeBucket;
+      if (!matchBucket) {
+        sec.style.display = 'none';
+        return;
       }
+      let secShown = 0;
+      sec.querySelectorAll('tbody tr').forEach(tr => {
+        const matchText = !q || tr.dataset.search.includes(q);
+        tr.style.display = matchText ? '' : 'none';
+        if (matchText) {
+          secShown++;
+          shown++;
+        }
+      });
+      sec.style.display = secShown > 0 ? '' : 'none';
+      const badge = sec.querySelector('.bucket-count');
+      badge.textContent = `${secShown} term${secShown === 1 ? '' : 's'}`;
+    });
+
+    visibleCount.textContent = `${shown} of ${totalCount} Acronyms`;
+    emptyState.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  filterPills.addEventListener('click', (e) => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    filterPills.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    activeBucket = pill.dataset.bucket;
+    applyFilters();
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+
+  toggleNamesBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('show-full-names');
+    toggleNamesBtn.classList.toggle('active', on);
+    toggleNamesBtn.innerHTML = on
+      ? '<span>&#128214;</span> Hide Full Names'
+      : '<span>&#128214;</span> Show Full Names';
+  });
+
+  toggleStudyBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('study-mode');
+    toggleStudyBtn.classList.toggle('active', on);
+    toggleStudyBtn.innerHTML = on
+      ? '<span>&#129504;</span> Exit Study Mode'
+      : '<span>&#129504;</span> Study Mode';
+    if (!on) {
+      document.querySelectorAll('tr.unblur').forEach(r => r.classList.remove('unblur'));
     }
+  });
 
-    // Event Listeners
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderBuckets();
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      searchQuery = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderBuckets();
-      searchInput.focus();
-    });
-
-    studyModeBtn.addEventListener('click', () => setStudyMode(!studyMode));
-    exitStudyBtn.addEventListener('click', () => setStudyMode(false));
-
-    printBtn.addEventListener('click', () => {
-      // Reset filters before printing so the full handout prints cleanly
-      if (activeBucket !== 'all' || searchQuery !== '') {
-        activeBucket = 'all';
-        searchQuery = '';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        renderFilterPills();
-        renderBuckets();
-      }
-      window.print();
-    });
-
-    // Initial render on page load
-    renderFilterPills();
-    renderBuckets();
-  </script>
+  printBtn.addEventListener('click', () => window.print());
+</script>
 </body>
 </html>
