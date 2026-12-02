@@ -6,6 +6,7 @@
     <title>CompTIA A+ Core 1 (220-1201): Master Multi-Case Simulator</title>
     <style>
         :root {
+            color-scheme: dark;
             --bg: #090d1a;
             --panel: #111827;
             --panel-hdr: #1f2937;
@@ -294,7 +295,7 @@
         }
 
         select {
-            background-color: rgba(255, 255, 255, 0.05);
+            background-color: var(--panel);
             color: var(--text);
             border: 1px solid var(--border);
             padding: 8px;
@@ -302,6 +303,16 @@
             font-size: 0.85rem;
             outline: none;
             cursor: pointer;
+            color-scheme: dark;
+        }
+
+        select:focus {
+            border-color: var(--accent);
+        }
+
+        select option {
+            background-color: var(--panel);
+            color: var(--text);
         }
 
         #submit-btn {
@@ -419,9 +430,9 @@
             <div class="tab-content" id="content-net-map">
                 <h3>Local Subnet Inventory Details</h3>
                 <div class="ticket-box" style="border-left: 4px solid var(--accent); background-color: rgba(59,130,246,0.1); padding: 12px; border-radius: 0 8px 8px 0;">
-                    • Executive VoIP Phone Endpoint IP: <code>192.168.10.26</code><br>
-                    • Baseline Staff VoIP Phone IP: <code>192.168.10.25</code><br>
-                    • Local Layer 3 Gateway Router IP: <code>192.168.10.1</code>
+- Executive VoIP Phone Endpoint IP: <code>192.168.10.26</code><br>
+- Baseline Staff VoIP Phone IP: <code>192.168.10.25</code><br>
+- Local Layer 3 Gateway Router IP: <code>192.168.10.1</code>
                 </div>
                 <p><strong>Switch Port Configuration Audit Logs:</strong> All endpoints on this switch stack are verified running matching 10/100/1000 Auto-Negotiation settings. No logical mismatches detected.</p>
             </div>
