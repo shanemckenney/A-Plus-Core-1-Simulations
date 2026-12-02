@@ -1,981 +1,601 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Audio Troubleshooting Simulation</title>
-  <style>
-    :root{
-      color-scheme: dark;
-      --bg:#0b1020;
-      --panel:#121a33;
-      --panel2:#0f1730;
-      --text:#e9ecf5;
-      --muted:#b7bfd8;
-      --line:rgba(255,255,255,0.12);
-      --good:#39d98a;
-      --warn:#ffcc66;
-      --bad:#ff6b6b;
-      --accent:#3b82f6;
-      --shadow: 0 10px 30px rgba(0,0,0,0.35);
-      --radius:16px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
-    }
-    *{box-sizing:border-box;}
-    body{
-      margin:0;
-      font-family:var(--sans);
-      background: radial-gradient(1200px 800px at 20% -10%, rgba(138,160,255,0.25), transparent 60%),
-                  radial-gradient(1000px 700px at 110% 10%, rgba(57,217,138,0.14), transparent 55%),
-                  radial-gradient(900px 700px at 50% 120%, rgba(255,204,102,0.12), transparent 55%),
-                  var(--bg);
-      color:var(--text);
-    }
-    header{
-      padding:24px 18px 10px;
-      max-width:1100px;
-      margin:0 auto;
-    }
-    .topbar{
-      display:flex;
-      flex-wrap:wrap;
-      align-items:center;
-      gap:12px;
-      justify-content:space-between;
-    }
-    h1{
-      font-size:20px;
-      margin:0;
-      font-weight:700;
-      letter-spacing:0.2px;
-    }
-    .sub{
-      margin:6px 0 0;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.4;
-    }
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      border:1px solid var(--line);
-      border-radius:999px;
-      padding:8px 10px;
-      background:rgba(255,255,255,0.03);
-      font-size:13px;
-      color:var(--muted);
-    }
-    .pill strong{color:var(--text); font-weight:700;}
-    .wrap{
-      max-width:1100px;
-      margin:0 auto;
-      padding:10px 18px 26px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap:14px;
-    }
-    @media (max-width: 980px){
-      .grid{grid-template-columns:1fr;}
-    }
-    .card{
-      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      overflow:hidden;
-    }
-    .card .hd{
-      padding:14px 14px 10px;
-      border-bottom:1px solid var(--line);
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:10px;
-    }
-    .card .hd .title{
-      font-weight:800;
-      font-size:14px;
-      letter-spacing:0.2px;
-      margin:0;
-    }
-    .card .hd .hint{
-      color:var(--muted);
-      font-size:12px;
-      margin-top:4px;
-      line-height:1.3;
-    }
-    .card .bd{
-      padding:14px;
-    }
-    .baseline-box{
-      background: rgba(59,130,246,0.08);
-      border: 1px solid rgba(59,130,246,0.3);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-    .baseline-box .baseline-title{
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #93c5fd;
-      margin: 0 0 6px;
-    }
-    .baseline-box ul{
-      margin: 0;
-      padding-left: 18px;
-      color: var(--text);
-    }
-    .baseline-box li{
-      margin-bottom: 3px;
-    }
-    .baseline-box li:last-child{
-      margin-bottom: 0;
-    }
-    .section-label{
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      margin: 0 0 6px;
-    }
-    .row{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:12px;
-    }
-    label{
-      display:block;
-      font-size:12px;
-      color:var(--muted);
-      margin-bottom:6px;
-    }
-    select, button, input[type="range"]{
-      font-family:var(--sans);
-      border-radius:12px;
-      border:1px solid var(--line);
-      background:var(--panel2);
-      color:var(--text);
-      padding:10px 10px;
-      outline:none;
-    }
-    select{
-      width:100%;
-      cursor:pointer;
-      color-scheme:dark;
-    }
-    select:focus{
-      border-color:var(--accent);
-    }
-    select option{
-      background-color:var(--panel2);
-      color:var(--text);
-    }
-    .field{
-      flex:1;
-      min-width:240px;
-    }
-    .btns{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-    button{
-      cursor:pointer;
-      font-weight:700;
-      padding:10px 12px;
-      transition: transform .03s ease, filter .12s ease;
-    }
-    button:active{transform:translateY(1px);}
-    .primary{
-      background: linear-gradient(180deg, rgba(138,160,255,0.35), rgba(138,160,255,0.15));
-      border-color: rgba(138,160,255,0.5);
-    }
-    .ghost{
-      background:rgba(255,255,255,0.03);
-    }
-    .danger{
-      background: linear-gradient(180deg, rgba(255,107,107,0.25), rgba(255,107,107,0.12));
-      border-color: rgba(255,107,107,0.45);
-    }
-    .toggle{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      user-select:none;
-      padding:10px;
-      border:1px solid var(--line);
-      border-radius:12px;
-      background:rgba(255,255,255,0.03);
-      cursor:pointer;
-    }
-    .dot{
-      width:10px;height:10px;border-radius:50%;
-      background:var(--bad);
-      box-shadow: 0 0 0 6px rgba(255,107,107,0.09);
-    }
-    .dot.on{
-      background:var(--good);
-      box-shadow: 0 0 0 6px rgba(57,217,138,0.10);
-    }
-    .kv{
-      display:grid;
-      grid-template-columns: 1fr auto;
-      gap:10px 12px;
-      align-items:center;
-      padding:10px 12px;
-      border:1px solid var(--line);
-      border-radius:12px;
-      background:rgba(255,255,255,0.03);
-      margin-top:10px;
-    }
-    .k{
-      color:var(--muted);
-      font-size:12px;
-    }
-    .v{
-      font-family:var(--mono);
-      font-size:12px;
-      color:var(--text);
-      text-align:right;
-    }
-    .v.good-txt{ color: var(--good); }
-    .v.muted-txt{ color: var(--muted); }
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      font-size:12px;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,0.03);
-      color:var(--muted);
-      white-space:nowrap;
-    }
-    .badge.good{border-color: rgba(57,217,138,0.45); color: rgba(57,217,138,0.95);}
-    .badge.bad{border-color: rgba(255,107,107,0.45); color: rgba(255,107,107,0.95);}
-    .badge.warn{border-color: rgba(255,204,102,0.45); color: rgba(255,204,102,0.95);}
-    .mini{
-      font-size:12px;
-      color:var(--muted);
-      line-height:1.4;
-      margin:0;
-    }
-    .log{
-      font-family:var(--mono);
-      font-size:12px;
-      line-height:1.35;
-      color:#e8ebff;
-      background:rgba(0,0,0,0.25);
-      border:1px solid var(--line);
-      border-radius:12px;
-      padding:10px;
-      max-height:260px;
-      overflow:auto;
-      white-space:pre-wrap;
-    }
-    .hr{
-      height:1px;
-      background:var(--line);
-      margin:14px 0;
-    }
-    .result{
-      padding:12px;
-      border-radius:14px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,0.03);
-      margin-top:12px;
-    }
-    .result h3{
-      margin:0 0 8px;
-      font-size:14px;
-      letter-spacing:0.2px;
-    }
-    .explain{
-      margin-top:10px;
-      padding:10px 12px;
-      border-radius:12px;
-      border:1px dashed rgba(255,255,255,0.22);
-      background:rgba(0,0,0,0.18);
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.45;
-    }
-    footer{
-      max-width:1100px;
-      margin:0 auto;
-      padding:0 18px 26px;
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.45;
-    }
-    a{color:var(--accent); text-decoration:none;}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA A+ Core 1 (220-1201): Master Multi-Case Simulator</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #090d1a;
+            --panel: #111827;
+            --panel-hdr: #1f2937;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --good: #10b981;
+            --bad: #ef4444;
+            --warn: #f59e0b;
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 12px;
+            --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --bios-blue: #0000aa;
+            --bios-text: #ffffff;
+            --terminal-bg: #0c0c0c;
+            --terminal-text: #00ff00;
+        }
 
-    .instr-overlay{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center; padding:20px; }
-    .instr-overlay.open{ display:flex; }
-    .instr-modal{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius,12px); max-width:640px; width:100%; max-height:85vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
-    .instr-modal-hdr{ display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.06); position:sticky; top:0; }
-    .instr-modal-hdr h2{ margin:0; font-size:16px; }
-    .instr-modal-close{ background:transparent; border:1px solid var(--line); color:var(--text); border-radius:6px; width:30px; height:30px; cursor:pointer; font-size:16px; line-height:1; }
-    .instr-modal-bd{ padding:20px; font-size:13.5px; line-height:1.6; color:var(--text); }
-    .instr-modal-bd h3{ font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin:18px 0 8px; }
-    .instr-modal-bd h3:first-child{ margin-top:0; }
-    .instr-modal-bd ol, .instr-modal-bd ul{ margin:0 0 8px; padding-left:20px; }
-    .instr-modal-bd p{ margin:0 0 10px; }
-  </style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: var(--sans);
+            background: radial-gradient(1000px 600px at 10% 10%, rgba(59, 130, 246, 0.15), transparent 50%), var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--panel);
+            border-bottom: 2px solid var(--border);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-family: var(--mono);
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+        }
+
+        .badge.info { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border-color: rgba(59, 130, 246, 0.3); }
+
+        .ticket-selector {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ticket-btn {
+            background-color: var(--panel-hdr);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .ticket-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+        .ticket-btn.active {
+            background-color: var(--accent);
+            border-color: var(--accent-hover);
+            color: white;
+        }
+
+        main {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        #left-panel {
+            width: 35%;
+            background-color: var(--panel);
+            border-right: 2px solid var(--border);
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #right-panel {
+            width: 65%;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+
+        .ticket-desc-box {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid var(--warn);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Dynamic View Modes (Tabs) */
+        .tab-bar {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            color: var(--text);
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: -2px;
+        }
+
+        .tab-content {
+            display: none;
+            background-color: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Spec Table UI */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .spec-table th, .spec-table td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .spec-table th {
+            background-color: var(--panel-hdr);
+        }
+
+        /* BIOS Simulation Style (intentionally styled like a real BIOS screen) */
+        .bios-screen {
+            background-color: var(--bios-blue);
+            color: var(--bios-text);
+            font-family: var(--mono);
+            padding: 20px;
+            border-radius: 4px;
+            border: 4px solid #aaaaaa;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .bios-header {
+            text-align: center;
+            border-bottom: 1px solid var(--bios-text);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .bios-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        /* Terminal Style UI for Network Mode (intentionally styled like a real terminal) */
+        #terminal-container {
+            background-color: var(--terminal-bg);
+            font-family: var(--mono);
+            padding: 15px;
+            border-radius: var(--radius);
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #terminal-history {
+            flex-grow: 1;
+            overflow-y: auto;
+            color: var(--terminal-text);
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            color: var(--terminal-text);
+        }
+
+        #cmd-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: var(--terminal-text);
+            font-family: inherit;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        /* Forms Configuration */
+        .diagnostic-form {
+            background-color: var(--panel-hdr);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--muted);
+        }
+
+        select {
+            background-color: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+            color-scheme: dark;
+        }
+
+        select:focus {
+            border-color: var(--accent);
+        }
+
+        select option {
+            background-color: var(--panel);
+            color: var(--text);
+        }
+
+        #submit-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #submit-btn:hover { background-color: var(--accent-hover); }
+
+        #feedback-box {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            display: none;
+        }
+
+        .correct { background-color: rgba(16, 185, 129, 0.15); border: 1px solid var(--good); color: #6ee7b7; }
+        .incorrect { background-color: rgba(239, 68, 68, 0.15); border: 1px solid var(--bad); color: #fca5a5; }
+        .error-text { color: var(--bad); }
+        .system-text { color: var(--text); }
+    </style>
 </head>
 <body>
-<nav style="padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2);"><a href="../index.html" style="color: #93c5fd; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">← Back to Simulations</a></nav>
-  <header>
-    <div class="topbar">
-      <div>
-        <h1>Audio Troubleshooting Simulation</h1>
-        <p class="sub">
-          Diagnose and correct endpoint audio issues by validating <strong>output</strong>, <strong>input</strong>,
-          <strong>permissions</strong>, and <strong>services</strong> in the proper order.
-        </p>
-      </div>
 
-      <div class="pill">
-        <button class="ghost" id="instructions-btn" type="button">📘 Instructions</button>
-      </div>
-
-      <div class="pill" title="Mode changes feedback behavior after submission">
-        Mode:
-        <strong id="modeLabel">Practice</strong>
-        <button class="ghost" id="toggleModeBtn" type="button">Switch Mode</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="instr-overlay" id="instructions-modal" role="dialog" aria-modal="true" aria-labelledby="instructions-modal-title">
-    <div class="instr-modal">
-      <div class="instr-modal-hdr">
-        <h2 id="instructions-modal-title">How to Use This Simulation</h2>
-        <button class="instr-modal-close" id="instructions-close-btn" type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="instr-modal-bd">
-        <h3>Objective</h3>
-        <p>A user can't be heard, or can't hear others, in a meeting app — walk the audio chain (output, input, permissions, services, app settings) to find and fix the break.</p>
-        <h3>How to Use This Simulator</h3>
-        <ol>
-          <li>Review the <strong>Workstation / Room Baseline</strong> and the <strong>Connected Hardware</strong> inventory on the right before changing settings.</li>
-          <li>Work through the controls in order: default playback device, default recording device, mic mute/level, OS microphone privacy permission, Windows Audio services, and the meeting app's own output override.</li>
-          <li>Use <strong>Run Audio Validation</strong> as often as you like — it's a self-check that reports problems but does <strong>not</strong> grade you.</li>
-          <li>Once validation looks clean, click <strong>Submit</strong> — this is the only action that's actually graded.</li>
-          <li>Recommended check order: Output → Input → Permissions → Services → App override.</li>
-        </ol>
-        <h3>On Exam Day</h3>
-        <p>Real PBQs test this same layered troubleshooting order, but there's no "Run Validation" safety net — walk the full chain methodically before committing to your final answer.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="grid">
-
-      <!-- LEFT: Scenario + Student Actions -->
-      <section class="card" aria-label="Scenario and Tasks">
-        <div class="hd">
-          <div>
-            <p class="title">Scenario</p>
-            <p class="hint">
-              Users in a shared training room report: “We can’t hear audio in meetings” and “Microphones don’t work during calls.”
-              Correct the endpoint configuration so playback and recording match the room baseline.
-            </p>
-          </div>
-          <div class="badge warn" id="scenarioBadge">Multiple misconfigs present</div>
+    <header>
+        <div class="header-left">
+            <a href="../index.html" class="btn">← Back to Simulations</a>
+            <h1>CompTIA A+ Core 1 Master Troubleshooting Lab</h1>
+            <span class="badge info">Multi-Case</span>
         </div>
+        <div class="ticket-selector">
+            <button class="ticket-btn active" onclick="loadCase(1)">Case 1 (Power)</button>
+            <button class="ticket-btn" onclick="loadCase(2)">Case 2 (Paste)</button>
+            <button class="ticket-btn" onclick="loadCase(3)">Case 3 (Overclock)</button>
+            <button class="ticket-btn" onclick="loadCase(4)">Case 4 (VoIP Net)</button>
+        </div>
+    </header>
 
-        <div class="bd">
-          <div class="baseline-box">
-            <div class="baseline-title">Workstation / Room Baseline</div>
-            <ul>
-              <li><strong>Playback Requirement:</strong> Audio must play through the <strong>wired 3.5mm desktop speakers</strong> so the entire training room can hear.</li>
-              <li><strong>Recording Requirement:</strong> The instructor speaks into the <strong>USB headset microphone</strong>.</li>
-              <li><strong>Audio Policy:</strong> Standard microphone input level is <strong>75% or higher</strong>, and meeting apps must follow Windows system defaults.</li>
-            </ul>
-          </div>
+    <main>
+        <div id="left-panel">
+            <h2 id="case-title">Case Ticket 1</h2>
+            <div class="ticket-desc-box" id="ticket-description"></div>
 
-          <div class="row">
-            <div class="field">
-              <label for="playbackSelect">Select the correct default playback device (what users hear)</label>
-              <select id="playbackSelect">
-                <option value="">-- Choose a playback device --</option>
-                <option>HDMI Output (Monitor)</option>
-                <option>Bluetooth Audio Device</option>
-                <option>Speakers (Realtek High Definition Audio)</option>
-                <option>USB Headset</option>
-              </select>
-            </div>
+            <p style="font-size: 0.85rem; color: var(--muted);">Review available systems data using diagnostics tabs on the right side to determine structural errors.</p>
 
-            <div class="field">
-              <label for="recordingSelect">Select the correct default recording device (what users speak into)</label>
-              <select id="recordingSelect">
-                <option value="">-- Choose a recording device --</option>
-                <option>Webcam Microphone</option>
-                <option>Line-In (Audio Jack)</option>
-                <option>USB Headset Microphone</option>
-              </select>
-            </div>
-          </div>
+            <div class="diagnostic-form">
+                <h3>Submit Final Analysis</h3>
 
-          <div class="row">
-            <div class="field">
-              <label>Microphone status and level</label>
-              <div class="kv">
-                <div class="k">Microphone enabled</div>
-                <div class="v">
-                  <span class="badge" id="micEnabledBadge">Disabled</span>
+                <div class="form-group">
+                    <label for="root-cause">1. Identify Root Cause:</label>
+                    <select id="root-cause">
+                        <option value="">-- Choose Option --</option>
+                        <option value="underpowered-psu">Underpowered PSU (Exceeded System Power Budget)</option>
+                        <option value="missing-paste">Missing Thermal Compound / Improper Cooler Seating</option>
+                        <option value="overclock">Unstable CPU Overclocking Settings</option>
+                        <option value="cable">Damaged/Faulty Ethernet Patch Cable (Physical Layer)</option>
+                    </select>
                 </div>
 
-                <div class="k">Microphone muted</div>
-                <div class="v">
-                  <span class="badge" id="micMutedBadge">Muted</span>
+                <div class="form-group">
+                    <label for="remediation">2. Select Resolution Action:</label>
+                    <select id="remediation">
+                        <option value="">-- Choose Option --</option>
+                        <option value="replace-psu">Upgrade power supply to high-capacity 750W+ PSU</option>
+                        <option value="apply-paste">Apply thermal paste and secure the heatsink latch</option>
+                        <option value="reset-bios">Reset UEFI/BIOS settings to factory defaults</option>
+                        <option value="fix-cable">Replace the bad Cat6 patch cable connecting the phone</option>
+                    </select>
                 </div>
 
-                <div class="k">Input level</div>
-                <div class="v">
-                  <span id="micLevelReadout">5%</span>
+                <button id="submit-btn" onclick="checkAnswer()">Submit Answers</button>
+                <div id="feedback-box"></div>
+            </div>
+        </div>
+
+        <div id="right-panel">
+            <div class="tab-bar" id="hardware-tabs">
+                <button class="tab-btn active" id="tab-specs" onclick="switchTab('specs')">System Spec / Inventory</button>
+                <button class="tab-btn" id="tab-bios" onclick="switchTab('bios')">BIOS / UEFI System Monitor</button>
+            </div>
+
+            <div class="tab-bar" id="network-tabs" style="display: none;">
+                <button class="tab-btn active" id="tab-net-map" onclick="switchTab('net-map')">Network Inventory Map</button>
+                <button class="tab-btn" id="tab-terminal" onclick="switchTab('terminal')">Interactive Command Line</button>
+            </div>
+
+            <div class="tab-content active" id="content-specs">
+                <h3>Hardware Component Spec Sheet</h3>
+                <table class="spec-table" id="specs-table-body"></table>
+                <div class="ticket-box" style="background-color: rgba(0,0,0,0.2); border-left: 4px solid var(--accent); padding: 12px; border-radius: 0 8px 8px 0;">
+                    <strong>Power Supply Unit (PSU) Capacity:</strong> <span id="psu-rating-display"></span>
                 </div>
-              </div>
+            </div>
 
-              <div class="row" style="margin-top:10px; justify-content:flex-start;">
-                <button class="ghost" type="button" id="toggleMicEnabled">Toggle Enabled</button>
-                <button class="ghost" type="button" id="toggleMicMuted">Toggle Mute</button>
-                <div style="flex:1; min-width:240px;">
-                  <label for="micLevel" style="margin:0 0 6px;">Adjust input level</label>
-                  <input id="micLevel" type="range" min="0" max="100" value="5" />
+            <div class="tab-content" id="content-bios">
+                <div class="bios-screen">
+                    <div class="bios-header">APTIO SETUP UTILITY - AMERICAN MEGATRENDS, INC.<br>Main | Advanced | H/W Monitor | Exit</div>
+                    <div class="bios-row"><span>CPU Type:</span><span id="bios-cpu"></span></div>
+                    <div class="bios-row"><span>Active Clock Speed:</span><span id="bios-speed" style="font-weight:bold;"></span></div>
+                    <div class="bios-row"><span>VCCIN Voltage:</span><span id="bios-voltage"></span></div>
+                    <div class="bios-row" style="border-top: 1px dashed #aaa; padding-top:4px;"><span>CPU Core Temperature:</span><span id="bios-temp" style="font-weight:bold;"></span></div>
+                    <div class="bios-row"><span>Cooling Fan Speed:</span><span id="bios-fan"></span></div>
+                    <div class="bios-row"><span>AI Overclock Profile:</span><span id="bios-overclock"></span></div>
                 </div>
-              </div>
-              <p class="mini">Tip: In real troubleshooting, low input level can look like “no mic detected” inside an app.</p>
             </div>
-          </div>
 
-          <div class="hr"></div>
-
-          <div class="row" style="align-items:stretch;">
-            <div class="field">
-              <label>OS privacy setting: allow apps to access microphone</label>
-              <div class="toggle" role="button" tabindex="0" id="privacyToggle" aria-pressed="false">
-                <span class="dot" id="privacyDot"></span>
-                <div>
-                  <div style="font-weight:800; font-size:13px;">Microphone access for apps</div>
-                  <div class="mini" id="privacyText">Blocked by OS privacy setting</div>
+            <div class="tab-content" id="content-net-map">
+                <h3>Local Subnet Inventory Details</h3>
+                <div class="ticket-box" style="border-left: 4px solid var(--accent); background-color: rgba(59,130,246,0.1); padding: 12px; border-radius: 0 8px 8px 0;">
+- Executive VoIP Phone Endpoint IP: <code>192.168.10.26</code><br>
+- Baseline Staff VoIP Phone IP: <code>192.168.10.25</code><br>
+- Local Layer 3 Gateway Router IP: <code>192.168.10.1</code>
                 </div>
-              </div>
+                <p><strong>Switch Port Configuration Audit Logs:</strong> All endpoints on this switch stack are verified running matching 10/100/1000 Auto-Negotiation settings. No logical mismatches detected.</p>
             </div>
 
-            <div class="field">
-              <label>Meeting app output selection (app-level override)</label>
-              <select id="appOutputSelect">
-                <option value="">-- App output device --</option>
-                <option>Use System Default</option>
-                <option>HDMI Output (Monitor)</option>
-                <option>Bluetooth Audio Device</option>
-                <option>Speakers (Realtek High Definition Audio)</option>
-                <option>USB Headset</option>
-              </select>
-              <p class="mini">Some apps override Windows defaults. “Use System Default” is often the best choice if defaults are correct.</p>
+            <div class="tab-content" id="content-terminal">
+                <div id="terminal-container">
+                    <div id="terminal-history">Microsoft Windows [Version 10.0.22631]&#10;Type "help" to view diagnostic commands.&#10;&#10;</div>
+                    <div class="input-line">
+                        <span style="color:var(--terminal-text); margin-right:5px;">C:\Users\Technician&gt;</span>
+                        <input type="text" id="cmd-input" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
             </div>
-          </div>
-
-          <div class="hr"></div>
-
-          <div class="row">
-            <div class="field">
-              <label>Windows services status (identify vs repair)</label>
-              <div class="kv">
-                <div class="k">Windows Audio</div>
-                <div class="v"><span class="badge bad" id="svcAudioBadge">Stopped</span></div>
-
-                <div class="k">Windows Audio Endpoint Builder</div>
-                <div class="v"><span class="badge bad" id="svcEndpointBadge">Stopped</span></div>
-              </div>
-
-              <div class="row" style="margin-top:10px; justify-content:flex-start;">
-                <button class="ghost" type="button" id="startServicesBtn">Start Services</button>
-                <button class="ghost" type="button" id="stopServicesBtn">Stop Services</button>
-                <span class="badge warn" id="svcNote">Services are part of the chain</span>
-              </div>
-
-              <p class="mini">
-                In some exam-style simulations, you may only be asked to identify whether these services are running.
-                Here, you can simulate starting/stopping them to see how it impacts the environment.
-              </p>
-            </div>
-          </div>
-
-          <div class="hr"></div>
-
-          <div class="row">
-            <div class="btns">
-              <button class="ghost" type="button" id="resetBtn">Reset Scenario</button>
-              <button class="primary" type="button" id="submitBtn">Submit</button>
-            </div>
-          </div>
-
-          <div class="result" id="resultBox" style="display:none;">
-            <h3 id="resultTitle">Results</h3>
-            <div id="resultSummary" class="mini"></div>
-            <div id="resultDetails"></div>
-          </div>
         </div>
-      </section>
+    </main>
 
-      <!-- RIGHT: "OS View" + Logs -->
-      <aside class="card" aria-label="System View">
-        <div class="hd">
-          <div>
-            <p class="title">System View</p>
-            <p class="hint">This panel simulates what a tech could observe while troubleshooting: physical hardware, defaults, symptoms, and validation tests.</p>
-          </div>
-          <div class="badge" id="healthBadge">Unstable</div>
-        </div>
+    <script>
+        let currentCase = 1;
 
-        <div class="bd">
-          <div class="section-label">Connected Hardware (Layer 1)</div>
-          <div class="kv" style="margin-top:0; margin-bottom:14px;">
-            <div class="k">3.5mm Rear Jack (Realtek)</div>
-            <div class="v good-txt">Desktop Speakers Connected</div>
+        const cases = {
+            1: {
+                type: "hardware", title: "Case 1: Sudden Power Failures During Load Processing",
+                description: `<strong>User Report:</strong> "I recently upgraded my system GPU for CAD design modeling processing. The operating system boots up smoothly, but whenever I execute complex render actions, the entire hardware box turns off instantly as if it lost wall power."`,
+                specs: [["Processor", "Intel Core i9-13900K (Max peak)", "253W"], ["Graphics Card", "NVIDIA RTX 4080 (Max peak)", "320W"], ["System Bus & DDR5 RAM", "Z790 Architecture Configuration", "60W"], ["Cooling Blocks & Chassis Fans", "240mm Liquid Pump Assembly", "35W"], ["Storage Array Modules", "2x NVMe PCIe Solid State Drives", "20W"]],
+                psu: "550W Power Supply Unit (80+ Bronze)",
+                bios: { cpu:"Intel Core i9-13900K", speed:"3.00 GHz [Stock]", voltage:"1.20 V [Auto]", temp:"38°C (Normal)", fan:"1850 RPM", overclock:"Disabled [Auto]" },
+                correctCause: "underpowered-psu", correctRemediation: "replace-psu",
+                explanation: "Calculating total hardware peaks demonstrates system load limits around 688W. The active 550W PSU fails safety limits under heavy strain, triggering its Over-Current Protection logic to preserve circuitry. Upgrading to a 750W+ modular PSU balances this system run."
+            },
+            2: {
+                type: "hardware", title: "Case 2: Sluggish Systems Followed by Swift Thermal Cutoffs",
+                description: `<strong>User Report:</strong> "I uninstalled and cleaned out my high-performance fan heatsink setup over the weekend. Now when I turn the PC on, it lags out terribly inside two minutes, the system fans scream at full tilt, and it blacks out cleanly without any screen alerts."`,
+                specs: [["Processor", "Intel Core i9-13900K (Max peak)", "253W"], ["Graphics Card", "NVIDIA RTX 4080 (Max peak)", "320W"], ["System Bus & DDR5 RAM", "Z790 Architecture Configuration", "60W"], ["Cooling Blocks & Chassis Fans", "240mm Liquid Pump Assembly", "35W"]],
+                psu: "850W Power Supply Unit (80+ Gold Premium)",
+                bios: { cpu:"Intel Core i9-13900K", speed:"3.00 GHz [Stock]", voltage:"1.20 V [Auto]", temp:"98°C (CRITICAL OVERHEAT FAILURE PROTECTION REACHED!)", fan:"2800 RPM [MAXIMUM RUN]", overclock:"Disabled [Auto]" },
+                correctCause: "missing-paste", correctRemediation: "apply-paste",
+                explanation: "The 850W rating satisfies all capacity safety benchmarks. However, the system environment log confirms immediate threshold saturation at 98°C. Because structural brackets were dismantled, checking for missing heat transfer paste or poor physical block alignment isolates why thermal energy cannot leave the CPU matrix."
+            },
+            3: {
+                type: "hardware", title: "Case 3: Intermittent Blue Screen Errors & Computing Variances",
+                description: `<strong>User Report:</strong> "My computer holds stable processing standard operations, but crashes with alternating BSOD system errors when handling heavy data pipelines. A peer altered specialized clock configurations inside my settings array to maximize computing throughput."`,
+                specs: [["Processor", "Intel Core i9-13900K (Max peak)", "253W"], ["Graphics Card", "NVIDIA RTX 4080 (Max peak)", "320W"], ["System Bus & DDR5 RAM", "Z790 Architecture Configuration", "60W"]],
+                psu: "850W Power Supply Unit (80+ Gold Premium)",
+                bios: { cpu:"Intel Core i9-13900K", speed:"5.40 GHz [OVERCLOCKED RUN]", voltage:"1.46 V [MANUAL OVERRIDE HIGH]", temp:"79°C (Elevated Idle)", fan:"2400 RPM", overclock:"Manual [Extreme Tuning Profile Activated]" },
+                correctCause: "overclock", correctRemediation: "reset-bios",
+                explanation: "A custom 5.40GHz operational speed forced at 1.46V introduces calculations degradation and timing slips across volatile memory boundaries. Reverting current parameters to safe stock values removes stability failures and drops execution temperatures back down safely."
+            },
+            4: {
+                type: "network", title: "Case 4: Packet Loss & Garbled Voice Signals on Executive Terminal",
+                description: `<strong>User Report:</strong> "Our newly added executive desk station (IP: 192.168.10.26) cannot hold structured voice traffic. Conversations break into digital static or lines drop entirely. Other devices on the same floor run voice configurations perfectly."`,
+                correctCause: "cable", correctRemediation: "fix-cable",
+                explanation: "The tracert diagnostic isolates routing efficiency directly to the default gateway while displaying heavy timeout trends localized at the endpoint hardware link. Running netstat -e proves incoming frames are corrupted with significant local Interface Errors. This identifies an unshielded, physically degraded, or structurally damaged patch cable. Swapping the wire resolves it completely."
+            }
+        };
 
-            <div class="k">USB Port 2</div>
-            <div class="v good-txt">USB Headset Mic Detected</div>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            document.getElementById(`content-${tabName}`).classList.add('active');
+        }
 
-            <div class="k">HDMI Monitor</div>
-            <div class="v muted-txt">No Built-in Speakers</div>
+        function loadCase(caseNum) {
+            currentCase = caseNum;
+            const data = cases[caseNum];
 
-            <div class="k">Bluetooth Radio</div>
-            <div class="v muted-txt">No Devices Paired</div>
+            document.querySelectorAll('.ticket-btn').forEach((b, i) => b.classList.toggle('active', i+1 === caseNum));
+            document.getElementById('case-title').innerText = `Support Ticket: Case ${caseNum}`;
+            document.getElementById('ticket-description').innerHTML = data.description;
+            document.getElementById('root-cause').value = "";
+            document.getElementById('remediation').value = "";
+            document.getElementById('feedback-box').style.display = 'none';
 
-            <div class="k">Webcam Microphone</div>
-            <div class="v muted-txt">Not Connected</div>
-          </div>
+            if (data.type === "hardware") {
+                document.getElementById('hardware-tabs').style.display = 'flex';
+                document.getElementById('network-tabs').style.display = 'none';
+                switchTab('specs');
 
-          <div class="section-label">Current OS Configuration</div>
-          <div class="kv" style="margin-top:0;">
-            <div class="k">Symptom</div>
-            <div class="v" id="symptomText">Users report “no sound” + “mic not detected”</div>
+                // Specs loader
+                let tbody = "";
+                data.specs.forEach(s => tbody += `<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`);
+                document.getElementById('specs-table-body').innerHTML = tbody;
+                document.getElementById('psu-rating-display').innerText = data.psu;
 
-            <div class="k">Current default playback</div>
-            <div class="v" id="osPlayback">HDMI Output (Monitor)</div>
+                // BIOS loader
+                document.getElementById('bios-cpu').innerText = data.bios.cpu;
+                document.getElementById('bios-speed').innerText = data.bios.speed;
+                document.getElementById('bios-voltage').innerText = data.bios.voltage;
+                document.getElementById('bios-fan').innerText = data.bios.fan;
+                document.getElementById('bios-overclock').innerText = data.bios.overclock;
 
-            <div class="k">Current default recording</div>
-            <div class="v" id="osRecording">Webcam Microphone</div>
+                const tEl = document.getElementById('bios-temp');
+                tEl.innerText = data.bios.temp;
+                tEl.style.color = caseNum === 2 ? "red" : (caseNum === 3 ? "orange" : "lightgreen");
+            } else {
+                document.getElementById('hardware-tabs').style.display = 'none';
+                document.getElementById('network-tabs').style.display = 'flex';
+                switchTab('net-map');
+            }
+        }
 
-            <div class="k">App output override</div>
-            <div class="v" id="appOutput">Bluetooth Audio Device</div>
+        // --- Terminal Sub-logic ---
+        const cmdInput = document.getElementById('cmd-input');
+        const history = document.getElementById('terminal-history');
 
-            <div class="k">Mic permission</div>
-            <div class="v" id="osPrivacy">Blocked</div>
+        document.getElementById('content-terminal').addEventListener('click', () => cmdInput.focus());
 
-            <div class="k">Services</div>
-            <div class="v" id="osServices">Stopped</div>
-          </div>
+        cmdInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const text = this.value.trim();
+                if (text) {
+                    history.textContent += `C:\\Users\\Technician> ${text}\n`;
+                    parseNetCmd(text.toLowerCase());
+                }
+                this.value = '';
+                history.scrollTop = history.scrollHeight;
+            }
+        });
 
-          <div class="hr"></div>
+        function parseNetCmd(cmd) {
+            const parts = cmd.split(' ');
+            if (parts[0] === 'help') {
+                history.textContent += "Available Diagnostics Commands:\n  help        - Displays support commands index.\n  ping [IP]   - Verifies system link connections.\n  tracert [IP]- Traces path tracking parameters across local interfaces.\n  netstat -e  - Audits interface packet transmission error sets.\n  clear       - Clears shell history output.\n\n";
+            } else if (parts[0] === 'clear') {
+                history.textContent = '';
+            } else if (parts[0] === 'ping' && parts[1] === '192.168.10.26') {
+                history.textContent += "Pinging 192.168.10.26 with 32 bytes of data:\nReply from 192.168.10.26: bytes=32 time=4ms TTL=64\nRequest timed out.\nReply from 192.168.10.26: bytes=32 time=12ms TTL=64\nRequest timed out.\n\nPing statistics for 192.168.10.26:\n    Packets: Sent = 4, Received = 2, Lost = 2 (50% loss)\n\n";
+            } else if (parts[0] === 'tracert' && parts[1] === '192.168.10.26') {
+                history.textContent += "Tracing route to 192.168.10.26 over a maximum of 30 hops:\n\n  1    <1 ms    <1 ms    <1 ms  192.168.10.1 (Default_Gateway)\n  2     4 ms       * * 192.168.10.26 (Exec_VoIP_Phone)\n\nTrace complete.\n\n";
+            } else if (parts[0] === 'netstat' && parts[1] === '-e') {
+                history.textContent += "Interface Statistics\n                           Received            Sent\nBytes                     410948122        24104951\nUnicast packets              314052          184012\nErrors                         9412               0\n\n* WARNING: High local hardware Interface Errors flag transmission alignment disruptions.\n\n";
+            } else if (parts[0] === 'ping' && parts[1] === '192.168.10.25') {
+                history.textContent += "Pinging 192.168.10.25 with 32 bytes of data:\nReply from 192.168.10.25: bytes=32 time=1ms TTL=64\nReply from 192.168.10.25: bytes=32 time=1ms TTL=64\n\nPing statistics for 192.168.10.25:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)\n\n";
+            } else {
+                history.textContent += `'${parts[0]}' is not recognized as an internal or external diagnostic tool command.\n\n`;
+            }
+        }
 
-          <div class="row" style="justify-content:space-between;">
-            <span class="badge" id="testBadge">Validation not run</span>
-            <button class="ghost" type="button" id="runTestBtn">Run Audio Validation</button>
-          </div>
+        function checkAnswer() {
+            const cause = document.getElementById('root-cause').value;
+            const remediation = document.getElementById('remediation').value;
+            const fBox = document.getElementById('feedback-box');
 
-          <div class="log" id="log">
-[System] Environment loaded.
-[User Report] "We can't hear anything during meetings."
-[User Report] "The microphone isn't working in the meeting app."
-[Hint] Check the Workstation Baseline &amp; Connected Hardware, then validate: Output -&gt; Input -&gt; Permissions -&gt; Services -&gt; App override.
-          </div>
+            if (!cause || !remediation) {
+                fBox.style.display = 'block';
+                fBox.className = 'incorrect';
+                fBox.innerHTML = '<strong>Incomplete Submission:</strong> Please input options for both core menus.';
+                return;
+            }
 
-          <div class="hr"></div>
+            fBox.style.display = 'block';
+            const data = cases[currentCase];
 
-          <p class="mini">
-            <strong>What to remember:</strong> If services are stopped, changing device selections alone will not fix audio.
-            If privacy is blocked, the app may show “no mic” even when a mic is selected.
-          </p>
-        </div>
-      </aside>
+            if (cause === data.correctCause && remediation === data.correctRemediation) {
+                fBox.className = 'correct';
+                fBox.innerHTML = `<strong>Correct Diagnosis!</strong><br><br>${data.explanation}`;
+            } else {
+                fBox.className = 'incorrect';
+                fBox.innerHTML = `<strong>Incorrect Setup Analysis.</strong> Check structural indicators carefully. Assess constraints like power demands, thermal ranges, voltage profiles, or network path error spikes before confirming validation steps.`;
+            }
+        }
 
-    </div>
-  </div>
-
-  <footer>
-    <strong>Instructor-designed training simulation.</strong> This activity is built to reinforce endpoint troubleshooting workflows aligned with CompTIA A+ objectives
-    (output vs input, default devices, privacy permissions, and service awareness). It is not intended to replicate or disclose live exam content.
-  </footer>
-
-<script>
-/* =========================
-   Simulation State
-   ========================= */
-const state = {
-  mode: "practice", // practice | exam
-  // Underlying "OS reality" (what's actually configured)
-  os: {
-    playback: "HDMI Output (Monitor)",
-    recording: "Webcam Microphone",
-    privacyAppsAllowed: false,
-    micEnabled: false,
-    micMuted: true,
-    micLevel: 5,
-    svcAudioRunning: false,
-    svcEndpointRunning: false,
-    appOutputOverride: "Bluetooth Audio Device" // app uses this unless "Use System Default"
-  }
-};
-
-// What "good" looks like for this scenario.
-const expected = {
-  playback: "Speakers (Realtek High Definition Audio)",
-  recording: "USB Headset Microphone",
-  privacyAppsAllowed: true,
-  micEnabled: true,
-  micMuted: false,
-  micLevelMin: 75,
-  svcAudioRunning: true,
-  svcEndpointRunning: true,
-  appOutputBest: "Use System Default"
-};
-
-const els = {
-  modeLabel: document.getElementById("modeLabel"),
-  toggleModeBtn: document.getElementById("toggleModeBtn"),
-  playbackSelect: document.getElementById("playbackSelect"),
-  recordingSelect: document.getElementById("recordingSelect"),
-  micEnabledBadge: document.getElementById("micEnabledBadge"),
-  micMutedBadge: document.getElementById("micMutedBadge"),
-  micLevel: document.getElementById("micLevel"),
-  micLevelReadout: document.getElementById("micLevelReadout"),
-  toggleMicEnabled: document.getElementById("toggleMicEnabled"),
-  toggleMicMuted: document.getElementById("toggleMicMuted"),
-  privacyToggle: document.getElementById("privacyToggle"),
-  privacyDot: document.getElementById("privacyDot"),
-  privacyText: document.getElementById("privacyText"),
-  appOutputSelect: document.getElementById("appOutputSelect"),
-  svcAudioBadge: document.getElementById("svcAudioBadge"),
-  svcEndpointBadge: document.getElementById("svcEndpointBadge"),
-  startServicesBtn: document.getElementById("startServicesBtn"),
-  stopServicesBtn: document.getElementById("stopServicesBtn"),
-  resetBtn: document.getElementById("resetBtn"),
-  submitBtn: document.getElementById("submitBtn"),
-  resultBox: document.getElementById("resultBox"),
-  resultTitle: document.getElementById("resultTitle"),
-  resultSummary: document.getElementById("resultSummary"),
-  resultDetails: document.getElementById("resultDetails"),
-  healthBadge: document.getElementById("healthBadge"),
-  scenarioBadge: document.getElementById("scenarioBadge"),
-  symptomText: document.getElementById("symptomText"),
-  osPlayback: document.getElementById("osPlayback"),
-  osRecording: document.getElementById("osRecording"),
-  osPrivacy: document.getElementById("osPrivacy"),
-  osServices: document.getElementById("osServices"),
-  appOutput: document.getElementById("appOutput"),
-  testBadge: document.getElementById("testBadge"),
-  runTestBtn: document.getElementById("runTestBtn"),
-  log: document.getElementById("log")
-};
-
-/* =========================
-   Helpers
-   ========================= */
-function badgeSet(el, text, kind){
-  el.textContent = text;
-  el.classList.remove("good","bad","warn");
-  if(kind) el.classList.add(kind);
-}
-function appendLog(line){
-  els.log.textContent += "\n" + line;
-  els.log.scrollTop = els.log.scrollHeight;
-}
-function updateModeUI(){
-  els.modeLabel.textContent = state.mode === "practice" ? "Practice" : "Exam";
-  els.toggleModeBtn.textContent = state.mode === "practice" ? "Switch to Exam" : "Switch to Practice";
-  appendLog(`[Mode] ${state.mode === "practice" ? "Practice mode (detailed explanations after submit)" : "Exam mode (minimal feedback)"} enabled.`);
-}
-function updateOSView(){
-  els.osPlayback.textContent = state.os.playback;
-  els.osRecording.textContent = state.os.recording;
-  els.osPrivacy.textContent = state.os.privacyAppsAllowed ? "Allowed" : "Blocked";
-  els.osServices.textContent = (state.os.svcAudioRunning && state.os.svcEndpointRunning) ? "Running" : "Stopped";
-  els.appOutput.textContent = state.os.appOutputOverride;
-
-  const stable =
-    state.os.svcAudioRunning &&
-    state.os.svcEndpointRunning &&
-    state.os.privacyAppsAllowed &&
-    (state.os.playback === expected.playback) &&
-    (state.os.recording === expected.recording) &&
-    state.os.micEnabled &&
-    !state.os.micMuted &&
-    (state.os.micLevel >= expected.micLevelMin) &&
-    (state.os.appOutputOverride === expected.appOutputBest);
-
-  badgeSet(els.healthBadge, stable ? "Stable" : "Unstable", stable ? "good" : "warn");
-  els.symptomText.textContent = stable
-    ? "Audio and microphone function normally across apps"
-    : "Users report “no sound” + “mic not detected”";
-
-  // Services badges
-  badgeSet(els.svcAudioBadge, state.os.svcAudioRunning ? "Running" : "Stopped", state.os.svcAudioRunning ? "good" : "bad");
-  badgeSet(els.svcEndpointBadge, state.os.svcEndpointRunning ? "Running" : "Stopped", state.os.svcEndpointRunning ? "good" : "bad");
-
-  // Mic badges / readout
-  badgeSet(els.micEnabledBadge, state.os.micEnabled ? "Enabled" : "Disabled", state.os.micEnabled ? "good" : "bad");
-  badgeSet(els.micMutedBadge, state.os.micMuted ? "Muted" : "Unmuted", state.os.micMuted ? "bad" : "good");
-  els.micLevel.value = state.os.micLevel;
-  els.micLevelReadout.textContent = `${state.os.micLevel}%`;
-
-  // Privacy toggle visuals
-  els.privacyDot.classList.toggle("on", state.os.privacyAppsAllowed);
-  els.privacyToggle.setAttribute("aria-pressed", state.os.privacyAppsAllowed ? "true" : "false");
-  els.privacyText.textContent = state.os.privacyAppsAllowed ? "Allowed for apps" : "Blocked by OS privacy setting";
-}
-
-/* =========================
-   Interactions that "configure the system"
-   ========================= */
-els.playbackSelect.addEventListener("change", () => {
-  if(!els.playbackSelect.value) return;
-  state.os.playback = els.playbackSelect.value;
-  appendLog(`[Action] Default playback set to: ${state.os.playback}`);
-  updateOSView();
-});
-els.recordingSelect.addEventListener("change", () => {
-  if(!els.recordingSelect.value) return;
-  state.os.recording = els.recordingSelect.value;
-  appendLog(`[Action] Default recording set to: ${state.os.recording}`);
-  updateOSView();
-});
-els.micLevel.addEventListener("input", () => {
-  state.os.micLevel = parseInt(els.micLevel.value, 10);
-  els.micLevelReadout.textContent = `${state.os.micLevel}%`;
-});
-els.micLevel.addEventListener("change", () => {
-  appendLog(`[Action] Microphone input level set to: ${state.os.micLevel}%`);
-  updateOSView();
-});
-els.toggleMicEnabled.addEventListener("click", () => {
-  state.os.micEnabled = !state.os.micEnabled;
-  appendLog(`[Action] Microphone ${state.os.micEnabled ? "enabled" : "disabled"}.`);
-  updateOSView();
-});
-els.toggleMicMuted.addEventListener("click", () => {
-  state.os.micMuted = !state.os.micMuted;
-  appendLog(`[Action] Microphone ${state.os.micMuted ? "muted" : "unmuted"}.`);
-  updateOSView();
-});
-function togglePrivacy(){
-  state.os.privacyAppsAllowed = !state.os.privacyAppsAllowed;
-  appendLog(`[Action] OS microphone permission for apps: ${state.os.privacyAppsAllowed ? "Allowed" : "Blocked"}.`);
-  updateOSView();
-}
-els.privacyToggle.addEventListener("click", togglePrivacy);
-els.privacyToggle.addEventListener("keydown", (e) => {
-  if(e.key === "Enter" || e.key === " ") togglePrivacy();
-});
-
-els.appOutputSelect.addEventListener("change", () => {
-  if(!els.appOutputSelect.value) return;
-  state.os.appOutputOverride = els.appOutputSelect.value;
-  appendLog(`[Action] Meeting app output set to: ${state.os.appOutputOverride}`);
-  updateOSView();
-});
-
-els.startServicesBtn.addEventListener("click", () => {
-  state.os.svcAudioRunning = true;
-  state.os.svcEndpointRunning = true;
-  appendLog(`[Action] Services started: Windows Audio + Audio Endpoint Builder.`);
-  updateOSView();
-});
-els.stopServicesBtn.addEventListener("click", () => {
-  state.os.svcAudioRunning = false;
-  state.os.svcEndpointRunning = false;
-  appendLog(`[Action] Services stopped: Windows Audio + Audio Endpoint Builder.`);
-  updateOSView();
-});
-
-/* =========================
-   Validation Test (what a user would observe)
-   ========================= */
-els.runTestBtn.addEventListener("click", () => {
-  els.testBadge.textContent = "Validation run";
-  const issues = [];
-
-  if(!state.os.svcAudioRunning || !state.os.svcEndpointRunning){
-    issues.push("Audio services are stopped (no audio subsystem available).");
-  }
-  if(state.os.playback !== expected.playback){
-    issues.push(`Default playback is set to "${state.os.playback}" (audio may be playing somewhere else).`);
-  }
-  if(state.os.recording !== expected.recording){
-    issues.push(`Default recording is set to "${state.os.recording}" (app may listen to the wrong mic).`);
-  }
-  if(!state.os.micEnabled){
-    issues.push("Microphone is disabled.");
-  }
-  if(state.os.micMuted){
-    issues.push("Microphone is muted.");
-  }
-  if(state.os.micLevel < expected.micLevelMin){
-    issues.push(`Microphone input level is low (${state.os.micLevel}%).`);
-  }
-  if(!state.os.privacyAppsAllowed){
-    issues.push("OS privacy blocks microphone access for apps.");
-  }
-  if(state.os.appOutputOverride !== expected.appOutputBest){
-    issues.push(`Meeting app is overriding output ("${state.os.appOutputOverride}") instead of using system default.`);
-  }
-
-  appendLog("[Validation] Running endpoint audio check...");
-  if(issues.length === 0){
-    appendLog("[Validation] PASS: Playback and microphone input function normally. App sees mic and audio output is correct.");
-    badgeSet(els.testBadge, "Validation PASS", "good");
-  } else {
-    appendLog("[Validation] FAIL: Issues detected:");
-    issues.forEach((i) => appendLog("  - " + i));
-    badgeSet(els.testBadge, "Validation FAIL", "bad");
-  }
-});
-
-/* =========================
-   Submit (grading)
-   ========================= */
-function grade(){
-  const checks = [
-    { key:"Services running", pass: state.os.svcAudioRunning && state.os.svcEndpointRunning,
-      why:"Audio relies on Windows Audio + Endpoint Builder. If they are stopped, device selections won’t matter." },
-    { key:"Correct playback", pass: state.os.playback === expected.playback,
-      why:"The room baseline requires audio to play through the wired 3.5mm desktop speakers (Realtek) so the whole class can hear." },
-    { key:"Correct recording", pass: state.os.recording === expected.recording,
-      why:"Recording (mic) is separate from playback. Per the room baseline, the instructor uses the USB headset microphone." },
-    { key:"Mic enabled", pass: state.os.micEnabled,
-      why:"A disabled mic cannot capture audio regardless of the selected input device." },
-    { key:"Mic unmuted", pass: !state.os.micMuted,
-      why:"Mute causes silent input even though the correct device is selected." },
-    { key:"Mic level ≥ " + expected.micLevelMin + "%", pass: state.os.micLevel >= expected.micLevelMin,
-      why:"Very low input levels can look like a broken mic in conferencing apps. Room policy requires at least 75%." },
-    { key:"App mic privacy allowed", pass: state.os.privacyAppsAllowed,
-      why:"Windows privacy settings can block microphone access even when the device is configured correctly." },
-    { key:"Meeting app uses system default", pass: state.os.appOutputOverride === expected.appOutputBest,
-      why:"If an app overrides output, it can send audio to the wrong place even when Windows defaults are correct." }
-  ];
-
-  const passed = checks.filter(c => c.pass).length;
-  const total = checks.length;
-
-  // Display results
-  els.resultBox.style.display = "block";
-  const allPass = passed === total;
-
-  els.resultTitle.textContent = allPass ? "Submission: Correct Configuration Achieved" : "Submission: Configuration Incomplete";
-  els.resultSummary.textContent = `You met ${passed} of ${total} required conditions.`;
-
-  // Details
-  const rows = checks.map(c => {
-    const icon = c.pass ? "✅" : "❌";
-    const cls = c.pass ? "good" : "bad";
-    return `
-      <div style="display:flex; gap:10px; align-items:flex-start; margin:8px 0;">
-        <span class="badge ${cls}" style="min-width:90px; justify-content:center;">${c.pass ? "PASS" : "FAIL"}</span>
-        <div style="flex:1;">
-          <div style="font-weight:800; font-size:13px;">${icon} ${c.key}</div>
-          ${state.mode === "practice" ? `<div class="explain">${c.why}</div>` : ``}
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  // In exam mode, only show minimal feedback (no explanations)
-  els.resultDetails.innerHTML = rows;
-
-  // Update scenario badge
-  badgeSet(els.scenarioBadge, allPass ? "All issues resolved" : "Fixes still needed", allPass ? "good" : "warn");
-
-  appendLog(`[Submit] ${allPass ? "All conditions satisfied. Audio should now work." : "Some conditions are not met. Continue troubleshooting."}`);
-}
-
-els.submitBtn.addEventListener("click", grade);
-
-/* =========================
-   Reset
-   ========================= */
-function resetScenario(){
-  // Reset to a "broken" but realistic state
-  state.os.playback = "HDMI Output (Monitor)";
-  state.os.recording = "Webcam Microphone";
-  state.os.privacyAppsAllowed = false;
-  state.os.micEnabled = false;
-  state.os.micMuted = true;
-  state.os.micLevel = 5;
-  state.os.svcAudioRunning = false;
-  state.os.svcEndpointRunning = false;
-  state.os.appOutputOverride = "Bluetooth Audio Device";
-
-  // Reset UI selections
-  els.playbackSelect.value = "";
-  els.recordingSelect.value = "";
-  els.appOutputSelect.value = "";
-
-  // Reset results and test badge
-  els.resultBox.style.display = "none";
-  badgeSet(els.testBadge, "Validation not run");
-  els.log.textContent =
-`[System] Environment loaded.
-[User Report] "We can't hear anything during meetings."
-[User Report] "The microphone isn't working in the meeting app."
-[Hint] Check the Workstation Baseline & Connected Hardware, then validate: Output -> Input -> Permissions -> Services -> App override.`;
-
-  badgeSet(els.scenarioBadge, "Multiple misconfigs present", "warn");
-  updateOSView();
-  appendLog("[System] Scenario reset to initial broken state.");
-}
-els.resetBtn.addEventListener("click", resetScenario);
-
-/* =========================
-   Mode toggle
-   ========================= */
-els.toggleModeBtn.addEventListener("click", () => {
-  state.mode = state.mode === "practice" ? "exam" : "practice";
-  updateModeUI();
-});
-
-/* =========================
-   Init
-   ========================= */
-(function init(){
-  updateModeUI();
-  updateOSView();
-})();
-
-// Instructions Modal
-(function(){
-  const btn = document.getElementById('instructions-btn');
-  const overlay = document.getElementById('instructions-modal');
-  const closeBtn = document.getElementById('instructions-close-btn');
-  if(!btn || !overlay) return;
-  function openModal(){ overlay.classList.add('open'); }
-  function closeModal(){ overlay.classList.remove('open'); }
-  btn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModal);
-  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
-  document.addEventListener('keydown', (e) => {
-    if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
-  });
-})();
-</script>
+        loadCase(1);
+    </script>
 </body>
 </html>
