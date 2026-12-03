@@ -3,194 +3,544 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>A+ Core 1 - RAID Storage Configuration Simulation</title>
+  <title>CompTIA A+ PBQ: RAID Troubleshooting &amp; Configuration</title>
   <style>
-    :root {
-      --bg: #090d1a;
-      --panel: #111827;
-      --panel-hdr: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #8b5cf6;
-      --accent-hover: #7c3aed;
-      --good: #10b981;
-      --bad: #ef4444;
-      --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.1);
-      --radius: 14px;
-      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    :root{
+      color-scheme: dark;
+      --bg:#0b1020;
+      --panel:#121a33;
+      --panel2:#0f1730;
+      --panel-hdr:#182242;
+      --text:#e9ecf5;
+      --muted:#a9b3d1;
+      --line:rgba(255,255,255,0.12);
+      --good:#39d98a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --accent:#3b82f6;
+      --accent-hover:#2563eb;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(59,130,246,0.18), transparent 60%),
+                  radial-gradient(1000px 700px at 110% 10%, rgba(57,217,138,0.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
     }
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: radial-gradient(1200px 700px at 50% 0%, rgba(139, 92, 246, 0.1), transparent 50%), var(--bg);
-      color: var(--text);
-      padding: 30px;
-      font-size: 16px;
+    /* Top Nav & Header */
+    nav{
+      padding:10px 20px;
+      border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,0.25);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    nav a{
+      color:#93c5fd;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:600;
+    }
+    .nav-controls{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:4px 10px;
+      background:rgba(255,255,255,0.03);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .pill strong{color:var(--text);}
+
+    header{
+      padding:18px 20px 8px;
+      max-width:1240px;
+      width:100%;
+      margin:0 auto;
+    }
+    h1{
+      font-size:20px;
+      margin:0;
+      font-weight:700;
+    }
+    .sub{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:13px;
     }
 
-    header {
-      max-width: 1200px;
-      margin: 0 auto 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 25px;
+    /* Main PBQ Two-Pane Layout */
+    .wrap{
+      max-width:1240px;
+      width:100%;
+      margin:0 auto;
+      padding:12px 20px 28px;
+      flex:1;
+    }
+    .pbq-grid{
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .pbq-grid{grid-template-columns:1fr;}
     }
 
-    h1 { font-size: 26px; margin: 0; font-weight: 700; letter-spacing: -0.5px; }
-    .mode-ctrl { display: flex; align-items: center; gap: 15px; }
-    
-    .btn {
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
     }
-    .btn:hover { background: rgba(255, 255, 255, 0.1); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); }
-    .btn.primary:hover { background: var(--accent-hover); }
-    .btn.secondary { background: rgba(239, 68, 68, 0.2); border-color: var(--bad); }
-
-    .badge {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-family: var(--mono);
-      font-weight: bold;
-      text-transform: uppercase;
-      border: 1px solid transparent;
+    .card-hdr{
+      padding:14px 16px;
+      background:var(--panel-hdr);
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
     }
-    .badge.info { background: rgba(139, 92, 246, 0.15); color: #d8b4fe; border-color: rgba(139, 92, 246, 0.3); }
-    .badge.danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
+    .card-hdr h2{
+      margin:0;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .card-bd{
+      padding:16px;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+    /* Left Pane: Read-Only Ticket */
+    .section-title{
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.6px;
+      color:var(--muted);
+      margin:0 0 8px;
+    }
+    .ticket-quote{
+      background:rgba(0,0,0,0.22);
+      border-left:4px solid var(--warn);
+      padding:12px;
+      border-radius:0 8px 8px 0;
+      font-size:13px;
+      line-height:1.45;
+      margin-bottom:16px;
+    }
+    .baseline-box{
+      background:rgba(59,130,246,0.08);
+      border:1px solid rgba(59,130,246,0.28);
+      border-left:4px solid var(--accent);
+      border-radius:0 8px 8px 0;
+      padding:12px;
+      font-size:12.5px;
+      line-height:1.5;
+      margin-bottom:16px;
+    }
+    .baseline-box ul{
+      margin:0;
+      padding-left:18px;
+    }
+    .baseline-box li{margin-bottom:4px;}
+    .baseline-box li:last-child{margin-bottom:0;}
+
+    .spec-list{
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:rgba(0,0,0,0.18);
+      overflow:hidden;
+    }
+    .spec-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 12px;
+      font-size:12px;
+      border-bottom:1px solid var(--line);
+      gap:8px;
+    }
+    .spec-row:last-child{border-bottom:none;}
+    .spec-k{color:var(--muted);}
+    .spec-v{font-family:var(--mono); font-size:11.5px; text-align:right; color:var(--text);}
+
+    /* Right Pane: Tabbed Workspace */
+    .tab-bar{
+      display:flex;
+      background:var(--panel-hdr);
+      border-bottom:1px solid var(--line);
+      overflow-x:auto;
+    }
+    .tab-btn{
+      background:transparent;
+      border:none;
+      border-bottom:3px solid transparent;
+      color:var(--muted);
+      padding:12px 18px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      white-space:nowrap;
+      transition:color 0.15s, background 0.15s;
+      border-radius:0;
+    }
+    .tab-btn:hover{
+      color:var(--text);
+      background:rgba(255,255,255,0.04);
+    }
+    .tab-btn.active{
+      color:var(--text);
+      border-bottom-color:var(--accent);
+      background:rgba(59,130,246,0.08);
+    }
+    .tab-pane{
+      display:none;
+      padding:18px;
+    }
+    .tab-pane.active{display:block;}
+    .pane-desc{
+      font-size:12.5px;
+      color:var(--muted);
+      margin:0 0 14px;
+      line-height:1.45;
     }
 
-    .card-hdr {
-      background: var(--panel-hdr);
-      padding: 18px 24px;
-      font-weight: 700;
-      font-size: 18px;
-      border-bottom: 1px solid var(--border);
+    /* RAID 10 Chassis Grid */
+    .legend{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .legend-item{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    .led{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      display:inline-block;
+      flex-shrink:0;
+    }
+    .led.green{ background:var(--good); box-shadow:0 0 8px rgba(57,217,138,0.7); }
+    .led.red{ background:var(--bad); box-shadow:0 0 8px rgba(255,107,107,0.8); }
+    .led.amber{
+      background:var(--warn);
+      box-shadow:0 0 8px rgba(255,204,102,0.8);
+      animation: blink 1.1s infinite;
+    }
+    @keyframes blink{
+      0%, 100%{ opacity:1; }
+      50%{ opacity:0.25; }
     }
 
-    .card-bd { padding: 24px; }
-
-    .prompt {
-      background: rgba(0, 0, 0, 0.2);
-      border-left: 4px solid var(--accent);
-      padding: 20px;
-      border-radius: 6px;
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 25px;
+    .pairs-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+      margin-bottom:16px;
+    }
+    @media (max-width: 720px){
+      .pairs-grid{grid-template-columns:1fr;}
+    }
+    .pair-group{
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:rgba(0,0,0,0.2);
+      padding:10px;
+    }
+    .pair-label{
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      color:var(--muted);
+      margin-bottom:8px;
+      display:flex;
+      justify-content:space-between;
+    }
+    .bay-row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:8px;
+    }
+    .bay-card{
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:var(--panel2);
+      padding:10px;
+      cursor:pointer;
+      transition:border-color 0.15s, background 0.15s;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .bay-card:hover{
+      border-color:rgba(255,255,255,0.3);
+      background:rgba(255,255,255,0.04);
+    }
+    .bay-card.selected{
+      border-color:var(--accent);
+      box-shadow:0 0 0 2px rgba(59,130,246,0.25);
+    }
+    .bay-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:700;
+      font-size:12.5px;
+    }
+    .bay-meta{
+      font-family:var(--mono);
+      font-size:11px;
+      color:var(--muted);
+    }
+    .bay-action-tag{
+      font-size:10.5px;
+      font-weight:700;
+      padding:2px 6px;
+      border-radius:4px;
+      background:rgba(59,130,246,0.18);
+      color:#93c5fd;
+      align-self:flex-start;
     }
 
-    /* Configuration Matrix Table Layout */
-    .raid-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
+    /* Bay Inspector Panel */
+    .inspector{
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:rgba(0,0,0,0.22);
+      padding:14px;
+    }
+    .inspector-hdr{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .inspector-hdr h3{
+      margin:0;
+      font-size:14px;
+    }
+    .smart-alert{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:6px;
+      margin-bottom:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.03);
+    }
+    .smart-alert.bad{ border-color:rgba(255,107,107,0.45); color:#fca5a5; background:rgba(255,107,107,0.08); }
+    .smart-alert.warn{ border-color:rgba(255,204,102,0.45); color:#fde68a; background:rgba(255,204,102,0.08); }
+    .smart-alert.good{ border-color:rgba(57,217,138,0.35); color:#6ee7b7; background:rgba(57,217,138,0.06); }
+
+    /* Form Controls */
+    label{
+      display:block;
+      font-size:12px;
+      font-weight:600;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    select, button{
+      font-family:var(--sans);
+      border-radius:8px;
+      border:1px solid var(--line);
+      background:var(--panel2);
+      color:var(--text);
+      outline:none;
+    }
+    select{
+      width:100%;
+      padding:9px 10px;
+      font-size:13px;
+      cursor:pointer;
+      color-scheme:dark;
+    }
+    select:focus{border-color:var(--accent);}
+    select option{
+      background-color:var(--panel2);
+      color:var(--text);
+    }
+    button{
+      cursor:pointer;
+      font-weight:700;
+      font-size:13px;
+      padding:8px 14px;
+      transition:background 0.15s, transform 0.05s;
+    }
+    button:active{transform:translateY(1px);}
+    .btn-primary{
+      background:var(--accent);
+      border-color:var(--accent);
+      color:#fff;
+    }
+    .btn-primary:hover{background:var(--accent-hover);}
+    .btn-ghost{background:rgba(255,255,255,0.05);}
+    .btn-ghost:hover{background:rgba(255,255,255,0.1);}
+    .btn-sm{padding:5px 10px; font-size:12px;}
+
+    /* Tab 2: RAID Matrix Table */
+    .raid-table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+    }
+    .raid-table th{
+      text-align:left;
+      padding:10px 12px;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      color:var(--muted);
+      background:rgba(0,0,0,0.22);
+      border-bottom:1px solid var(--line);
+    }
+    .raid-table td{
+      padding:12px;
+      border-bottom:1px solid var(--line);
+      vertical-align:middle;
+    }
+    .raid-table tr:last-child td{border-bottom:none;}
+
+    /* Badges */
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      font-size:11.5px;
+      font-weight:700;
+      padding:4px 9px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.04);
+      color:var(--muted);
+    }
+    .badge.good{border-color:rgba(57,217,138,0.45); color:var(--good); background:rgba(57,217,138,0.08);}
+    .badge.bad{border-color:rgba(255,107,107,0.45); color:var(--bad); background:rgba(255,107,107,0.08);}
+    .badge.warn{border-color:rgba(255,204,102,0.45); color:var(--warn); background:rgba(255,204,102,0.08);}
+
+    /* Bottom Action Bar & Output */
+    .action-bar{
+      padding:14px 18px;
+      background:var(--panel-hdr);
+      border-top:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .action-group{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .diag-drawer{
+      display:none;
+      padding:14px 18px;
+      border-top:1px solid var(--line);
+      background:rgba(0,0,0,0.28);
+    }
+    .diag-drawer.open{display:block;}
+    .diag-log{
+      font-family:var(--mono);
+      font-size:12px;
+      line-height:1.45;
+      color:#dbe4ff;
+      white-space:pre-wrap;
+      margin:0;
+    }
+    .result-box{
+      display:none;
+      padding:16px 18px;
+      border-top:1px solid var(--line);
+      background:rgba(15,23,48,0.92);
+    }
+    .result-box h3{margin:0 0 6px; font-size:15px;}
+    .result-row{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      margin:8px 0;
+      font-size:13px;
+    }
+    .explain{
+      margin-top:3px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.4;
     }
 
-    .raid-table th {
-      background: var(--panel-hdr);
-      text-align: left;
-      padding: 16px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      border-bottom: 2px solid var(--border);
+    footer{
+      max-width:1240px;
+      width:100%;
+      margin:0 auto;
+      padding:0 20px 24px;
+      color:var(--muted);
+      font-size:12px;
     }
 
-    .raid-table td {
-      padding: 20px 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 15.5px;
-    }
-
-    select {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    select:focus { border-color: var(--accent); }
-    select option { background: #0f172a; }
-
-    /* Results layout */
-    .results-box {
-      margin-top: 25px;
-      padding: 20px;
-      border-radius: 10px;
-      background: rgba(0,0,0,0.3);
-      border: 1px solid var(--border);
-    }
-    .results-box h3 { margin: 0 0 15px; font-size: 16px; }
-    
-    .feedback-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14px;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .instr-overlay{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center; padding:20px; }
+    /* Instructions Modal */
+    .instr-overlay{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center; padding:20px; }
     .instr-overlay.open{ display:flex; }
-    .instr-modal{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius,12px); max-width:640px; width:100%; max-height:85vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
-    .instr-modal-hdr{ display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--border); background:var(--panel-hdr, rgba(255,255,255,0.06)); position:sticky; top:0; }
-    .instr-modal-hdr h2{ margin:0; font-size:16px; }
-    .instr-modal-close{ background:transparent; border:1px solid var(--border); color:var(--text); border-radius:6px; width:30px; height:30px; cursor:pointer; font-size:16px; line-height:1; }
-    .instr-modal-bd{ padding:20px; font-size:13.5px; line-height:1.6; color:var(--text); }
-    .instr-modal-bd h3{ font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin:18px 0 8px; }
+    .instr-modal{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); max-width:620px; width:100%; max-height:85vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+    .instr-modal-hdr{ display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--panel-hdr); }
+    .instr-modal-hdr h2{ margin:0; font-size:15px; }
+    .instr-modal-close{ background:transparent; border:1px solid var(--line); color:var(--text); border-radius:6px; width:28px; height:28px; padding:0; cursor:pointer; }
+    .instr-modal-bd{ padding:18px; font-size:13px; line-height:1.55; }
+    .instr-modal-bd h3{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin:14px 0 6px; }
     .instr-modal-bd h3:first-child{ margin-top:0; }
-    .instr-modal-bd ol, .instr-modal-bd ul{ margin:0 0 8px; padding-left:20px; }
-    .instr-modal-bd p{ margin:0 0 10px; }
+    .instr-modal-bd ol{ margin:0 0 10px; padding-left:20px; }
   </style>
 </head>
 <body>
-<nav style="padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2);"><a href="../index.html" style="color: #93c5fd; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">← Back to Simulations</a></nav>
+
+  <nav>
+    <a href="../index.html">← Back to Simulations</a>
+    <div class="nav-controls">
+      <button class="btn-ghost btn-sm" id="instructions-btn" type="button">📘 Instructions</button>
+      <div class="pill">
+        Mode: <strong id="modeLabel">Practice</strong>
+        <button class="btn-ghost btn-sm" id="toggleModeBtn" type="button">Switch to Exam</button>
+      </div>
+    </div>
+  </nav>
+
   <header>
-    <div>
-      <h1>RAID Storage Configuration Simulation</h1>
-    </div>
-    <div class="mode-ctrl">
-      <button class="btn" id="instructions-btn" type="button">📘 Instructions</button>
-      <span class="badge info" id="mode-indicator">Mode: Training</span>
-      <button class="btn" id="toggle-mode-btn">Switch Mode</button>
-    </div>
+    <h1>CompTIA A+ Core 1 PBQ: RAID Storage Troubleshooting &amp; Configuration</h1>
+    <p class="sub">Inspect the degraded 8-drive RAID 10 array, select proper replacement drives from the parts locker, and complete the RAID capacity matrix.</p>
   </header>
 
   <div class="instr-overlay" id="instructions-modal" role="dialog" aria-modal="true" aria-labelledby="instructions-modal-title">
@@ -201,256 +551,473 @@
       </div>
       <div class="instr-modal-bd">
         <h3>Objective</h3>
-        <p>Fill in the minimum drive count and usable capacity for RAID 0, 1, 5, and 10, given four 4 TB drives.</p>
-        <h3>How to Use This Simulator</h3>
+        <p>Stabilize a degraded enterprise RAID 10 server by replacing the appropriate drives without violating hardware compatibility rules, then verify RAID capacity fundamentals.</p>
+        <h3>Workflow</h3>
         <ol>
-          <li>Fill in both dropdowns (Minimum Drives Required, Usable Capacity) for all four RAID levels.</li>
-          <li>Click <strong>Evaluate Matrix</strong> to grade your answers.</li>
-          <li>Use <strong>Switch Mode</strong> (Training/Exam) in the header to control whether you see the math explanation for each row afterward.</li>
+          <li>Review the <strong>Help Desk Ticket</strong>, <strong>Replacement Policy</strong>, and <strong>Array Baseline Specs</strong> on the left.</li>
+          <li>In <strong>Tab 1 (Degraded Array Replacement)</strong>, click any drive bay to inspect its SMART/status telemetry and decide whether to keep the drive or replace it from the parts locker.</li>
+          <li>In <strong>Tab 2 (RAID Capacity Matrix)</strong>, select the minimum drive count and usable capacity for RAID 0, 1, 5, and 10 (assuming four 4 TB drives).</li>
+          <li>Use <strong>Run Array Check</strong> for an ungraded self-check, then click <strong>Submit</strong> to grade both tabs.</li>
         </ol>
-        <h3>On Exam Day</h3>
-        <p>RAID capacity PBQs expect you to do the parity/mirroring math once and commit — work it out on paper before selecting an answer rather than guessing between dropdown options.</p>
       </div>
     </div>
   </div>
 
-  <main class="container">
-    
-    <section class="card">
-      <div class="card-hdr">Deployment Scenario &amp; Hardware Bounds</div>
-      <div class="card-bd">
-        <div class="prompt">
-          <strong>Infrastructure Deployment Specifications:</strong><br>
-          An enterprise database host server must be provisioned with local storage infrastructure. The network operations team has delivered exactly <strong>four (4) brand new 4 TB hard drives</strong> to mount into the chassis storage backplane.<br><br>
-          You are required to evaluate each of the core RAID levels listed below against these physical constraints. Fill out the deployment configuration matrix completely to specify drive minimums and net usable capacity limits for each configuration option based on using <strong>4 TB drives</strong>.
+  <main class="wrap">
+    <div class="pbq-grid">
+
+      <!-- LEFT PANE: Read-Only Ticket & Baseline -->
+      <aside class="card" aria-label="Help Desk Ticket">
+        <div class="card-hdr">
+          <h2>Storage Alert #7104</h2>
+          <span class="badge warn" id="ticketStatusBadge">Degraded</span>
         </div>
-      </div>
-    </section>
+        <div class="card-bd">
+          <div class="section-title">Controller Alert</div>
+          <div class="ticket-quote">
+            “Storage server <strong>DB-SRV01</strong> is reporting a degraded RAID 10 array. The array is still online, but drive bay indicator lights require immediate technician review before data loss occurs.”
+          </div>
 
-    <section class="card">
-      <div class="card-hdr">RAID Level Logical Parameters Configuration Matrix</div>
-      <div class="card-bd">
-        
-        <table class="raid-table">
-          <thead>
-            <tr>
-              <th style="width: 15%;">RAID Level</th>
-              <th style="width: 45%;">Core Array Technical Characteristics / Operational Use Case</th>
-              <th style="width: 20%;">Minimum Drives Required</th>
-              <th style="width: 20%;">Usable Capacity (Given 4 TB Drives)</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-            <tr>
-              <td style="font-weight: 700; color: #cbd5e1; font-family: var(--mono); font-size: 18px;">RAID 0</td>
-              <td class="protocol-desc">Pure data striping layout. Splits block arrays evenly cross filesystems to ensure peak read/write throughput performance. Provides <strong>zero fault tolerance</strong>.</td>
-              <td>
-                <select id="min-drives-r0">
-                  <option value="">-- Choose Min --</option>
-                  <option value="1">1 Drive</option>
-                  <option value="2">2 Drives</option>
-                  <option value="3">3 Drives</option>
-                  <option value="4">4 Drives</option>
-                </select>
-              </td>
-              <td>
-                <select id="capacity-r0">
-                  <option value="">-- Choose Capacity --</option>
-                  <option value="4">4 TB Usable</option>
-                  <option value="8">8 TB Usable (All Drives Mapped)</option>
-                  <option value="12">12 TB Usable</option>
-                  <option value="16">16 TB Usable (All Drives Mapped)</option>
-                </select>
-              </td>
-            </tr>
+          <div class="section-title">Replacement Policy</div>
+          <div class="baseline-box">
+            <ul>
+              <li>Replace any <strong>failed</strong> drive and any drive reporting a <strong>SMART predictive failure</strong>. Leave healthy drives installed.</li>
+              <li>Exact original models are out of stock. Match <strong>media type (HDD)</strong> and <strong>interface (SAS)</strong>.</li>
+              <li>Replacement drives must meet or exceed the <strong>minimum capacity (4 TB)</strong> and <strong>minimum speed (7,200 RPM)</strong> of the array.</li>
+            </ul>
+          </div>
 
-            <tr>
-              <td style="font-weight: 700; color: #cbd5e1; font-family: var(--mono); font-size: 18px;">RAID 1</td>
-              <td class="protocol-desc">Pure data mirroring configuration layout. Replicates a single data master stream onto a matching shadow disk to ensure basic hardware redundancy checks.</td>
-              <td>
-                <select id="min-drives-r1">
-                  <option value="">-- Choose Min --</option>
-                  <option value="1">1 Drive</option>
-                  <option value="2">2 Drives</option>
-                  <option value="3">3 Drives</option>
-                  <option value="4">4 Drives</option>
-                </select>
-              </td>
-              <td>
-                <select id="capacity-r1">
-                  <option value="">-- Choose Capacity --</option>
-                  <option value="4">4 TB Usable (Mirror Overhead Drop)</option>
-                  <option value="8">8 TB Usable</option>
-                  <option value="12">12 TB Usable</option>
-                  <option value="16">16 TB Usable</option>
-                </select>
-              </td>
-            </tr>
+          <div class="section-title">Current Array Baseline</div>
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="spec-k">RAID Level</span>
+              <span class="spec-v">RAID 10 (8 Drives)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k">Original Drive Spec</span>
+              <span class="spec-v">4 TB SAS HDD</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k">Spindle Speed</span>
+              <span class="spec-v">7,200 RPM</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k">Usable Capacity</span>
+              <span class="spec-v">16 TB (4 × 4 TB)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k">Hot-Swap Backplane</span>
+              <span class="spec-v">SAS Enterprise</span>
+            </div>
+          </div>
+        </div>
+      </aside>
 
-            <tr>
-              <td style="font-weight: 700; color: #cbd5e1; font-family: var(--mono); font-size: 18px;">RAID 5</td>
-              <td class="protocol-desc">Striped block architecture with distributed parity checks. Ensures high transaction execution speed while allowing the array to survive **exactly one single disk drop**.</td>
-              <td>
-                <select id="min-drives-r5">
-                  <option value="">-- Choose Min --</option>
-                  <option value="1">1 Drive</option>
-                  <option value="2">2 Drives</option>
-                  <option value="3">3 Drives</option>
-                  <option value="4">4 Drives</option>
-                </select>
-              </td>
-              <td>
-                <select id="capacity-r5">
-                  <option value="">-- Choose Capacity --</option>
-                  <option value="4">4 TB Usable</option>
-                  <option value="8">8 TB Usable</option>
-                  <option value="12">12 TB Usable (Single Parity Loss Math)</option>
-                  <option value="16">16 TB Usable</option>
-                </select>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="font-weight: 700; color: #cbd5e1; font-family: var(--mono); font-size: 18px;">RAID 10</td>
-              <td class="protocol-desc">A complex nested stripe of mirrors layout. Combines the speed performance metrics of disk striping with the robust redundancy advantages of mirroring structures.</td>
-              <td>
-                <select id="min-drives-r10">
-                  <option value="">-- Choose Min --</option>
-                  <option value="1">1 Drive</option>
-                  <option value="2">2 Drives</option>
-                  <option value="3">3 Drives</option>
-                  <option value="4">4 Drives</option>
-                </select>
-              </td>
-              <td>
-                <select id="capacity-r10">
-                  <option value="">-- Choose Capacity --</option>
-                  <option value="4">4 TB Usable</option>
-                  <option value="8">8 TB Usable (50% Mirror Redundancy Cost)</option>
-                  <option value="12">12 TB Usable</option>
-                  <option value="16">16 TB Usable</option>
-                </select>
-              </td>
-            </tr>
-
-          </tbody>
-        </table>
-
-        <div style="display:flex; gap:12px; margin-top:30px;">
-          <button class="btn primary" id="submit-btn">Evaluate Matrix</button>
-          <button class="btn secondary" id="reset-btn">Reset Grid selections</button>
+      <!-- RIGHT PANE: Tabbed Workspace -->
+      <section class="card" aria-label="RAID Management Console">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="array" role="tab">1. Degraded Array Replacement</button>
+          <button class="tab-btn" data-tab="matrix" role="tab">2. RAID Capacity Matrix</button>
         </div>
 
-        <div id="grading-output" style="display:none;">
-          <div class="results-box">
-            <h3 id="score-title">Evaluation Results</h3>
-            <div id="feedback-list"></div>
+        <!-- TAB 1: Degraded Array Replacement -->
+        <div class="tab-pane active" id="tab-array">
+          <p class="pane-desc">Click a drive bay below to inspect its health and choose whether to leave it installed or replace it from the parts locker.</p>
+
+          <div class="legend">
+            <span class="legend-item"><span class="led green"></span> Healthy / Online</span>
+            <span class="legend-item"><span class="led amber"></span> SMART Predictive Failure</span>
+            <span class="legend-item"><span class="led red"></span> Failed / Offline</span>
+          </div>
+
+          <div class="pairs-grid" id="chassisGrid"></div>
+
+          <div class="inspector" id="bayInspector">
+            <div class="inspector-hdr">
+              <h3 id="inspTitle">Bay 0 — Drive Inspector</h3>
+              <span class="badge good" id="inspStatusBadge">Online</span>
+            </div>
+            <div class="smart-alert good" id="inspSmartText"></div>
+            <div class="field">
+              <label for="bayActionSelect">Action for <span id="inspBayLabel">Bay 0</span>:</label>
+              <select id="bayActionSelect">
+                <option value="keep">No Action — Keep Current Drive Installed</option>
+                <option value="ssd-4tb-sas">Replace with: 4 TB SAS SSD (Enterprise Flash)</option>
+                <option value="hdd-4tb-sata-7200">Replace with: 4 TB SATA HDD (7,200 RPM)</option>
+                <option value="hdd-2tb-sas-7200">Replace with: 2 TB SAS HDD (7,200 RPM)</option>
+                <option value="hdd-4tb-sas-5400">Replace with: 4 TB SAS HDD (5,400 RPM)</option>
+                <option value="hdd-6tb-sas-10k">Replace with: 6 TB SAS HDD (10,000 RPM)</option>
+              </select>
+            </div>
           </div>
         </div>
 
-      </div>
-    </section>
+        <!-- TAB 2: RAID Capacity Matrix -->
+        <div class="tab-pane" id="tab-matrix">
+          <p class="pane-desc">For a separate server provisioned with <strong>four (4) 4 TB drives</strong>, specify the minimum drive count and net usable capacity for each RAID level.</p>
 
+          <table class="raid-table">
+            <thead>
+              <tr>
+                <th style="width:14%;">RAID</th>
+                <th style="width:42%;">Characteristics</th>
+                <th style="width:22%;">Min Drives</th>
+                <th style="width:22%;">Usable (4 × 4 TB)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700; font-family:var(--mono);">RAID 0</td>
+                <td style="font-size:12.5px; color:var(--muted);">Striping only. Maximum performance, zero fault tolerance.</td>
+                <td>
+                  <select id="min-r0">
+                    <option value="">-- Select --</option>
+                    <option value="1">1 Drive</option>
+                    <option value="2">2 Drives</option>
+                    <option value="3">3 Drives</option>
+                    <option value="4">4 Drives</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="cap-r0">
+                    <option value="">-- Select --</option>
+                    <option value="4">4 TB</option>
+                    <option value="8">8 TB</option>
+                    <option value="12">12 TB</option>
+                    <option value="16">16 TB</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; font-family:var(--mono);">RAID 1</td>
+                <td style="font-size:12.5px; color:var(--muted);">Mirroring. Duplicates data across a drive pair for redundancy.</td>
+                <td>
+                  <select id="min-r1">
+                    <option value="">-- Select --</option>
+                    <option value="1">1 Drive</option>
+                    <option value="2">2 Drives</option>
+                    <option value="3">3 Drives</option>
+                    <option value="4">4 Drives</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="cap-r1">
+                    <option value="">-- Select --</option>
+                    <option value="4">4 TB</option>
+                    <option value="8">8 TB</option>
+                    <option value="12">12 TB</option>
+                    <option value="16">16 TB</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; font-family:var(--mono);">RAID 5</td>
+                <td style="font-size:12.5px; color:var(--muted);">Striping with distributed parity. Survives one drive failure.</td>
+                <td>
+                  <select id="min-r5">
+                    <option value="">-- Select --</option>
+                    <option value="1">1 Drive</option>
+                    <option value="2">2 Drives</option>
+                    <option value="3">3 Drives</option>
+                    <option value="4">4 Drives</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="cap-r5">
+                    <option value="">-- Select --</option>
+                    <option value="4">4 TB</option>
+                    <option value="8">8 TB</option>
+                    <option value="12">12 TB</option>
+                    <option value="16">16 TB</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; font-family:var(--mono);">RAID 10</td>
+                <td style="font-size:12.5px; color:var(--muted);">Stripe of mirrors. High speed and redundancy; survives 1 failure per mirror pair.</td>
+                <td>
+                  <select id="min-r10">
+                    <option value="">-- Select --</option>
+                    <option value="1">1 Drive</option>
+                    <option value="2">2 Drives</option>
+                    <option value="3">3 Drives</option>
+                    <option value="4">4 Drives</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="cap-r10">
+                    <option value="">-- Select --</option>
+                    <option value="4">4 TB</option>
+                    <option value="8">8 TB</option>
+                    <option value="12">12 TB</option>
+                    <option value="16">16 TB</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-bar">
+          <div class="action-group">
+            <button class="btn-ghost" type="button" id="runCheckBtn">Run Array Check</button>
+            <span class="badge" id="checkBadge">Not checked</span>
+          </div>
+          <div class="action-group">
+            <button class="btn-ghost" type="button" id="resetBtn">Reset</button>
+            <button class="btn-primary" type="button" id="submitBtn">Submit</button>
+          </div>
+        </div>
+
+        <!-- Diagnostic Drawer -->
+        <div class="diag-drawer" id="diagDrawer">
+          <pre class="diag-log" id="diagLog"></pre>
+        </div>
+
+        <!-- Grading Output -->
+        <div class="result-box" id="resultBox">
+          <h3 id="resultTitle">Results</h3>
+          <div id="resultSummary" style="font-size:12.5px; color:var(--muted); margin-bottom:10px;"></div>
+          <div id="resultDetails"></div>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <script>
-    const state = { mode: 'training' };
+  <footer>
+    <strong>Instructor-designed training simulation.</strong> Aligned with CompTIA A+ Core 1 (220-1201) RAID &amp; storage troubleshooting objectives.
+  </footer>
 
-    // Selection Elements Matrix Links
-    const r0Min = document.getElementById('min-drives-r0');
-    const r0Cap = document.getElementById('capacity-r0');
-    const r1Min = document.getElementById('min-drives-r1');
-    const r1Cap = document.getElementById('capacity-r1');
-    const r5Min = document.getElementById('min-drives-r5');
-    const r5Cap = document.getElementById('capacity-r5');
-    const r10Min = document.getElementById('min-drives-r10');
-    const r10Cap = document.getElementById('capacity-r10');
+<script>
+const state = {
+  mode: "practice",
+  selectedBay: 2, // Start focused on the failed bay
+  bays: [
+    { id:0, pair:"Pair A", status:"healthy", led:"green", label:"Online", smart:"SMART Status: OK | Reallocated Sectors: 0 | Temp: 34°C", action:"keep" },
+    { id:1, pair:"Pair A", status:"healthy", led:"green", label:"Online", smart:"SMART Status: OK | Reallocated Sectors: 0 | Temp: 35°C", action:"keep" },
+    { id:2, pair:"Pair B", status:"failed",  led:"red",   label:"FAILED", smart:"CRITICAL: Drive Offline / Spindle Motor Fault. Immediate replacement required.", action:"keep" },
+    { id:3, pair:"Pair B", status:"healthy", led:"green", label:"Online", smart:"SMART Status: OK | Reallocated Sectors: 0 | Temp: 36°C", action:"keep" },
+    { id:4, pair:"Pair C", status:"healthy", led:"green", label:"Online", smart:"SMART Status: OK | Reallocated Sectors: 0 | Temp: 35°C", action:"keep" },
+    { id:5, pair:"Pair C", status:"smart",   led:"amber", label:"SMART Warning", smart:"WARNING: SMART Predictive Failure — Reallocated Sectors: 418 (Threshold Exceeded). Failure imminent.", action:"keep" },
+    { id:6, pair:"Pair D", status:"healthy", led:"green", label:"Online", smart:"SMART Status: OK | Reallocated Sectors: 0 | Temp: 33°C", action:"keep" },
+    { id:7, pair:"Pair D", status:"healthy", led:"green", label:"Online", smart:"SMART Status: OK | Reallocated Sectors: 0 | Temp: 34°C", action:"keep" }
+  ]
+};
 
-    // Toggle Mode
-    const modeIndicator = document.getElementById('mode-indicator');
-    const toggleModeBtn = document.getElementById('toggle-mode-btn');
+const CORRECT_DRIVE = "hdd-6tb-sas-10k";
+const DRIVE_LABELS = {
+  "keep": "Keep Current",
+  "ssd-4tb-sas": "4 TB SAS SSD",
+  "hdd-4tb-sata-7200": "4 TB SATA 7.2K",
+  "hdd-2tb-sas-7200": "2 TB SAS 7.2K",
+  "hdd-4tb-sas-5400": "4 TB SAS 5.4K",
+  "hdd-6tb-sas-10k": "6 TB SAS 10K"
+};
 
-    toggleModeBtn.addEventListener('click', () => {
-      state.mode = state.mode === 'training' ? 'exam' : 'training';
-      modeIndicator.textContent = `Mode: ${state.mode === 'training' ? 'Training' : 'Exam'}`;
-      modeIndicator.className = `badge ${state.mode === 'training' ? 'info' : 'danger'}`;
-      document.getElementById('grading-output').style.display = 'none';
-    });
+const els = {
+  modeLabel: document.getElementById("modeLabel"),
+  toggleModeBtn: document.getElementById("toggleModeBtn"),
+  ticketStatusBadge: document.getElementById("ticketStatusBadge"),
+  chassisGrid: document.getElementById("chassisGrid"),
+  inspTitle: document.getElementById("inspTitle"),
+  inspStatusBadge: document.getElementById("inspStatusBadge"),
+  inspSmartText: document.getElementById("inspSmartText"),
+  inspBayLabel: document.getElementById("inspBayLabel"),
+  bayActionSelect: document.getElementById("bayActionSelect"),
+  runCheckBtn: document.getElementById("runCheckBtn"),
+  checkBadge: document.getElementById("checkBadge"),
+  diagDrawer: document.getElementById("diagDrawer"),
+  diagLog: document.getElementById("diagLog"),
+  resetBtn: document.getElementById("resetBtn"),
+  submitBtn: document.getElementById("submitBtn"),
+  resultBox: document.getElementById("resultBox"),
+  resultTitle: document.getElementById("resultTitle"),
+  resultSummary: document.getElementById("resultSummary"),
+  resultDetails: document.getElementById("resultDetails")
+};
 
-    // Reset Selections Action
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      r0Min.value = r0Cap.value = r1Min.value = r1Cap.value = "";
-      r5Min.value = r5Cap.value = r10Min.value = r10Cap.value = "";
-      document.getElementById('grading-output').style.display = 'none';
-    });
+function badgeSet(el, text, kind){
+  el.textContent = text;
+  el.classList.remove("good","bad","warn");
+  if(kind) el.classList.add(kind);
+}
 
-    // Evaluation Metric Logic
-    document.getElementById('submit-btn').addEventListener('click', () => {
-      const grading = [
-        { name: "RAID 0 Minimum Physical Hardware Requirement", pass: r0Min.value === "2", why: "RAID 0 striping requires a minimum baseline of 2 active drives to split block structures cross filesystems." },
-        { name: "RAID 0 Array Volume Usable Sizing Calculus", pass: r0Cap.value === "16", why: "Striped volumes sacrifice zero blocks to backup redundancy. 4 active drives × 4 TB individual size = 16 TB aggregate usable volume space." },
-        
-        { name: "RAID 1 Minimum Physical Hardware Requirement", pass: r1Min.value === "2", why: "RAID 1 mirroring strictly functions by duplexing data traffic across an internal pair of exactly 2 drives." },
-        { name: "RAID 1 Array Volume Usable Sizing Calculus", pass: r1Cap.value === "4", why: "A pure mirrored configuration caps overall volume storage limits down to the metric of a single drive block. Given 4 TB drive hardware, usable size equals 4 TB." },
-        
-        { name: "RAID 5 Minimum Physical Hardware Requirement", pass: r5Min.value === "3", why: "Distributed parity calculations require a mandatory framework baseline of at least 3 physical disk nodes to operate." },
-        { name: "RAID 5 Array Volume Usable Sizing Calculus (Parity Loss Trap)", pass: r5Cap.value === "12", why: "RAID 5 distributed parity calculations penalize total capacity size metrics by exactly the capacity of 1 drive block: (4 total drives - 1) × 4 TB capacity = 12 TB usable volume storage." },
-        
-        { name: "RAID 10 Minimum Physical Hardware Requirement", pass: r10Min.value === "4", why: "A nested stripe of mirrored drive sets requires an operational baseline of at least 4 active disk controllers to initialize." },
-        { name: "RAID 10 Array Volume Usable Sizing Calculus (Mirror Overhead Check)", pass: r10Cap.value === "8", why: "RAID 10 allocates exactly half of the aggregate physical drive array raw storage footprint block vectors exclusively to mirror safety backups. 16 TB raw block space / 2 = 8 TB net usable logical allocation volume." }
-      ];
+/* Tab Switching */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
 
-      const list = document.getElementById('feedback-list');
-      const outputDiv = document.getElementById('grading-output');
-      const title = document.getElementById('score-title');
+/* Render 8-Bay RAID 10 Chassis */
+function renderChassis(){
+  const pairs = ["Pair A", "Pair B", "Pair C", "Pair D"];
+  els.chassisGrid.innerHTML = pairs.map((pName, idx) => {
+    const pairBays = state.bays.filter(b => b.pair === pName);
+    return `
+      <div class="pair-group">
+        <div class="pair-label">
+          <span>Mirror ${pName}</span>
+          <span>RAID 1 Sub-Array ${idx + 1}</span>
+        </div>
+        <div class="bay-row">
+          ${pairBays.map(b => `
+            <div class="bay-card ${state.selectedBay === b.id ? "selected" : ""}" onclick="selectBay(${b.id})">
+              <div class="bay-top">
+                <span>Bay ${b.id}</span>
+                <span class="led ${b.led}" title="${b.label}"></span>
+              </div>
+              <div class="bay-meta">4 TB SAS 7.2K • ${b.label}</div>
+              ${b.action !== "keep" ? `<span class="bay-action-tag">Queued: ${DRIVE_LABELS[b.action]}</span>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+  renderInspector();
+}
 
-      list.innerHTML = '';
-      outputDiv.style.display = 'block';
+function selectBay(id){
+  state.selectedBay = id;
+  renderChassis();
+}
 
-      if (state.mode === 'exam') {
-        title.textContent = "Submission Captured";
-        list.innerHTML = `<div class="feedback-item"><em>Exam feedback is minimized. Final system grading is processed post-submission.</em></div>`;
-        return;
-      }
+function renderInspector(){
+  const b = state.bays[state.selectedBay];
+  els.inspTitle.textContent = `Bay ${b.id} (${b.pair}) — 4 TB SAS HDD (7,200 RPM)`;
+  els.inspBayLabel.textContent = `Bay ${b.id}`;
+  els.inspSmartText.textContent = b.smart;
+  els.inspSmartText.className = "smart-alert " + (b.status === "failed" ? "bad" : (b.status === "smart" ? "warn" : "good"));
+  badgeSet(els.inspStatusBadge, b.label, b.status === "failed" ? "bad" : (b.status === "smart" ? "warn" : "good"));
+  els.bayActionSelect.value = b.action;
+}
 
-      const total = grading.length;
-      const passed = grading.filter(g => g.pass).length;
-      const allPassed = passed === total;
+els.bayActionSelect.addEventListener("change", () => {
+  state.bays[state.selectedBay].action = els.bayActionSelect.value;
+  renderChassis();
+});
 
-      title.textContent = allPassed ? "Matrix Specifications Approved!" : `Review Needed (${passed}/${total} Parameters Verified)`;
+/* Ungraded Array Self-Check */
+els.runCheckBtn.addEventListener("click", () => {
+  const issues = [];
+  state.bays.forEach(b => {
+    if(b.status === "failed" && b.action === "keep"){
+      issues.push(`Bay ${b.id} is FAILED and has no replacement queued.`);
+    } else if(b.status === "smart" && b.action === "keep"){
+      issues.push(`Bay ${b.id} has a SMART Predictive Failure and should be replaced proactively.`);
+    } else if(b.status === "healthy" && b.action !== "keep"){
+      issues.push(`Bay ${b.id} is healthy — unnecessary replacement queued.`);
+    } else if(b.action !== "keep" && b.action !== CORRECT_DRIVE){
+      const reason = {
+        "ssd-4tb-sas": "mixes SSD flash media into an HDD array",
+        "hdd-4tb-sata-7200": "uses SATA interface instead of SAS",
+        "hdd-2tb-sas-7200": "is smaller than the 4 TB array member size",
+        "hdd-4tb-sas-5400": "is slower than the 7,200 RPM baseline"
+      }[b.action];
+      issues.push(`Bay ${b.id} replacement (${DRIVE_LABELS[b.action]}) is incompatible: ${reason}.`);
+    }
+  });
 
-      grading.forEach(g => {
-        const item = document.createElement('div');
-        item.className = 'feedback-item';
-        item.innerHTML = `
-          <span style="color:${g.pass ? 'var(--good)' : 'var(--bad)'}; font-weight:bold; margin-right:5px;">
-            ${g.pass ? '✓' : '✗'}
-          </span>
-          <div>
-            <strong>${g.name}</strong>
-            ${!g.pass ? `<div style="color:var(--muted); font-size:12.5px; margin-top:2px;">${g.why}</div>` : ''}
-          </div>
-        `;
-        list.appendChild(item);
-      });
-    });
+  els.diagDrawer.classList.add("open");
+  if(issues.length === 0){
+    badgeSet(els.checkBadge, "Array Ready", "good");
+    els.diagLog.textContent = "[Controller Check] PASS\n• Bay 2 (Failed) queued for 6 TB SAS 10K HDD (will rebuild as 4 TB member)\n• Bay 5 (SMART Warning) queued for 6 TB SAS 10K HDD\n• All 6 healthy drives left untouched\n• Remember to complete Tab 2 (RAID Capacity Matrix) before submitting.";
+  } else {
+    badgeSet(els.checkBadge, `${issues.length} Issue(s)`, "bad");
+    els.diagLog.textContent = "[Controller Check] Issues Detected:\n" + issues.map(i => `• ${i}`).join("\n");
+  }
+});
 
-    // Instructions Modal
-    (function(){
-      const btn = document.getElementById('instructions-btn');
-      const overlay = document.getElementById('instructions-modal');
-      const closeBtn = document.getElementById('instructions-close-btn');
-      if(!btn || !overlay) return;
-      function openModal(){ overlay.classList.add('open'); }
-      function closeModal(){ overlay.classList.remove('open'); }
-      btn.addEventListener('click', openModal);
-      closeBtn.addEventListener('click', closeModal);
-      overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
-      document.addEventListener('keydown', (e) => {
-        if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
-      });
-    })();
-  </script>
+/* Submit & Grade Both Tabs */
+els.submitBtn.addEventListener("click", () => {
+  const b2 = state.bays[2];
+  const b5 = state.bays[5];
+  const healthyUntouched = state.bays.filter(b => b.status === "healthy").every(b => b.action === "keep");
+
+  const r0Min = document.getElementById("min-r0").value;
+  const r0Cap = document.getElementById("cap-r0").value;
+  const r1Min = document.getElementById("min-r1").value;
+  const r1Cap = document.getElementById("cap-r1").value;
+  const r5Min = document.getElementById("min-r5").value;
+  const r5Cap = document.getElementById("cap-r5").value;
+  const r10Min = document.getElementById("min-r10").value;
+  const r10Cap = document.getElementById("cap-r10").value;
+
+  const checks = [
+    { key:"Bay 2 (Failed Drive) replaced with compatible HDD", pass: b2.action === CORRECT_DRIVE,
+      why:"Bay 2 is offline. Replace with the 6 TB SAS 10K HDD (matches HDD media and SAS interface, meets/exceeds 4 TB and 7,200 RPM)." },
+    { key:"Bay 5 (SMART Predictive Failure) replaced proactively", pass: b5.action === CORRECT_DRIVE,
+      why:"A SMART predictive failure indicates imminent drive death. Replace proactively with the 6 TB SAS 10K HDD before the rebuild stresses it." },
+    { key:"Healthy drives (Bays 0, 1, 3, 4, 6, 7) left installed", pass: healthyUntouched,
+      why:"Replacing healthy drives in a degraded RAID 10 risks taking a mirrored pair completely offline and causing total data loss." },
+    { key:"RAID 0 Matrix (Min: 2 Drives, Usable: 16 TB)", pass: r0Min === "2" && r0Cap === "16",
+      why:"RAID 0 requires at least 2 drives and uses 100% of capacity (4 × 4 TB = 16 TB)." },
+    { key:"RAID 1 Matrix (Min: 2 Drives, Usable: 4 TB)", pass: r1Min === "2" && r1Cap === "4",
+      why:"RAID 1 requires 2 drives and mirrors data, yielding the capacity of a single drive (4 TB)." },
+    { key:"RAID 5 Matrix (Min: 3 Drives, Usable: 12 TB)", pass: r5Min === "3" && r5Cap === "12",
+      why:"RAID 5 requires at least 3 drives and loses 1 drive's capacity to parity: (4 − 1) × 4 TB = 12 TB." },
+    { key:"RAID 10 Matrix (Min: 4 Drives, Usable: 8 TB)", pass: r10Min === "4" && r10Cap === "8",
+      why:"RAID 10 requires at least 4 drives and loses 50% of capacity to mirroring: (4 × 4 TB) / 2 = 8 TB." }
+  ];
+
+  const passed = checks.filter(c => c.pass).length;
+  const allPass = passed === checks.length;
+
+  els.resultBox.style.display = "block";
+  els.resultTitle.textContent = allPass ? "✅ Ticket Resolved — Array & Matrix Verified" : "❌ Review Needed";
+  els.resultSummary.textContent = `You met ${passed} of ${checks.length} required conditions.`;
+  badgeSet(els.ticketStatusBadge, allPass ? "Resolved" : "Degraded", allPass ? "good" : "warn");
+
+  els.resultDetails.innerHTML = checks.map(c => `
+    <div class="result-row">
+      <span class="badge ${c.pass ? "good" : "bad"}" style="min-width:58px; justify-content:center;">${c.pass ? "PASS" : "FAIL"}</span>
+      <div>
+        <div style="font-weight:700;">${c.key}</div>
+        ${state.mode === "practice" ? `<div class="explain">${c.why}</div>` : ""}
+      </div>
+    </div>
+  `).join("");
+});
+
+/* Reset */
+els.resetBtn.addEventListener("click", () => {
+  state.bays.forEach(b => b.action = "keep");
+  state.selectedBay = 2;
+  ["min-r0","cap-r0","min-r1","cap-r1","min-r5","cap-r5","min-r10","cap-r10"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  els.diagDrawer.classList.remove("open");
+  els.resultBox.style.display = "none";
+  badgeSet(els.checkBadge, "Not checked");
+  badgeSet(els.ticketStatusBadge, "Degraded", "warn");
+  renderChassis();
+});
+
+/* Mode Toggle */
+els.toggleModeBtn.addEventListener("click", () => {
+  state.mode = state.mode === "practice" ? "exam" : "practice";
+  els.modeLabel.textContent = state.mode === "practice" ? "Practice" : "Exam";
+  els.toggleModeBtn.textContent = state.mode === "practice" ? "Switch to Exam" : "Switch to Practice";
+});
+
+/* Instructions Modal */
+(function(){
+  const btn = document.getElementById("instructions-btn");
+  const overlay = document.getElementById("instructions-modal");
+  const closeBtn = document.getElementById("instructions-close-btn");
+  btn.addEventListener("click", () => overlay.classList.add("open"));
+  closeBtn.addEventListener("click", () => overlay.classList.remove("open"));
+  overlay.addEventListener("click", e => { if(e.target === overlay) overlay.classList.remove("open"); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") overlay.classList.remove("open"); });
+})();
+
+renderChassis();
+</script>
 </body>
 </html>
