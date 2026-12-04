@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA A+ Core 1 (220-1201) — Visual Triage PBQ</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Zero-Dependency Pearson VUE / CompTIA Aesthetic)
+       ========================================================================== */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --white: #ffffff;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --green-600: #16a34a;
+      --green-50: #f0fdf4;
+      --green-200: #bbf7d0;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       TOP EXAM HEADER BAR
+       ========================================================================== */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--navy-900);
+      color: var(--white);
+      border-bottom: 3px solid var(--blue-600);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--blue-600);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .exam-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Mode Switcher Pill */
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--navy-800);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--navy-700);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-300);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    /* Timer & Progress Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy-800);
+      border: 1px solid var(--navy-700);
+      padding: 5px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--white);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .timer-display.warning {
+      color: #fbbf24;
+    }
+
+    .timer-display.expired {
+      color: #f87171;
+    }
+
+    .timer-toggle-btn {
+      background: var(--navy-700);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .timer-toggle-btn:hover {
+      background: #475569;
+    }
+
+    .progress-count {
+      font-family: var(--font-mono);
+      color: #93c5fd;
+    }
+
+    /* Header Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-700);
+    }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: var(--white);
+      border-color: var(--navy-700);
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-700);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+      border-color: var(--slate-500);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       MAIN WORKSPACE CONTAINER
+       ========================================================================== */
+    .workspace {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Collapsible Instructions Banner */
+    .instructions-banner {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--blue-600);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .instructions-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--slate-900);
+    }
+
+    .instructions-header:hover {
+      background: #f8fafc;
+    }
+
+    .instructions-body {
+      padding: 0 16px 14px 16px;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      border-top: 1px solid var(--slate-100);
+      padding-top: 10px;
+    }
+
+    .instructions-body.collapsed {
+      display: none;
+    }
+
+    /* ==========================================================================
+       RESULTS & DEBRIEF BANNER (Shown after Grading in Exam Mode)
+       ========================================================================== */
+    .results-banner {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .results-banner.visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .score-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .score-big {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--slate-900);
+    }
+
+    .pass-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pass-badge.pass {
+      background: var(--green-50);
+      color: var(--green-600);
+      border: 1px solid var(--green-200);
+    }
+
+    .pass-badge.review {
+      background: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-200);
+    }
+
+    .subscores-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .subscore-chip {
+      background: var(--slate-100);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+    }
+
+    .subscore-chip span {
+      font-family: var(--font-mono);
+      color: var(--slate-900);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-600);
+      display: none;
+    }
+
+    .copy-feedback.visible {
+      display: inline;
+    }
+
+    /* ==========================================================================
+       EXHIBITS GRID & CARDS
+       ========================================================================== */
+    .exhibits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .exhibits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exhibit-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .exhibit-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .exhibit-label {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .obj-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid #bfdbfe;
+      display: none;
+    }
+
+    .obj-badge.visible {
+      display: inline-block;
+    }
+
+    /* Visual Exhibit Viewport */
+    .exhibit-visual-wrap {
+      position: relative;
+      background: #0f172a;
+      aspect-ratio: 400 / 220;
+      width: 100%;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .exhibit-visual-wrap svg,
+    .exhibit-visual-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .inspect-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .exhibit-visual-wrap:hover .inspect-overlay,
+    .exhibit-visual-wrap:focus-visible .inspect-overlay {
+      opacity: 1;
+    }
+
+    .inspect-pill {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Card Body & Controls */
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .symptom-caption {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--slate-500);
+    }
+
+    .symptom-caption strong {
+      color: var(--slate-900);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pbq-select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--slate-900);
+      background-color: var(--white);
+      border: 2px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .pbq-select:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .pbq-select.is-correct {
+      border-color: var(--green-600);
+      background-color: var(--green-50);
+    }
+
+    .pbq-select.is-incorrect {
+      border-color: var(--red-600);
+      background-color: var(--red-50);
+    }
+
+    .field-feedback {
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+      margin-top: 2px;
+    }
+
+    .field-feedback.visible {
+      display: block;
+    }
+
+    .field-feedback.correct {
+      color: var(--green-600);
+    }
+
+    .field-feedback.incorrect {
+      color: var(--red-600);
+    }
+
+    /* Practice Mode Card Actions */
+    .practice-actions {
+      display: none;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .practice-actions.visible {
+      display: flex;
+    }
+
+    /* Hint & Debrief Boxes */
+    .hint-box {
+      display: none;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    .debrief-box {
+      display: none;
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .debrief-box.visible {
+      display: block;
+    }
+
+    .debrief-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX INSPECTION MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 920px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--slate-300);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .modal-close:hover {
+      background: var(--navy-700);
+      color: var(--white);
+    }
+
+    .modal-visual {
+      background: #0f172a;
+      width: 100%;
+      aspect-ratio: 400 / 220;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-visual svg,
+    .modal-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-caption {
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      color: var(--slate-700);
+      background: #f8fafc;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Blinking Lamp LED Animation for Projector Bulb Scenario */
+    @keyframes blinkLamp {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    .lamp-led-blink {
+      animation: blinkLamp 1s infinite;
+    }
+
+    /* Footer */
+    .sim-footer {
+      max-width: 1280px;
+      margin: 28px auto 20px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP EXAM HEADER BAR
+       ======================================================================== -->
+  <header class="exam-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-badge">PBQ SIM</span>
+        <h1 class="exam-title">CompTIA A+ Core 1 (220-1201) — Visual Triage PBQ</h1>
+      </div>
+
+      <div class="header-controls">
+        <!-- Mode Switcher -->
+        <div class="mode-switcher" role="group" aria-label="Simulation Mode">
+          <button type="button" id="btnModeExam" class="mode-btn active">Exam Mode</button>
+          <button type="button" id="btnModePractice" class="mode-btn">Practice Mode</button>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="status-pill" id="timerPill">
+          <span aria-hidden="true">⏱</span>
+          <span id="timerDisplay" class="timer-display">05:00</span>
+          <button type="button" id="btnTimerToggle" class="timer-toggle-btn">Pause</button>
+        </div>
+
+        <!-- Completion Progress Counter -->
+        <div class="status-pill" title="Completed dropdown selections">
+          <span>Progress:</span>
+          <span id="progressCount" class="progress-count">0 / 16</span>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <button type="button" id="btnReset" class="btn btn-secondary">Shuffle &amp; Reset</button>
+        <button type="button" id="btnGrade" class="btn btn-primary">Grade PBQ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE
+       ======================================================================== -->
+  <main class="workspace">
+
+    <!-- Collapsible Exam Instructions Banner -->
+    <section class="instructions-banner" aria-label="Exam Instructions">
+      <button type="button" id="btnToggleInstructions" class="instructions-header" aria-expanded="true">
+        <span>📋 Exam Instructions (Objectives 5.3 &amp; 5.4)</span>
+        <span id="instructionsChevron">▲ Hide</span>
+      </button>
+      <div id="instructionsBody" class="instructions-body">
+        Inspect each exhibit below (click any image to zoom in). Select the best <strong>Identified Issue</strong> and <strong>Recommended Action</strong> for each scenario.
+        <em>Note: Dropdown lists contain extra distractors so you cannot rely on process of elimination.</em>
+        Partial credit is awarded (1 point per correct dropdown, 16 points total).
+      </div>
+    </section>
+
+    <!-- Results & Debrief Banner (Hidden until graded) -->
+    <section id="resultsBanner" class="results-banner" aria-live="polite">
+      <div class="results-top">
+        <div class="score-summary">
+          <div id="scoreBig" class="score-big">0 / 16 (0%)</div>
+          <span id="passBadge" class="pass-badge review">Needs Review</span>
+        </div>
+        <div class="results-actions">
+          <span id="copyFeedback" class="copy-feedback">✓ Copied to clipboard!</span>
+          <button type="button" id="btnCopyReport" class="btn btn-outline">Copy Score Report</button>
+          <button type="button" id="btnRetryShuffled" class="btn btn-primary">Retry (Shuffled)</button>
+        </div>
+      </div>
+      <div class="subscores-row">
+        <div class="subscore-chip">Identified Issues: <span id="subIssues">0 / 8</span></div>
+        <div class="subscore-chip">Recommended Actions: <span id="subActions">0 / 8</span></div>
+        <div class="subscore-chip">Pass Threshold: <span>80% (13 / 16)</span></div>
+        <div class="subscore-chip" id="timeSummaryChip">Time Remaining: <span id="timeSummaryVal">05:00</span></div>
+      </div>
+    </section>
+
+    <!-- Responsive 2-Column Exhibits Grid -->
+    <section id="exhibitsGrid" class="exhibits-grid" aria-label="Diagnostic Exhibits">
+      <!-- Cards are dynamically injected by JavaScript -->
+    </section>
+
+  </main>
+
+  <footer class="sim-footer">
+    Classroom Training Simulator • Aligned to CompTIA A+ Core 1 (220-1201) Objectives 5.3 &amp; 5.4 • Zero-Dependency Offline HTML
+  </footer>
+
+  <!-- ========================================================================
+       LIGHTBOX INSPECTION MODAL
+       ======================================================================== -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Inspect Exhibit</h2>
+        <button type="button" id="btnCloseModal" class="modal-close" aria-label="Close inspection modal">&times;</button>
+      </div>
+      <div id="modalVisual" class="modal-visual"></div>
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SIMULATION DATA & LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * INSTRUCTOR SCENARIO BANK (Data-Driven)
+     * -------------------------------------------------------------------------
+     * To use your own photos instead of the built-in SVG illustrations, simply
+     * paste a local file path (e.g., "images/swollen-battery.jpg") or URL into
+     * the `customImageUrl` property of any scenario below.
+     * =========================================================================
+     */
+    const SCENARIOS = [
+      {
+        id: "swollen-battery",
+        objective: "Obj 5.4",
+        caption: "User reports laptop wobbles on the desk and the trackpad is raised and hard to click.",
+        correctIssue: "Swollen Battery",
+        correctAction: "Power off immediately, replace battery, and dispose via hazmat/e-waste",
+        hint: "Look at the physical separation along the palm rest seam and the curved baseplate.",
+        debrief: "A bulging chassis or lifted trackpad is the hallmark of lithium-ion battery swelling (off-gassing). Tightening screws or continuing to use the device risks puncturing the cell and causing thermal runaway/fire.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laptop with swollen battery pushing trackpad upward">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Desk Surface -->
+            <rect x="0" y="175" width="400" height="45" fill="#334155"/>
+            <line x1="0" y1="175" x2="400" y2="175" stroke="#475569" stroke-width="2"/>
+            <!-- Wobble indicators -->
+            <path d="M 65 168 Q 75 162 85 168" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3"/>
+            <path d="M 310 165 Q 320 159 330 165" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3"/>
+            <!-- Open Laptop Screen (Side/Angled Profile) -->
+            <polygon points="88,125 48,32 62,28 102,121" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="56" y1="36" x2="94" y2="120" stroke="#38bdf8" stroke-width="2.5" opacity="0.7"/>
+            <!-- Laptop Top Chassis / Palm Rest (Bent Upward) -->
+            <path d="M 92 125 L 185 125 Q 245 106 305 125 L 348 128 L 348 136 L 305 134 Q 245 117 185 134 L 92 134 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Raised Trackpad -->
+            <path d="M 218 114 Q 246 105 274 114 L 274 119 Q 246 111 218 119 Z" fill="#94a3b8" stroke="#f8fafc" stroke-width="1"/>
+            <!-- Swollen Pillow Battery visible in split seam -->
+            <path d="M 185 134 Q 245 115 308 134 Q 245 168 185 134 Z" fill="#ef4444" opacity="0.85" stroke="#fca5a5" stroke-width="1.5"/>
+            <path d="M 196 135 Q 245 122 296 135" fill="none" stroke="#fecaca" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- Bottom Chassis (Bowing Downward onto desk) -->
+            <path d="M 92 134 L 185 136 Q 245 174 308 136 L 348 136 L 342 146 L 305 148 Q 245 182 185 148 L 98 145 Z" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Callout Arrows -->
+            <path d="M 245 78 L 245 102" stroke="#f59e0b" stroke-width="2.5"/>
+            <polygon points="245,106 240,97 250,97" fill="#f59e0b"/>
+            <rect x="172" y="52" width="146" height="24" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+            <text x="245" y="68" fill="#fef08a" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Lifted Seam &amp; Bulge</text>
+          </svg>
+        `
+      },
+      {
+        id: "screen-burn-in",
+        objective: "Obj 5.3",
+        caption: "User reports faint icons remain visible even when viewing a solid white page.",
+        correctIssue: "Display Burn-in (Image Retention)",
+        correctAction: "Replace the display panel",
+        hint: "Notice the faint, static app icons and navigation bar lingering on an otherwise blank white screen.",
+        debrief: "Permanent ghosting of static UI elements on an OLED panel is caused by uneven pixel degradation (burn-in). Software fixes like GPU drivers or digitizer calibration cannot reverse physical phosphor wear; the display panel must be replaced.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OLED tablet showing faint ghosted app icons and navigation bar on a white screen">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Tablet Outer Bezel -->
+            <rect x="52" y="20" width="296" height="180" rx="14" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>
+            <!-- Camera dot -->
+            <circle cx="64" cy="110" r="3" fill="#334155"/>
+            <!-- Bright White OLED Screen -->
+            <rect x="76" y="32" width="256" height="156" rx="4" fill="#f8fafc"/>
+            <!-- Faint Burned-In Status Bar -->
+            <rect x="76" y="32" width="256" height="14" fill="#d97706" opacity="0.14"/>
+            <text x="84" y="42" fill="#92400e" opacity="0.25" font-family="monospace" font-size="9" font-weight="bold">9:41 AM</text>
+            <rect x="308" y="36" width="16" height="6" rx="1" fill="#92400e" opacity="0.22"/>
+            <!-- Faint Burned-In App Icons Grid -->
+            <g opacity="0.2" fill="#b45309">
+              <rect x="102" y="60" width="26" height="26" rx="6"/>
+              <rect x="150" y="60" width="26" height="26" rx="6"/>
+              <rect x="198" y="60" width="26" height="26" rx="6"/>
+              <rect x="246" y="60" width="26" height="26" rx="6"/>
+              <rect x="290" y="60" width="26" height="26" rx="6"/>
+              <rect x="102" y="102" width="26" height="26" rx="6"/>
+              <rect x="150" y="102" width="26" height="26" rx="6"/>
+              <rect x="198" y="102" width="26" height="26" rx="6"/>
+              <rect x="246" y="102" width="26" height="26" rx="6"/>
+            </g>
+            <!-- Faint Burned-In Bottom Navigation Bar -->
+            <rect x="76" y="166" width="256" height="22" fill="#92400e" opacity="0.15"/>
+            <polygon points="150,177 160,172 160,182" fill="#92400e" opacity="0.28"/>
+            <circle cx="204" cy="177" r="5" fill="none" stroke="#92400e" stroke-width="2" opacity="0.28"/>
+            <rect x="248" y="172" width="10" height="10" rx="1" fill="none" stroke="#92400e" stroke-width="2" opacity="0.28"/>
+            <!-- Subtle Label -->
+            <text x="204" y="150" fill="#64748b" font-family="sans-serif" font-size="10" text-anchor="middle" opacity="0.65">[ Blank White Test Page ]</text>
+          </svg>
+        `
+      },
+      {
+        id: "keystone-distortion",
+        objective: "Obj 5.3",
+        caption: "Projector image looks wider at the top than the bottom on the conference wall.",
+        correctIssue: "Keystone Distortion",
+        correctAction: "Adjust keystone correction settings or reposition projector angle",
+        hint: "Focus on the geometric shape of the projected image relative to the rectangular screen.",
+        debrief: "A trapezoidal projected image happens when the projector lens is not perpendicular to the screen. Adjust digital/optical keystone correction or level the projector mount. The focus ring only fixes blurriness, not geometry.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conference wall projection screen with trapezoidal keystone distorted image">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Conference Wall -->
+            <rect x="20" y="15" width="360" height="190" rx="4" fill="#334155"/>
+            <!-- Rectangular Projection Screen Frame -->
+            <rect x="90" y="34" width="220" height="142" fill="#e2e8f0" stroke="#0f172a" stroke-width="5"/>
+            <rect x="82" y="26" width="236" height="10" rx="2" fill="#0f172a"/>
+            <!-- Trapezoidal Projected Image (Wider at top, spilling outside frame) -->
+            <polygon points="56,40 344,40 282,168 118,168" fill="#dbeafe" opacity="0.92" stroke="#2563eb" stroke-width="2"/>
+            <!-- Skewed Slide Header & Chart inside Trapezoid -->
+            <polygon points="78,52 322,52 314,68 86,68" fill="#1d4ed8" opacity="0.85"/>
+            <text x="200" y="64" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Q3 NETWORK METRICS</text>
+            <!-- Skewed Bar Chart -->
+            <polygon points="130,152 152,152 148,108 122,108" fill="#3b82f6"/>
+            <polygon points="168,152 190,152 190,90 166,90" fill="#2563eb"/>
+            <polygon points="208,152 230,152 234,116 210,116" fill="#60a5fa"/>
+            <polygon points="246,152 268,152 276,82 252,82" fill="#1d4ed8"/>
+            <!-- Angle Indicators -->
+            <line x1="90" y1="40" x2="90" y2="176" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="310" y1="40" x2="310" y2="176" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+          </svg>
+        `
+      },
+      {
+        id: "dead-pixels",
+        objective: "Obj 5.3",
+        caption: "User notices several tiny black dots that never change color regardless of the app open.",
+        correctIssue: "Dead Pixels",
+        correctAction: "Replace the display panel",
+        hint: "Look closely at the permanently black dots inside the bright display area.",
+        debrief: "Dead pixels are permanently unlit subpixel transistors. Unlike stuck pixels (which occasionally respond to pixel-cycling tools), dead pixels cannot be repaired individually or fixed by reseating video cables—the panel must be replaced.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LCD monitor showing permanent black dead pixels with a magnifier inset">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Monitor Stand -->
+            <rect x="180" y="168" width="40" height="26" fill="#475569"/>
+            <rect x="148" y="190" width="104" height="10" rx="3" fill="#64748b"/>
+            <!-- Monitor Bezel -->
+            <rect x="74" y="20" width="252" height="152" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <!-- Bright Blue/White LCD Screen -->
+            <rect x="84" y="30" width="232" height="132" fill="#e0f2fe"/>
+            <!-- Taskbar -->
+            <rect x="84" y="148" width="232" height="14" fill="#0284c7" opacity="0.25"/>
+            <!-- Stark Black Dead Pixel Dots -->
+            <rect x="172" y="84" width="3.5" height="3.5" fill="#000000"/>
+            <rect x="184" y="92" width="3.5" height="3.5" fill="#000000"/>
+            <rect x="178" y="98" width="3.5" height="3.5" fill="#000000"/>
+            <rect x="192" y="86" width="3.5" height="3.5" fill="#000000"/>
+            <!-- Dashed Callout Line to Loupe -->
+            <circle cx="182" cy="91" r="18" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="199" y1="84" x2="262" y2="66" stroke="#ef4444" stroke-width="1.5"/>
+            <!-- Magnifier Loupe Inset -->
+            <circle cx="304" cy="72" r="42" fill="#bae6fd" stroke="#0f172a" stroke-width="4"/>
+            <circle cx="304" cy="72" r="39" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+            <!-- Pixel Grid inside Loupe -->
+            <g stroke="#7dd3fc" stroke-width="0.8">
+              <line x1="274" y1="54" x2="334" y2="54"/>
+              <line x1="270" y1="66" x2="338" y2="66"/>
+              <line x1="270" y1="78" x2="338" y2="78"/>
+              <line x1="274" y1="90" x2="334" y2="90"/>
+              <line x1="286" y1="36" x2="286" y2="108"/>
+              <line x1="298" y1="34" x2="298" y2="110"/>
+              <line x1="310" y1="34" x2="310" y2="110"/>
+              <line x1="322" y1="36" x2="322" y2="108"/>
+            </g>
+            <!-- Zoomed Black Dead Pixels -->
+            <rect x="286" y="54" width="12" height="12" fill="#000000"/>
+            <rect x="310" y="66" width="12" height="12" fill="#000000"/>
+            <rect x="298" y="78" width="12" height="12" fill="#000000"/>
+          </svg>
+        `
+      },
+      {
+        id: "failing-projector-bulb",
+        objective: "Obj 5.3",
+        caption: "Projector output is extremely dim and washed out, and a status LED is flashing.",
+        correctIssue: "Failing / Burned-Out Projector Bulb",
+        correctAction: "Allow unit to cool, then replace the projector lamp assembly",
+        hint: "Check both the dim output and the specific warning LED flashing on the projector chassis.",
+        debrief: "A severely dimmed image paired with a flashing LAMP indicator signals a projector bulb at end-of-life. Always allow the projector to cool completely before replacing the lamp assembly to avoid severe burns or shattering the pressurized bulb.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dim projector output with a blinking amber LAMP status LED">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Dim Washed-Out Projection Screen on Left -->
+            <rect x="20" y="24" width="186" height="118" rx="3" fill="#334155" stroke="#475569" stroke-width="2"/>
+            <rect x="28" y="32" width="170" height="102" fill="#475569" opacity="0.55"/>
+            <text x="113" y="78" fill="#94a3b8" opacity="0.4" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">DIM / WASHED OUT</text>
+            <rect x="52" y="92" width="122" height="8" rx="2" fill="#94a3b8" opacity="0.25"/>
+            <rect x="70" y="106" width="86" height="8" rx="2" fill="#94a3b8" opacity="0.2"/>
+            <!-- Projector Body -->
+            <rect x="38" y="158" width="110" height="38" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+            <circle cx="62" cy="177" r="11" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="62" cy="177" r="5" fill="#fde047" opacity="0.35"/>
+            <!-- Status Panel Inset on Right -->
+            <rect x="226" y="34" width="152" height="152" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <text x="302" y="56" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">STATUS PANEL</text>
+            <line x1="242" y1="64" x2="362" y2="64" stroke="#334155" stroke-width="1"/>
+            <!-- POWER LED -->
+            <circle cx="262" cy="88" r="7" fill="#22c55e"/>
+            <text x="280" y="92" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">POWER</text>
+            <!-- TEMP LED -->
+            <circle cx="262" cy="120" r="7" fill="#334155" stroke="#475569" stroke-width="1.5"/>
+            <text x="280" y="124" fill="#94a3b8" font-family="monospace" font-size="12" font-weight="bold">TEMP</text>
+            <!-- LAMP LED (Animated Blinking) -->
+            <g class="lamp-led-blink">
+              <circle cx="262" cy="152" r="13" fill="#f59e0b" opacity="0.35"/>
+              <circle cx="262" cy="152" r="7" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
+            </g>
+            <text x="280" y="156" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">LAMP (!)</text>
+          </svg>
+        `
+      },
+      {
+        id: "loose-video-cable",
+        objective: "Obj 5.3",
+        caption: "Everything on the desktop monitor suddenly shifted to a heavy magenta tint.",
+        correctIssue: "Loose / Damaged Video Cable (or Pin)",
+        correctAction: "Reseat or replace the video cable and inspect connector pins",
+        hint: "A uniform single-color tint (like magenta or green) points to a missing RGB signal channel.",
+        debrief: "Color skew/tinting (such as an all-magenta screen missing the green channel) is a classic symptom of a loose video cable, damaged shielding, or bent connector pins. Reseat or swap the cable first before suspecting the panel or GPU.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desktop monitor with heavy magenta color tint and loose video connector">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Monitor Stand -->
+            <rect x="150" y="168" width="38" height="26" fill="#475569"/>
+            <rect x="120" y="190" width="98" height="10" rx="3" fill="#64748b"/>
+            <!-- Monitor Bezel -->
+            <rect x="44" y="20" width="250" height="152" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <!-- Heavily Magenta-Tinted Screen -->
+            <rect x="54" y="30" width="230" height="132" fill="#f472b6"/>
+            <!-- Mock Desktop Window tinted magenta -->
+            <rect x="74" y="46" width="150" height="86" rx="3" fill="#fbcfe8" stroke="#be185d" stroke-width="1.5"/>
+            <rect x="74" y="46" width="150" height="16" fill="#db2777"/>
+            <rect x="84" y="72" width="90" height="8" rx="2" fill="#be185d" opacity="0.45"/>
+            <rect x="84" y="88" width="120" height="8" rx="2" fill="#be185d" opacity="0.35"/>
+            <rect x="84" y="104" width="70" height="8" rx="2" fill="#be185d" opacity="0.35"/>
+            <!-- Signal Distortion Scanlines -->
+            <line x1="54" y1="62" x2="284" y2="62" stroke="#831843" stroke-width="1.5" opacity="0.35"/>
+            <line x1="54" y1="114" x2="284" y2="114" stroke="#831843" stroke-width="2" opacity="0.3"/>
+            <line x1="54" y1="142" x2="284" y2="142" stroke="#831843" stroke-width="1.5" opacity="0.35"/>
+            <!-- Connector Inset on Right -->
+            <rect x="308" y="64" width="76" height="92" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="346" y="82" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">SIGNAL</text>
+            <!-- Port & Slightly Unseated Plug -->
+            <rect x="322" y="94" width="20" height="32" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="348" y="98" width="22" height="24" rx="2" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+            <line x1="342" y1="104" x2="348" y2="104" stroke="#fbbf24" stroke-width="2"/>
+            <line x1="342" y1="116" x2="348" y2="118" stroke="#ef4444" stroke-width="2"/>
+            <text x="346" y="144" fill="#f472b6" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">NO GREEN</text>
+          </svg>
+        `
+      },
+      {
+        id: "digitizer-drift",
+        objective: "Obj 5.4",
+        caption: "Screen image is crystal clear, but tapping icons registers an inch away or not at all.",
+        correctIssue: "Digitizer Failure / Calibration Drift",
+        correctAction: "Recalibrate touch screen; if unresponsive, replace the digitizer/screen assembly",
+        hint: "The display image itself is clear, but look at where the tap lands versus where the phone registers it.",
+        debrief: "When the image displays cleanly but touch input is offset or unresponsive, the fault lies with the touch digitizer layer rather than the LCD/OLED panel. Attempt touch recalibration first; if it persists, replace the digitizer/display assembly.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smartphone with sharp display showing touch input registering offset from the tapped icon">
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Smartphone Body -->
+            <rect x="136" y="14" width="128" height="192" rx="16" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+            <!-- Crisp Intact Screen -->
+            <rect x="145" y="28" width="110" height="164" rx="4" fill="#f8fafc"/>
+            <!-- Speaker Notch -->
+            <rect x="184" y="19" width="32" height="4" rx="2" fill="#334155"/>
+            <!-- Sharp Colorful App Icons -->
+            <rect x="157" y="44" width="22" height="22" rx="5" fill="#3b82f6"/>
+            <rect x="189" y="44" width="22" height="22" rx="5" fill="#10b981"/>
+            <rect x="221" y="44" width="22" height="22" rx="5" fill="#f59e0b"/>
+            <!-- Row 2 (Mail Icon on Left) -->
+            <rect x="157" y="82" width="22" height="22" rx="5" fill="#6366f1"/>
+            <polyline points="159,86 168,94 177,86" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+            <rect x="189" y="82" width="22" height="22" rx="5" fill="#ec4899"/>
+            <rect x="221" y="82" width="22" height="22" rx="5" fill="#14b8a6"/>
+            <!-- Actual Finger Tap Reticle on Mail Icon -->
+            <circle cx="168" cy="93" r="14" fill="none" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="168" cy="93" r="4" fill="#ef4444"/>
+            <!-- Offset Arrow -->
+            <line x1="178" y1="101" x2="218" y2="137" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <polygon points="222,141 212,138 219,131" fill="#ef4444"/>
+            <!-- Registered Touch Ripple an inch away -->
+            <circle cx="226" cy="145" r="16" fill="#3b82f6" opacity="0.25"/>
+            <circle cx="226" cy="145" r="9" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <circle cx="226" cy="145" r="3" fill="#2563eb"/>
+            <!-- Labels outside phone -->
+            <text x="122" y="96" fill="#fca5a5" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="end">User Tap</text>
+            <line x1="126" y1="93" x2="152" y2="93" stroke="#fca5a5" stroke-width="1.2"/>
+            <text x="278" y="149" fill="#93c5fd" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="start">Registered Touch</text>
+            <line x1="244" y1="145" x2="274" y2="145" stroke="#93c5fd" stroke-width="1.2"/>
+          </svg>
+        `
+      },
+      {
+        id: "failed-backlight",
+        objective: "Obj 5.3",
+        caption: "Laptop screen looks black, but shining a flashlight at an angle faintly shows the desktop.",
+        correctIssue: "Failed Backlight (or Inverter)",
+        correctAction: "Replace the display assembly (or backlight/inverter)",
+        hint: "Notice what becomes visible inside the flashlight beam on the dark screen.",
+        debrief: "Passing the 'flashlight test' proves the GPU and LCD matrix are rendering an image, but the screen has no illumination. On modern LED laptops this requires replacing the display assembly; on older CCFL screens it points to a failed backlight or inverter.",
+        customImageUrl: "",
+        svg: `
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dark laptop screen illuminated by a flashlight beam faintly revealing desktop icons">
+            <defs>
+              <clipPath id="beamClip">
+                <circle cx="215" cy="94" r="46"/>
+              </clipPath>
+            </defs>
+            <rect width="400" height="220" fill="#1e293b"/>
+            <!-- Laptop Base -->
+            <polygon points="74,174 326,174 346,192 54,192" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Laptop Lid / Bezel -->
+            <rect x="82" y="22" width="236" height="152" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <!-- Pitch-Black Unlit LCD Panel -->
+            <rect x="92" y="32" width="216" height="132" fill="#020617"/>
+            <!-- Faint Desktop Revealed ONLY inside Flashlight Beam -->
+            <g clip-path="url(#beamClip)">
+              <rect x="92" y="32" width="216" height="132" fill="#1e293b"/>
+              <!-- Faint Window & Icons -->
+              <rect x="180" y="64" width="76" height="48" rx="3" fill="#334155" stroke="#64748b" stroke-width="1"/>
+              <rect x="180" y="64" width="76" height="10" fill="#475569"/>
+              <rect x="188" y="82" width="44" height="5" fill="#94a3b8" opacity="0.6"/>
+              <rect x="188" y="92" width="56" height="5" fill="#94a3b8" opacity="0.5"/>
+              <rect x="172" y="128" width="90" height="12" fill="#334155"/>
+            </g>
+            <!-- Translucent Flashlight Beam Cone -->
+            <polygon points="82,196 96,208 250,124 176,68" fill="#fef08a" opacity="0.16"/>
+            <circle cx="215" cy="94" r="46" fill="#fef08a" opacity="0.12" stroke="#fde047" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Flashlight Graphic at Bottom-Left -->
+            <g transform="translate(46, 198) rotate(-32)">
+              <rect x="0" y="0" width="38" height="14" rx="3" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/>
+              <polygon points="38,-2 48,-5 48,19 38,16" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+              <rect x="48" y="-4" width="3" height="22" fill="#fef08a"/>
+            </g>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * Extra unused distractors added to the dropdown pools to prevent
+     * solving the last few cards purely by process of elimination.
+     */
+    const EXTRA_ISSUE_DISTRACTORS = [
+      "Overheating / Blocked Intake Filter",
+      "Incorrect Display Refresh Rate",
+      "Corrupted GPU Driver"
+    ];
+
+    const EXTRA_ACTION_DISTRACTORS = [
+      "Reseat trackpad ribbon and tighten chassis screws",
+      "Clean intake air filter and vacuum vents",
+      "Update GPU driver and adjust OS refresh rate"
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const EXAM_DURATION_SECONDS = 300; // 5:00 countdown
+    const PASS_THRESHOLD_PERCENT = 80;
+
+    let state = {
+      mode: "exam", // "exam" | "practice"
+      shuffledScenarios: [],
+      issueOptions: [],
+      actionOptions: [],
+      selections: {}, // { [scenarioId]: { issue: "", action: "" } }
+      graded: false,
+      timerSeconds: EXAM_DURATION_SECONDS,
+      timerPaused: false,
+      timerInterval: null
+    };
+
+    /* =========================================================================
+       UTILITY FUNCTIONS
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function buildUniqueDropdownPools() {
+      const uniqueIssues = Array.from(
+        new Set([...SCENARIOS.map(s => s.correctIssue), ...EXTRA_ISSUE_DISTRACTORS])
+      );
+      const uniqueActions = Array.from(
+        new Set([...SCENARIOS.map(s => s.correctAction), ...EXTRA_ACTION_DISTRACTORS])
+      );
+      state.issueOptions = shuffleArray(uniqueIssues);
+      state.actionOptions = shuffleArray(uniqueActions);
+    }
+
+    /* =========================================================================
+       TIMER ENGINE
+       ========================================================================= */
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const toggleBtn = document.getElementById("btnTimerToggle");
+      const timerPill = document.getElementById("timerPill");
+
+      if (state.mode === "practice") {
+        timerPill.style.display = "none";
+        return;
+      }
+
+      timerPill.style.display = "inline-flex";
+      display.textContent = formatTime(state.timerSeconds);
+      display.classList.remove("warning", "expired");
+
+      if (state.timerSeconds === 0) {
+        display.classList.add("expired");
+      } else if (state.timerSeconds < 60) {
+        display.classList.add("warning");
+      }
+
+      toggleBtn.textContent = state.timerPaused ? "Resume" : "Pause";
+      toggleBtn.disabled = state.graded || state.timerSeconds === 0;
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (state.mode !== "exam" || state.graded) return;
+
+      state.timerInterval = setInterval(() => {
+        if (!state.timerPaused && state.timerSeconds > 0) {
+          state.timerSeconds--;
+          updateTimerUI();
+          if (state.timerSeconds === 0) {
+            stopTimer();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    /* =========================================================================
+       PROGRESS & RENDERING
+       ========================================================================= */
+    function updateProgressCounter() {
+      let filled = 0;
+      const total = SCENARIOS.length * 2;
+      SCENARIOS.forEach(s => {
+        const sel = state.selections[s.id];
+        if (sel) {
+          if (sel.issue) filled++;
+          if (sel.action) filled++;
+        }
+      });
+      document.getElementById("progressCount").textContent = `${filled} / ${total}`;
+    }
+
+    function renderVisualMarkup(scenario) {
+      if (scenario.customImageUrl && scenario.customImageUrl.trim() !== "") {
+        return `<img src="${scenario.customImageUrl}" alt="Diagnostic Exhibit" />`;
+      }
+      return scenario.svg;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("exhibitsGrid");
+      grid.innerHTML = "";
+
+      state.shuffledScenarios.forEach((scenario, index) => {
+        const exhibitNum = index + 1;
+        const card = document.createElement("article");
+        card.className = "exhibit-card";
+        card.dataset.id = scenario.id;
+
+        const issueOptionsHTML = [
+          `<option value="">-- Select Identified Issue --</option>`,
+          ...state.issueOptions.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+        ].join("");
+
+        const actionOptionsHTML = [
+          `<option value="">-- Select Recommended Action --</option>`,
+          ...state.actionOptions.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+        ].join("");
+
+        const showPracticeControls = state.mode === "practice";
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="exhibit-label">Exhibit #${exhibitNum}</span>
+            <span class="obj-badge ${showPracticeControls ? "visible" : ""}" id="obj-${scenario.id}">${scenario.objective}</span>
+          </div>
+
+          <div class="exhibit-visual-wrap" tabindex="0" role="button" aria-label="Click to inspect Exhibit #${exhibitNum}" data-inspect-id="${scenario.id}" data-exhibit-num="${exhibitNum}">
+            ${renderVisualMarkup(scenario)}
+            <div class="inspect-overlay">
+              <span class="inspect-pill">🔍 Click to Inspect</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <p class="symptom-caption"><strong>Symptom:</strong> ${escapeHtml(scenario.caption)}</p>
+
+            <div class="field-group">
+              <label class="field-label" for="issue-${scenario.id}">1. Identified Issue</label>
+              <select id="issue-${scenario.id}" class="pbq-select" data-field="issue" data-id="${scenario.id}">
+                ${issueOptionsHTML}
+              </select>
+              <div id="fb-issue-${scenario.id}" class="field-feedback"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="action-${scenario.id}">2. Recommended Action</label>
+              <select id="action-${scenario.id}" class="pbq-select" data-field="action" data-id="${scenario.id}">
+                ${actionOptionsHTML}
+              </select>
+              <div id="fb-action-${scenario.id}" class="field-feedback"></div>
+            </div>
+
+            <div class="practice-actions ${showPracticeControls ? "visible" : ""}">
+              <button type="button" class="btn btn-outline btn-sm" data-action="hint" data-id="${scenario.id}">💡 Hint</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="check-card" data-id="${scenario.id}">✓ Check Card</button>
+            </div>
+
+            <div id="hint-${scenario.id}" class="hint-box">
+              <strong>Hint:</strong> ${escapeHtml(scenario.hint)}
+            </div>
+
+            <div id="debrief-${scenario.id}" class="debrief-box">
+              <span class="debrief-title">Instructor Debrief (${scenario.objective})</span>
+              ${escapeHtml(scenario.debrief)}
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      attachCardListeners();
+      updateProgressCounter();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       CARD INTERACTIONS & GRADING
+       ========================================================================= */
+    function attachCardListeners() {
+      // Dropdown changes
+      document.querySelectorAll(".pbq-select").forEach(select => {
+        select.addEventListener("change", (e) => {
+          const id = e.target.dataset.id;
+          const field = e.target.dataset.field;
+          if (!state.selections[id]) {
+            state.selections[id] = { issue: "", action: "" };
+          }
+          state.selections[id][field] = e.target.value;
+          updateProgressCounter();
+        });
+      });
+
+      // Lightbox inspect clicks & keyboard Enter/Space
+      document.querySelectorAll(".exhibit-visual-wrap").forEach(wrap => {
+        const openHandler = () => {
+          const id = wrap.dataset.inspectId;
+          const num = wrap.dataset.exhibitNum;
+          openLightbox(id, num);
+        };
+        wrap.addEventListener("click", openHandler);
+        wrap.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+
+      // Practice Mode: Hint button
+      document.querySelectorAll('[data-action="hint"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          document.getElementById(`hint-${id}`).classList.toggle("visible");
+        });
+      });
+
+      // Practice Mode: Check Single Card button
+      document.querySelectorAll('[data-action="check-card"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const scenario = SCENARIOS.find(s => s.id === id);
+          if (scenario) {
+            evaluateCard(scenario, false);
+          }
+        });
+      });
+    }
+
+    function evaluateCard(scenario, lockInputs) {
+      const issueSelect = document.getElementById(`issue-${scenario.id}`);
+      const actionSelect = document.getElementById(`action-${scenario.id}`);
+      const fbIssue = document.getElementById(`fb-issue-${scenario.id}`);
+      const fbAction = document.getElementById(`fb-action-${scenario.id}`);
+      const debriefBox = document.getElementById(`debrief-${scenario.id}`);
+      const objBadge = document.getElementById(`obj-${scenario.id}`);
+
+      const issueCorrect = issueSelect.value === scenario.correctIssue;
+      const actionCorrect = actionSelect.value === scenario.correctAction;
+
+      // Style Issue dropdown
+      issueSelect.classList.remove("is-correct", "is-incorrect");
+      issueSelect.classList.add(issueCorrect ? "is-correct" : "is-incorrect");
+      fbIssue.className = `field-feedback visible ${issueCorrect ? "correct" : "incorrect"}`;
+      fbIssue.textContent = issueCorrect
+        ? "✓ Correct"
+        : `✗ Correct Issue: ${scenario.correctIssue}`;
+
+      // Style Action dropdown
+      actionSelect.classList.remove("is-correct", "is-incorrect");
+      actionSelect.classList.add(actionCorrect ? "is-correct" : "is-incorrect");
+      fbAction.className = `field-feedback visible ${actionCorrect ? "correct" : "incorrect"}`;
+      fbAction.textContent = actionCorrect
+        ? "✓ Correct"
+        : `✗ Correct Action: ${scenario.correctAction}`;
+
+      if (lockInputs) {
+        issueSelect.disabled = true;
+        actionSelect.disabled = true;
+      }
+
+      objBadge.classList.add("visible");
+      debriefBox.classList.add("visible");
+
+      return { issueCorrect, actionCorrect };
+    }
+
+    function gradeFullPBQ() {
+      state.graded = true;
+      stopTimer();
+      updateTimerUI();
+
+      let issueScore = 0;
+      let actionScore = 0;
+
+      state.shuffledScenarios.forEach(scenario => {
+        const res = evaluateCard(scenario, true);
+        if (res.issueCorrect) issueScore++;
+        if (res.actionCorrect) actionScore++;
+      });
+
+      const totalScore = issueScore + actionScore;
+      const maxScore = SCENARIOS.length * 2;
+      const percent = Math.round((totalScore / maxScore) * 100);
+      const passed = percent >= PASS_THRESHOLD_PERCENT;
+
+      // Populate Results Banner
+      document.getElementById("scoreBig").textContent = `${totalScore} / ${maxScore} (${percent}%)`;
+      const badge = document.getElementById("passBadge");
+      badge.textContent = passed ? "Pass (80%+)" : "Needs Review";
+      badge.className = `pass-badge ${passed ? "pass" : "review"}`;
+
+      document.getElementById("subIssues").textContent = `${issueScore} / ${SCENARIOS.length}`;
+      document.getElementById("subActions").textContent = `${actionScore} / ${SCENARIOS.length}`;
+
+      const timeChip = document.getElementById("timeSummaryChip");
+      if (state.mode === "exam") {
+        timeChip.style.display = "block";
+        document.getElementById("timeSummaryVal").textContent = formatTime(state.timerSeconds);
+      } else {
+        timeChip.style.display = "none";
+      }
+
+      const banner = document.getElementById("resultsBanner");
+      banner.classList.add("visible");
+      banner.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function copyScoreReport() {
+      let issueScore = 0;
+      let actionScore = 0;
+      const missedLines = [];
+
+      state.shuffledScenarios.forEach((scenario, idx) => {
+        const sel = state.selections[scenario.id] || { issue: "(Blank)", action: "(Blank)" };
+        const iOk = sel.issue === scenario.correctIssue;
+        const aOk = sel.action === scenario.correctAction;
+        if (iOk) issueScore++;
+        if (aOk) actionScore++;
+        if (!iOk || !aOk) {
+          missedLines.push(
+            `- Exhibit #${idx + 1} (${scenario.objective}): Issue=${iOk ? "OK" : "MISSED"}, Action=${aOk ? "OK" : "MISSED"}`
+          );
+        }
+      });
+
+      const total = issueScore + actionScore;
+      const max = SCENARIOS.length * 2;
+      const pct = Math.round((total / max) * 100);
+      const status = pct >= PASS_THRESHOLD_PERCENT ? "PASS" : "NEEDS REVIEW";
+
+      const report = [
+        "CompTIA A+ Core 1 (220-1201) — Visual Triage PBQ Score Report",
+        "-------------------------------------------------------------",
+        `Mode: ${state.mode === "exam" ? "Exam Mode" : "Practice Mode"}`,
+        `Total Score: ${total} / ${max} (${pct}%) — ${status}`,
+        `Identified Issues: ${issueScore} / ${SCENARIOS.length}`,
+        `Recommended Actions: ${actionScore} / ${SCENARIOS.length}`,
+        state.mode === "exam" ? `Time Remaining: ${formatTime(state.timerSeconds)}` : "Time: Untimed",
+        missedLines.length > 0 ? "\nAreas to Review:\n" + missedLines.join("\n") : "\nPerfect Score! All exhibits diagnosed correctly."
+      ].join("\n");
+
+      // Reliable iframe-compatible copy using temporary textarea + execCommand
+      const ta = document.createElement("textarea");
+      ta.value = report;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        const fb = document.getElementById("copyFeedback");
+        fb.classList.add("visible");
+        setTimeout(() => fb.classList.remove("visible"), 2600);
+      } catch (err) {
+        console.error("Copy failed:", err);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* =========================================================================
+       LIGHTBOX MODAL
+       ========================================================================= */
+    function openLightbox(scenarioId, exhibitNum) {
+      const scenario = SCENARIOS.find(s => s.id === scenarioId);
+      if (!scenario) return;
+
+      document.getElementById("modalTitle").textContent = `Inspect Exhibit #${exhibitNum}`;
+      document.getElementById("modalVisual").innerHTML = renderVisualMarkup(scenario);
+      document.getElementById("modalCaption").innerHTML = `<strong>Reported Symptom:</strong> ${escapeHtml(scenario.caption)}`;
+      document.getElementById("lightboxModal").classList.add("open");
+      document.getElementById("btnCloseModal").focus();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    /* =========================================================================
+       RESET & MODE SWITCHING
+       ========================================================================= */
+    function resetSimulation() {
+      stopTimer();
+      state.graded = false;
+      state.selections = {};
+      state.timerSeconds = EXAM_DURATION_SECONDS;
+      state.timerPaused = false;
+      state.shuffledScenarios = shuffleArray(SCENARIOS);
+      buildUniqueDropdownPools();
+
+      document.getElementById("resultsBanner").classList.remove("visible");
+      document.getElementById("copyFeedback").classList.remove("visible");
+
+      renderGrid();
+      updateTimerUI();
+      if (state.mode === "exam") {
+        startTimer();
+      }
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+
+      document.getElementById("btnModeExam").classList.toggle("active", newMode === "exam");
+      document.getElementById("btnModePractice").classList.toggle("active", newMode === "practice");
+
+      resetSimulation();
+    }
+
+    /* =========================================================================
+       GLOBAL EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    document.getElementById("btnModeExam").addEventListener("click", () => setMode("exam"));
+    document.getElementById("btnModePractice").addEventListener("click", () => setMode("practice"));
+
+    document.getElementById("btnTimerToggle").addEventListener("click", () => {
+      state.timerPaused = !state.timerPaused;
+      updateTimerUI();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", resetSimulation);
+    document.getElementById("btnGrade").addEventListener("click", gradeFullPBQ);
+    document.getElementById("btnRetryShuffled").addEventListener("click", resetSimulation);
+    document.getElementById("btnCopyReport").addEventListener("click", copyScoreReport);
+
+    // Collapsible instructions toggle
+    document.getElementById("btnToggleInstructions").addEventListener("click", () => {
+      const body = document.getElementById("instructionsBody");
+      const chevron = document.getElementById("instructionsChevron");
+      const isCollapsed = body.classList.toggle("collapsed");
+      chevron.textContent = isCollapsed ? "▼ Show" : "▲ Hide";
+      document.getElementById("btnToggleInstructions").setAttribute("aria-expanded", String(!isCollapsed));
+    });
+
+    // Lightbox modal close handlers
+    document.getElementById("btnCloseModal").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxModal").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") {
+        closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+      }
+    });
+
+    // Boot simulation
+    resetSimulation();
+  </script>
+</body>
+</html>
