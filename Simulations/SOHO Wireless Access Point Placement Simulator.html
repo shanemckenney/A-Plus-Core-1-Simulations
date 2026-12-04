@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA A+ Core 1 PBQ: SOHO Wireless Placement &amp; RF Interference (Suite 204)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (CompTIA / Pearson VUE Exam Aesthetic)
+       ========================================================================== */
+    :root {
+      --navy-950: #0b1120;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+
+      --teal-600: #0d9488;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --green-800: #166534;
+
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-800: #991b1b;
+
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-800: #92400e;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.24);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--slate-100);
+      color: var(--navy-900);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. TOP EXAM HEADER BAR
+       ========================================================================== */
+    .exam-header {
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 3px solid var(--blue-600);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .exam-badge {
+      background-color: var(--blue-600);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .exam-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--navy-800);
+      border: 1px solid var(--navy-700);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--slate-200);
+    }
+
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--navy-800);
+      border: 1px solid var(--navy-700);
+      padding: 0.32rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--slate-200);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-wrap input {
+      accent-color: var(--blue-600);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--navy-800);
+      color: var(--slate-100);
+      border-color: var(--slate-600);
+    }
+    .btn-secondary:hover { background-color: var(--navy-700); }
+
+    .btn-amber {
+      background-color: var(--amber-600);
+      color: var(--white);
+    }
+    .btn-amber:hover { background-color: #b45309; }
+
+    .btn-primary {
+      background-color: var(--blue-600);
+      color: var(--white);
+    }
+    .btn-primary:hover { background-color: var(--blue-700); }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--navy-800);
+      border-color: var(--slate-300);
+    }
+    .btn-outline:hover { background-color: var(--slate-50); }
+
+    /* ==========================================================================
+       3. MAIN WORKSPACE LAYOUT
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background-color: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-800);
+    }
+
+    .panel-body {
+      padding: 1rem;
+    }
+
+    /* ==========================================================================
+       4. SCENARIO & EQUIPMENT PALETTE
+       ========================================================================== */
+    .scenario-text {
+      margin: 0 0 0.85rem 0;
+      font-size: 0.88rem;
+      color: var(--navy-800);
+    }
+
+    .instructions-hint {
+      background-color: var(--blue-50);
+      border-left: 3px solid var(--blue-600);
+      padding: 0.6rem 0.75rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.79rem;
+      color: var(--navy-700);
+      margin-bottom: 1rem;
+    }
+
+    .tray-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 1024px) {
+      .tray-grid {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+    }
+
+    .device-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      background-color: var(--white);
+      border: 2px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      cursor: grab;
+      user-select: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .device-card:hover {
+      border-color: var(--blue-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .device-card.selected {
+      border-color: var(--blue-600);
+      background-color: var(--blue-50);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .device-card.placed {
+      opacity: 0.45;
+      border-style: dashed;
+      cursor: default;
+      background-color: var(--slate-50);
+    }
+
+    .device-card.placed:hover {
+      border-color: var(--slate-300);
+      box-shadow: none;
+    }
+
+    .device-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-wap { background-color: #dbeafe; color: #1d4ed8; }
+    .icon-mw  { background-color: #fee2e2; color: #b91c1c; }
+    .icon-wt  { background-color: #fef3c7; color: #b45309; }
+
+    .device-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .device-name {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--navy-900);
+    }
+
+    .device-sub {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+    }
+
+    .status-pill {
+      margin-left: auto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background-color: var(--slate-200);
+      color: var(--slate-600);
+    }
+
+    .rf-legend {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--slate-200);
+      font-size: 0.77rem;
+      color: var(--slate-600);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. ARCHITECTURAL FLOORPLAN & DROP ZONES (SUITE 204)
+       ========================================================================== */
+    .placement-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      background-color: var(--slate-200);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .blueprint-wrapper {
+      padding: 1rem;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .floorplan-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 680;
+      background-color: var(--white);
+      border: 2.5px solid var(--navy-900);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .floorplan-svg,
+    .rf-overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .rf-overlay-svg {
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .rf-overlay-svg.visible {
+      opacity: 1;
+    }
+
+    @keyframes pulseEmi {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.88; transform: scale(1.045); }
+    }
+
+    .emi-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseEmi 2.2s ease-in-out infinite;
+    }
+
+    /* Drop Zones Layer */
+    .drop-zones-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+    }
+
+    .drop-zone {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 15.5%;
+      min-width: 72px;
+      height: 11%;
+      min-height: 44px;
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 2px dashed var(--slate-400);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      padding: 2px 4px;
+    }
+
+    .drop-zone:hover {
+      border-color: var(--blue-600);
+      background-color: var(--blue-50);
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--blue-600);
+      border-style: solid;
+      background-color: var(--blue-100);
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .drop-zone.target-ready {
+      border-color: var(--blue-600);
+      background-color: rgba(239, 246, 255, 0.96);
+    }
+
+    .drop-zone.occupied {
+      border-style: solid;
+      border-color: var(--navy-800);
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+      padding: 3px 6px;
+    }
+
+    .drop-zone.graded-correct {
+      border-color: var(--green-600);
+      background-color: var(--green-100);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+
+    .drop-zone.graded-wrong {
+      border-color: var(--red-600);
+      background-color: var(--red-100);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+    }
+
+    .zone-label {
+      font-size: clamp(0.6rem, 1vw, 0.78rem);
+      font-weight: 700;
+      color: var(--navy-700);
+      pointer-events: none;
+      line-height: 1.15;
+    }
+
+    .zone-sub {
+      font-size: clamp(0.5rem, 0.8vw, 0.65rem);
+      font-weight: 500;
+      color: var(--slate-500);
+      pointer-events: none;
+      line-height: 1.1;
+    }
+
+    .placed-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    .placed-chip svg {
+      width: clamp(14px, 1.7vw, 20px);
+      height: clamp(14px, 1.7vw, 20px);
+      flex-shrink: 0;
+    }
+
+    .placed-chip-label {
+      font-size: clamp(0.58rem, 0.92vw, 0.76rem);
+      font-weight: 700;
+      color: var(--navy-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .remove-hint {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--navy-800);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .drop-zone.occupied:hover .remove-hint {
+      opacity: 1;
+    }
+
+    /* Live Warnings Stack (Instructor Mode / Post-Submit) */
+    .warnings-stack {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .warning-banner {
+      background-color: var(--red-100);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--red-600);
+      color: var(--red-800);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .warning-banner.amber {
+      background-color: var(--amber-100);
+      border-color: #fde68a;
+      border-left-color: var(--amber-600);
+      color: var(--amber-800);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--amber-600);
+      max-width: 360px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. DEBRIEF & GRADING MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.68);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background-color: var(--white);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .score-badge {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .score-pass { background-color: var(--green-100); color: var(--green-800); }
+    .score-fail { background-color: var(--red-100); color: var(--red-800); }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .debrief-item {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .debrief-item.pass {
+      border-left: 4px solid var(--green-600);
+      background-color: #f0fdf4;
+    }
+
+    .debrief-item.fail {
+      border-left: 4px solid var(--red-600);
+      background-color: #fef2f2;
+    }
+
+    .debrief-icon {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .debrief-item.pass .debrief-icon { color: var(--green-600); }
+    .debrief-item.fail .debrief-icon { color: var(--red-600); }
+
+    .debrief-content h4 {
+      margin: 0 0 0.2rem 0;
+      font-size: 0.88rem;
+      color: var(--navy-900);
+    }
+
+    .debrief-content .placement-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 0.25rem;
+    }
+
+    .debrief-content p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--navy-700);
+    }
+
+    .remediation-box {
+      background-color: var(--amber-100);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber-600);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.95rem;
+      font-size: 0.81rem;
+      color: var(--amber-800);
+    }
+
+    .exam-tip-box {
+      background-color: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.81rem;
+      color: var(--navy-800);
+    }
+
+    .exam-tip-box strong {
+      color: var(--blue-700);
+    }
+
+    .modal-footer {
+      padding: 0.85rem 1.25rem;
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP EXAM HEADER BAR
+       ======================================================================== -->
+  <header class="exam-header">
+    <div class="header-left">
+      <span class="exam-badge">PBQ Simulation</span>
+      <h1 class="exam-title">CompTIA A+ Core 1 PBQ: SOHO Wireless Placement &amp; RF Interference (Suite 204)</h1>
+    </div>
+
+    <div class="header-controls">
+      <div class="timer-pill" aria-label="Elapsed exam time">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerDisplay">00:00</span>
+      </div>
+
+      <label class="toggle-wrap" title="Toggle live RF/EMI heatmap, warnings, and Show Solution button">
+        <input type="checkbox" id="instructorToggle" />
+        <span>Instructor Mode</span>
+      </label>
+
+      <button type="button" id="showSolutionBtn" class="btn btn-amber hidden">Show Solution</button>
+      <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+      <button type="button" id="submitBtn" class="btn btn-primary">Submit &amp; Grade</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE
+       ======================================================================== -->
+  <main class="workspace">
+
+    <!-- LEFT PANEL: SCENARIO & EQUIPMENT PALETTE -->
+    <aside class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Scenario &amp; Equipment</h2>
+      </div>
+      <div class="panel-body">
+        <p class="scenario-text">
+          You are deploying wireless networking and office equipment in <strong>Suite 204</strong>.
+          Place the <strong>2 Dual-Band WAPs</strong>, the <strong>Microwave</strong>, and the
+          <strong>Walkie-Talkies</strong> into the optimal zones (<strong>Zone A–F</strong>) to
+          provide balanced coverage across both wings, avoid exterior signal bleed, and isolate
+          2.4 GHz EMI/RF interference.
+        </p>
+
+        <div class="instructions-hint">
+          <strong>Controls:</strong> Drag and drop a device onto a zone, or <strong>click</strong> a
+          device and then <strong>click</strong> a zone. Click any placed device to return it to the tray.
+        </div>
+
+        <div class="tray-grid" id="deviceTray" role="list" aria-label="Equipment palette">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="rf-legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: rgba(13, 148, 136, 0.45); border: 1.5px solid #0d9488;"></span>
+            <span>Dual-Band Wi-Fi Coverage Radius (WAP)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: rgba(220, 38, 38, 0.45); border: 1.5px solid #dc2626;"></span>
+            <span>2.4 GHz Magnetron EMI Zone (Microwave)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: rgba(217, 119, 6, 0.45); border: 1.5px solid #d97706;"></span>
+            <span>Two-Way Radio RF Zone (Walkie-Talkies)</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: SUITE 204 ARCHITECTURAL FLOORPLAN -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Suite 204 — Architectural Blueprint</h2>
+        <span class="placement-counter" id="placementCounter">0 / 4 Devices Placed</span>
+      </div>
+
+      <div class="blueprint-wrapper">
+        <div class="floorplan-stage" id="floorplanStage">
+
+          <!-- 1. ARCHITECTURAL BLUEPRINT SVG (1000 x 680 viewBox) -->
+          <svg class="floorplan-svg" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-label="Suite 204 office floorplan">
+            <defs>
+              <pattern id="bpGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#f1f5f9" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <!-- Background Blueprint Grid -->
+            <rect width="1000" height="680" fill="url(#bpGrid)" />
+
+            <!-- Subtle Room Shading -->
+            <!-- West Wing: Open Bullpen (0..380, 0..422) & Kitchenette (0..380, 422..680) -->
+            <rect x="0" y="0" width="380" height="422" fill="#ffffff" fill-opacity="0.72" />
+            <rect x="0" y="422" width="380" height="258" fill="#fffbeb" fill-opacity="0.4" />
+
+            <!-- Center Spine: Glass Lobby (380..620, 0..238), Walkway (238..442), MDF (442..680) -->
+            <rect x="380" y="0" width="240" height="238" fill="#eff6ff" fill-opacity="0.45" />
+            <rect x="380" y="238" width="240" height="204" fill="#f8fafc" fill-opacity="0.85" />
+            <rect x="380" y="442" width="240" height="238" fill="#f1f5f9" fill-opacity="0.75" />
+
+            <!-- East Wing: Private Offices (620..1000, 0..306) & Boardroom (620..1000, 306..680) -->
+            <rect x="620" y="0" width="380" height="306" fill="#ffffff" fill-opacity="0.72" />
+            <rect x="620" y="306" width="380" height="374" fill="#ffffff" fill-opacity="0.72" />
+
+            <!-- EXTERIOR WINDOWS & GLASS ENTRANCE -->
+            <!-- North Exterior Glass Double Doors (Lobby Entrance) -->
+            <g>
+              <rect x="420" y="0" width="160" height="10" fill="#38bdf8" fill-opacity="0.45" stroke="#0284c7" stroke-width="2" />
+              <line x1="500" y1="0" x2="500" y2="10" stroke="#0284c7" stroke-width="2" />
+              <!-- Double door swing arcs -->
+              <path d="M 445 10 A 55 55 0 0 0 500 65" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3" />
+              <path d="M 555 10 A 55 55 0 0 1 500 65" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="500" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1" letter-spacing="1">EXTERIOR GLASS DOORS</text>
+            </g>
+
+            <!-- Exterior Windows (West & East Walls) -->
+            <g stroke="#38bdf8" stroke-width="5">
+              <line x1="2" y1="70" x2="2" y2="170" />
+              <line x1="2" y1="240" x2="2" y2="340" />
+              <line x1="998" y1="60" x2="998" y2="220" />
+              <line x1="998" y1="380" x2="998" y2="540" />
+            </g>
+
+            <!-- INTERIOR STRUCTURAL WALLS -->
+            <g stroke="#0f172a" stroke-width="6" stroke-linecap="square">
+              <!-- West Spine Wall (x = 380) with opening to Bullpen & Kitchenette -->
+              <line x1="380" y1="0" x2="380" y2="265" />
+              <line x1="380" y1="340" x2="380" y2="480" />
+              <line x1="380" y1="540" x2="380" y2="680" />
+
+              <!-- East Spine Wall (x = 620) with openings to Offices & Boardroom -->
+              <line x1="620" y1="0" x2="620" y2="225" />
+              <line x1="620" y1="295" x2="620" y2="395" />
+              <line x1="620" y1="465" x2="620" y2="680" />
+
+              <!-- West Wing Horizontal Divider (Bullpen | Kitchenette at y = 422) -->
+              <line x1="0" y1="422" x2="380" y2="422" />
+
+              <!-- Center Spine: MDF Closet Top Wall (y = 442) with door gap -->
+              <line x1="380" y1="442" x2="465" y2="442" />
+              <line x1="535" y1="442" x2="620" y2="442" />
+
+              <!-- East Wing Horizontal Divider (Private Offices | Boardroom at y = 306) -->
+              <line x1="620" y1="306" x2="1000" y2="306" />
+            </g>
+
+            <!-- Light Interior Drywall Partition between Private Office 1 & Office 2 -->
+            <line x1="810" y1="0" x2="810" y2="306" stroke="#475569" stroke-width="3.5" stroke-dasharray="10 4" />
+
+            <!-- Interior Door Swing Arcs -->
+            <g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3">
+              <!-- MDF Door -->
+              <path d="M 465 442 A 68 68 0 0 0 533 510" />
+              <!-- Kitchenette Door -->
+              <path d="M 380 480 A 58 58 0 0 1 322 538" />
+              <!-- Boardroom Door -->
+              <path d="M 620 395 A 68 68 0 0 0 688 463" />
+            </g>
+
+            <!-- ================================================================
+                 ARCHITECTURAL FURNITURE SILHOUETTES
+                 ================================================================ -->
+
+            <!-- 1. Open Workstation Bullpen: 4 Modern Desks with Monitors & Chairs -->
+            <g fill="#e2e8f0" stroke="#64748b" stroke-width="1.8">
+              <!-- Top-Left Desk -->
+              <rect x="34" y="68" width="110" height="46" rx="4" />
+              <rect x="64" y="76" width="50" height="8" rx="2" fill="#94a3b8" />
+              <circle cx="89" cy="128" r="11" fill="#f1f5f9" />
+
+              <!-- Top-Right Desk -->
+              <rect x="234" y="68" width="110" height="46" rx="4" />
+              <rect x="264" y="76" width="50" height="8" rx="2" fill="#94a3b8" />
+              <circle cx="289" cy="128" r="11" fill="#f1f5f9" />
+
+              <!-- Bottom-Left Desk -->
+              <rect x="34" y="290" width="110" height="46" rx="4" />
+              <rect x="64" y="320" width="50" height="8" rx="2" fill="#94a3b8" />
+              <circle cx="89" cy="276" r="11" fill="#f1f5f9" />
+
+              <!-- Bottom-Right Desk -->
+              <rect x="234" y="290" width="110" height="46" rx="4" />
+              <rect x="264" y="320" width="50" height="8" rx="2" fill="#94a3b8" />
+              <circle cx="289" cy="276" r="11" fill="#f1f5f9" />
+            </g>
+
+            <!-- 2. Kitchenette: Countertop, Sink, Mini-Fridge, Cafe Table -->
+            <g>
+              <!-- Countertop along bottom-left wall -->
+              <rect x="18" y="592" width="235" height="68" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <!-- Sink -->
+              <rect x="192" y="604" width="46" height="42" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+              <circle cx="215" cy="625" r="4" fill="#94a3b8" />
+              <!-- Mini-Fridge -->
+              <rect x="264" y="600" width="56" height="60" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+              <text x="292" y="634" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">FRIDGE</text>
+              <!-- Small Cafe Table -->
+              <circle cx="288" cy="498" r="30" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+              <circle cx="250" cy="498" r="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="326" cy="498" r="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+            </g>
+
+            <!-- 3. Glass Lobby: Reception Bench -->
+            <g>
+              <rect x="435" y="170" width="130" height="30" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <text x="500" y="189" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">RECEPTION BENCH</text>
+            </g>
+
+            <!-- 4. Facilities & MDF Closet: Network Rack, Patch Panel, Utility Shelf -->
+            <g>
+              <!-- Network Rack -->
+              <rect x="398" y="472" width="66" height="58" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+              <line x1="406" y1="488" x2="456" y2="488" stroke="#64748b" stroke-width="2" />
+              <line x1="406" y1="502" x2="456" y2="502" stroke="#64748b" stroke-width="2" />
+              <circle cx="452" cy="482" r="2.5" fill="#22c55e" />
+              <circle cx="452" cy="496" r="2.5" fill="#38bdf8" />
+              <text x="431" y="544" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">MDF RACK</text>
+
+              <!-- Utility Charging Shelf along bottom wall -->
+              <rect x="404" y="610" width="192" height="50" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <text x="500" y="602" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">UTILITY SHELF</text>
+            </g>
+
+            <!-- 5. Private Offices (Office 1 & Office 2): Executive Desks -->
+            <g fill="#e2e8f0" stroke="#64748b" stroke-width="1.8">
+              <!-- Office 1 Desk -->
+              <rect x="658" y="88" width="114" height="54" rx="4" />
+              <circle cx="715" cy="162" r="13" fill="#f1f5f9" />
+              <!-- Office 2 Desk -->
+              <rect x="846" y="88" width="114" height="54" rx="4" />
+              <circle cx="903" cy="162" r="13" fill="#f1f5f9" />
+            </g>
+
+            <!-- 6. Boardroom / Training Room: Conference Table, Chairs, Wall Display -->
+            <g>
+              <!-- Wall Display on East Wall -->
+              <rect x="984" y="425" width="10" height="120" rx="2" fill="#1e293b" />
+              <!-- Chairs -->
+              <g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5">
+                <rect x="728" y="440" width="36" height="14" rx="4" />
+                <rect x="794" y="440" width="36" height="14" rx="4" />
+                <rect x="860" y="440" width="36" height="14" rx="4" />
+                <rect x="728" y="556" width="36" height="14" rx="4" />
+                <rect x="794" y="556" width="36" height="14" rx="4" />
+                <rect x="860" y="556" width="36" height="14" rx="4" />
+                <rect x="676" y="487" width="14" height="36" rx="4" />
+              </g>
+              <!-- Conference Table -->
+              <rect x="698" y="460" width="224" height="90" rx="26" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+              <text x="810" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" letter-spacing="1">BOARDROOM TABLE</text>
+            </g>
+
+            <!-- ROOM TITLES -->
+            <g font-family="sans-serif" font-weight="700" fill="#334155">
+              <text x="18" y="28" font-size="14">OPEN WORKSTATION BULLPEN</text>
+              <text x="18" y="448" font-size="14">KITCHENETTE / BREAK AREA</text>
+
+              <text x="500" y="52" text-anchor="middle" font-size="13" fill="#0369a1">GLASS LOBBY</text>
+              <text x="500" y="346" text-anchor="middle" font-size="13" fill="#64748b" letter-spacing="1">CENTRAL WALKWAY</text>
+              <text x="500" y="464" text-anchor="middle" font-size="13">FACILITIES &amp; MDF</text>
+
+              <text x="636" y="28" font-size="13">PRIVATE OFFICE 1</text>
+              <text x="826" y="28" font-size="13">PRIVATE OFFICE 2</text>
+              <text x="636" y="332" font-size="14">BOARDROOM / TRAINING</text>
+            </g>
+          </svg>
+
+          <!-- 2. RF COVERAGE & EMI INTERFERENCE SVG OVERLAY -->
+          <svg class="rf-overlay-svg" id="rfOverlay" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="wapGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0d9488" stop-opacity="0.42" />
+                <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="mwGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0.54" />
+                <stop offset="60%" stop-color="#ef4444" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#f87171" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="wtGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d97706" stop-opacity="0.5" />
+                <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g id="rfCirclesGroup"></g>
+          </svg>
+
+          <!-- 3. INTERACTIVE DROP ZONES LAYER -->
+          <div class="drop-zones-layer" id="dropZonesLayer"></div>
+        </div>
+
+        <!-- 4. LIVE PROXIMITY & PLACEMENT WARNINGS (Instructor Mode / Post-Submit) -->
+        <div class="warnings-stack hidden" id="warningsStack" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PBQ DEBRIEF & GRADING MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop hidden" id="debriefModal" role="dialog" aria-modal="true" aria-labelledby="debriefTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="debriefTitle">PBQ Performance Debrief — Suite 204</h2>
+        <span class="score-badge" id="scoreBadge">0%</span>
+      </div>
+      <div class="modal-body" id="debriefBody"></div>
+      <div class="modal-footer">
+        <button type="button" id="closeDebriefBtn" class="btn btn-outline">Inspect Floorplan &amp; RF Map</button>
+        <button type="button" id="retryBtn" class="btn btn-primary">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * CompTIA A+ Core 1 PBQ: SOHO Wireless Placement & RF Interference (Suite 204)
+     * Self-contained simulation engine
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. CUSTOM SVG ICONS
+         ----------------------------------------------------------------------- */
+      const ICONS = {
+        wap: `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <circle cx="12" cy="19.5" r="1.5" fill="currentColor"></circle>
+          </svg>
+        `,
+        microwave: `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <rect x="5" y="8" width="10" height="8" rx="1"></rect>
+            <path d="M7.5 12c.8-1 1.7-1 2.5 0s1.7 1 2.5 0"></path>
+            <circle cx="18.5" cy="9.5" r="0.9" fill="currentColor"></circle>
+            <circle cx="18.5" cy="13" r="0.9" fill="currentColor"></circle>
+          </svg>
+        `,
+        walkie: `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="9" y1="2" x2="9" y2="7"></line>
+            <rect x="6" y="7" width="12" height="15" rx="2"></rect>
+            <rect x="9" y="10" width="6" height="4" rx="0.5"></rect>
+            <line x1="9" y1="17" x2="15" y2="17"></line>
+            <line x1="9" y1="19.5" x2="15" y2="19.5"></line>
+          </svg>
+        `
+      };
+
+      /* -----------------------------------------------------------------------
+         2. DATA MODEL: DEVICES & SUITE 204 DROP ZONES (A–F)
+         ----------------------------------------------------------------------- */
+      const DEVICES = [
+        {
+          id: 'wap1',
+          type: 'wap',
+          name: 'WAP 1',
+          shortName: 'WAP 1',
+          sub: 'Dual-Band Wireless AP',
+          iconClass: 'icon-wap',
+          icon: ICONS.wap
+        },
+        {
+          id: 'wap2',
+          type: 'wap',
+          name: 'WAP 2',
+          shortName: 'WAP 2',
+          sub: 'Dual-Band Wireless AP',
+          iconClass: 'icon-wap',
+          icon: ICONS.wap
+        },
+        {
+          id: 'microwave',
+          type: 'microwave',
+          name: 'Microwave',
+          shortName: 'Microwave',
+          sub: '2.4 GHz EMI Source',
+          iconClass: 'icon-mw',
+          icon: ICONS.microwave
+        },
+        {
+          id: 'walkie',
+          type: 'walkie',
+          name: 'Walkie-Talkies',
+          shortName: 'Walkie-Talkies',
+          sub: 'Two-Way Radio Charging Base',
+          iconClass: 'icon-wt',
+          icon: ICONS.walkie
+        }
+      ];
+
+      // Coordinates in percentage of floorplan (matches 1000 x 680 SVG viewBox)
+      const ZONES = [
+        { id: 'zoneA', code: 'Zone A', sub: 'Ceiling Mount',     room: 'Open Workstation Bullpen', xPct: 19.0, yPct: 30.5 },
+        { id: 'zoneB', code: 'Zone B', sub: 'Countertop',        room: 'Kitchenette / Break Area', xPct: 11.5, yPct: 91.5 },
+        { id: 'zoneC', code: 'Zone C', sub: 'Lobby Ceiling',     room: 'Glass Lobby & Entrance',   xPct: 50.0, yPct: 14.5 },
+        { id: 'zoneD', code: 'Zone D', sub: 'Utility Shelf',     room: 'Facilities & MDF Closet',  xPct: 50.0, yPct: 93.0 },
+        { id: 'zoneE', code: 'Zone E', sub: 'East Ceiling Mount',room: 'Boardroom / East Wing',    xPct: 81.0, yPct: 55.0 },
+        { id: 'zoneF', code: 'Zone F', sub: 'Exterior Corner',   room: 'Boardroom Far Corner',     xPct: 90.5, yPct: 91.0 }
+      ];
+
+      /* -----------------------------------------------------------------------
+         3. APPLICATION STATE
+         ----------------------------------------------------------------------- */
+      const state = {
+        placements: {},          // { zoneId: deviceId }
+        selectedDeviceId: null,
+        instructorMode: false,
+        submitted: false,
+        secondsElapsed: 0,
+        timerInterval: null
+      };
+
+      /* -----------------------------------------------------------------------
+         4. DOM REFERENCES
+         ----------------------------------------------------------------------- */
+      const deviceTrayEl = document.getElementById('deviceTray');
+      const dropZonesLayerEl = document.getElementById('dropZonesLayer');
+      const rfOverlayEl = document.getElementById('rfOverlay');
+      const rfCirclesGroupEl = document.getElementById('rfCirclesGroup');
+      const warningsStackEl = document.getElementById('warningsStack');
+      const placementCounterEl = document.getElementById('placementCounter');
+      const timerDisplayEl = document.getElementById('timerDisplay');
+
+      const instructorToggleEl = document.getElementById('instructorToggle');
+      const showSolutionBtn = document.getElementById('showSolutionBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const submitBtn = document.getElementById('submitBtn');
+
+      const debriefModalEl = document.getElementById('debriefModal');
+      const debriefBodyEl = document.getElementById('debriefBody');
+      const scoreBadgeEl = document.getElementById('scoreBadge');
+      const closeDebriefBtn = document.getElementById('closeDebriefBtn');
+      const retryBtn = document.getElementById('retryBtn');
+      const toastEl = document.getElementById('toast');
+
+      /* -----------------------------------------------------------------------
+         5. UTILITIES
+         ----------------------------------------------------------------------- */
+      let toastTimeout = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      function getDeviceById(id) {
+        return DEVICES.find(d => d.id === id) || null;
+      }
+
+      function getZoneById(id) {
+        return ZONES.find(z => z.id === id) || null;
+      }
+
+      function findZoneOfDevice(deviceId) {
+        return Object.keys(state.placements).find(zId => state.placements[zId] === deviceId) || null;
+      }
+
+      function startTimer() {
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          state.secondsElapsed += 1;
+          const mins = String(Math.floor(state.secondsElapsed / 60)).padStart(2, '0');
+          const secs = String(state.secondsElapsed % 60).padStart(2, '0');
+          timerDisplayEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+      }
+
+      /* -----------------------------------------------------------------------
+         6. PLACEMENT LOGIC (Drag-and-Drop + Click-to-Place / Swap)
+         ----------------------------------------------------------------------- */
+      function placeDevice(deviceId, targetZoneId) {
+        if (!deviceId || !targetZoneId) return;
+        if (state.submitted) state.submitted = false;
+
+        const prevZoneId = findZoneOfDevice(deviceId);
+        if (prevZoneId) {
+          delete state.placements[prevZoneId];
+        }
+
+        // Swap if target zone is occupied and dragged from another zone
+        if (state.placements[targetZoneId] && prevZoneId) {
+          state.placements[prevZoneId] = state.placements[targetZoneId];
+        }
+
+        state.placements[targetZoneId] = deviceId;
+        state.selectedDeviceId = null;
+        renderAll();
+      }
+
+      function removeDeviceFromZone(zoneId) {
+        if (!state.placements[zoneId]) return;
+        if (state.submitted) state.submitted = false;
+        delete state.placements[zoneId];
+        renderAll();
+      }
+
+      /* -----------------------------------------------------------------------
+         7. RENDERING: TRAY, DROP ZONES, RF/EMI OVERLAY & LIVE WARNINGS
+         ----------------------------------------------------------------------- */
+      function renderTray() {
+        deviceTrayEl.innerHTML = '';
+
+        DEVICES.forEach(device => {
+          const isPlaced = Boolean(findZoneOfDevice(device.id));
+          const isSelected = state.selectedDeviceId === device.id;
+
+          const card = document.createElement('div');
+          card.className = `device-card${isPlaced ? ' placed' : ''}${isSelected ? ' selected' : ''}`;
+          card.setAttribute('role', 'listitem');
+          card.setAttribute('tabindex', isPlaced ? '-1' : '0');
+          card.draggable = !isPlaced;
+
+          card.innerHTML = `
+            <div class="device-icon-box ${device.iconClass}">${device.icon}</div>
+            <div class="device-meta">
+              <span class="device-name">${device.name}</span>
+              <span class="device-sub">${device.sub}</span>
+            </div>
+            ${isPlaced ? `<span class="status-pill">Placed</span>` : ''}
+          `;
+
+          if (!isPlaced) {
+            card.addEventListener('dragstart', (e) => {
+              e.dataTransfer.setData('text/plain', device.id);
+              e.dataTransfer.effectAllowed = 'move';
+              state.selectedDeviceId = device.id;
+            });
+
+            card.addEventListener('click', () => {
+              state.selectedDeviceId = (state.selectedDeviceId === device.id) ? null : device.id;
+              renderAll();
+            });
+
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                state.selectedDeviceId = (state.selectedDeviceId === device.id) ? null : device.id;
+                renderAll();
+              }
+            });
+          }
+
+          deviceTrayEl.appendChild(card);
+        });
+
+        const placedCount = Object.keys(state.placements).length;
+        placementCounterEl.textContent = `${placedCount} / 4 Devices Placed`;
+      }
+
+      function renderDropZones() {
+        dropZonesLayerEl.innerHTML = '';
+
+        ZONES.forEach(zone => {
+          const placedDeviceId = state.placements[zone.id];
+          const device = placedDeviceId ? getDeviceById(placedDeviceId) : null;
+
+          const zoneEl = document.createElement('div');
+          zoneEl.className = 'drop-zone';
+          zoneEl.style.left = `${zone.xPct}%`;
+          zoneEl.style.top = `${zone.yPct}%`;
+          zoneEl.setAttribute('role', 'button');
+          zoneEl.setAttribute('tabindex', '0');
+          zoneEl.setAttribute('aria-label', `${zone.code} (${zone.sub}) in ${zone.room}${device ? `, contains ${device.name}` : ', empty'}`);
+
+          if (device) {
+            zoneEl.classList.add('occupied');
+            zoneEl.draggable = true;
+
+            if (state.submitted) {
+              const isCorrect = checkSinglePlacement(zone.id, device.id);
+              zoneEl.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+            }
+
+            zoneEl.innerHTML = `
+              <div class="placed-chip">
+                <span class="${device.iconClass}" style="display:inline-flex;padding:2px;border-radius:4px;">${device.icon}</span>
+                <span class="placed-chip-label">${device.shortName}</span>
+              </div>
+              <span class="remove-hint" title="Click to return to tray">&times;</span>
+            `;
+
+            zoneEl.addEventListener('dragstart', (e) => {
+              e.dataTransfer.setData('text/plain', device.id);
+              e.dataTransfer.effectAllowed = 'move';
+            });
+          } else {
+            if (state.selectedDeviceId) zoneEl.classList.add('target-ready');
+            zoneEl.innerHTML = `
+              <span class="zone-label">${zone.code}</span>
+              <span class="zone-sub">${zone.sub}</span>
+            `;
+          }
+
+          zoneEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            zoneEl.classList.add('drag-over');
+          });
+
+          zoneEl.addEventListener('dragleave', () => zoneEl.classList.remove('drag-over'));
+
+          zoneEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zoneEl.classList.remove('drag-over');
+            const draggedDeviceId = e.dataTransfer.getData('text/plain');
+            if (draggedDeviceId) placeDevice(draggedDeviceId, zone.id);
+          });
+
+          zoneEl.addEventListener('click', () => {
+            if (state.selectedDeviceId) {
+              placeDevice(state.selectedDeviceId, zone.id);
+            } else if (device) {
+              removeDeviceFromZone(zone.id);
+            }
+          });
+
+          zoneEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              zoneEl.click();
+            }
+          });
+
+          dropZonesLayerEl.appendChild(zoneEl);
+        });
+      }
+
+      /**
+       * Renders live RF coverage circles, pulsing EMI zones, and real-time
+       * placement/proximity warnings in Instructor Mode or post-submit.
+       */
+      function renderRfOverlay() {
+        const shouldShow = state.instructorMode || state.submitted;
+        rfOverlayEl.classList.toggle('visible', shouldShow);
+        rfCirclesGroupEl.innerHTML = '';
+
+        if (!shouldShow) {
+          warningsStackEl.classList.add('hidden');
+          warningsStackEl.innerHTML = '';
+          return;
+        }
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const wapNodes = [];
+        const emiNodes = [];
+        const warnings = [];
+
+        Object.entries(state.placements).forEach(([zoneId, deviceId]) => {
+          const zone = getZoneById(zoneId);
+          const device = getDeviceById(deviceId);
+          if (!zone || !device) return;
+
+          const cx = (zone.xPct / 100) * 1000;
+          const cy = (zone.yPct / 100) * 680;
+
+          if (device.type === 'wap') {
+            wapNodes.push({ cx, cy, name: device.name, zone });
+            const circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('cx', cx);
+            circle.setAttribute('cy', cy);
+            circle.setAttribute('r', '285');
+            circle.setAttribute('fill', 'url(#wapGrad)');
+            circle.setAttribute('stroke', '#0d9488');
+            circle.setAttribute('stroke-width', '1.75');
+            circle.setAttribute('stroke-dasharray', '6 4');
+            circle.setAttribute('stroke-opacity', '0.65');
+            rfCirclesGroupEl.appendChild(circle);
+
+            // Placement-specific warnings for WAPs
+            if (zoneId === 'zoneC') {
+              warnings.push({
+                level: 'amber',
+                text: `Signal Bleed Warning: ${device.name} in Zone C (Glass Lobby) radiates Wi-Fi outside the north glass entrance, increasing wardriving/unauthorized access risk.`
+              });
+            }
+            if (zoneId === 'zoneF') {
+              warnings.push({
+                level: 'amber',
+                text: `Wasted Coverage Warning: ${device.name} in Zone F (Exterior Corner) wastes ~50% of its omnidirectional RF pattern outside the building.`
+              });
+            }
+            if (zoneId === 'zoneB') {
+              warnings.push({
+                level: 'red',
+                text: `Improper WAP Location: ${device.name} should not be mounted on the Kitchenette countertop (Zone B).`
+              });
+            }
+          } else {
+            const isMw = device.type === 'microwave';
+            const radius = isMw ? 165 : 145;
+            emiNodes.push({ cx, cy, name: device.name, zone });
+
+            const circle = document.createElementNS(svgNS, 'circle');
+            circle.setAttribute('cx', cx);
+            circle.setAttribute('cy', cy);
+            circle.setAttribute('r', String(radius));
+            circle.setAttribute('fill', isMw ? 'url(#mwGrad)' : 'url(#wtGrad)');
+            circle.setAttribute('stroke', isMw ? '#dc2626' : '#d97706');
+            circle.setAttribute('stroke-width', '2');
+            circle.setAttribute('class', 'emi-pulse');
+            rfCirclesGroupEl.appendChild(circle);
+          }
+        });
+
+        // Proximity EMI/RF Interference Detection
+        for (const wap of wapNodes) {
+          for (const emi of emiNodes) {
+            const dist = Math.hypot(wap.cx - emi.cx, wap.cy - emi.cy);
+            if (dist < 280) {
+              warnings.push({
+                level: 'red',
+                text: `RF/EMI Interference Warning: ${wap.name} (${wap.zone.code}) is too close to ${emi.name} (${emi.zone.code})!`
+              });
+            }
+          }
+        }
+
+        if (warnings.length > 0) {
+          warningsStackEl.innerHTML = warnings.map(w => `
+            <div class="warning-banner ${w.level === 'amber' ? 'amber' : ''}">
+              <span>&#9888;</span>
+              <span>${w.text}</span>
+            </div>
+          `).join('');
+          warningsStackEl.classList.remove('hidden');
+        } else {
+          warningsStackEl.classList.add('hidden');
+          warningsStackEl.innerHTML = '';
+        }
+      }
+
+      function renderAll() {
+        renderTray();
+        renderDropZones();
+        renderRfOverlay();
+      }
+
+      /* -----------------------------------------------------------------------
+         8. GRADING ENGINE & DETAILED COMPTIA A+ CORE 1 DEBRIEF MODAL
+         ----------------------------------------------------------------------- */
+      function checkSinglePlacement(zoneId, deviceId) {
+        const device = getDeviceById(deviceId);
+        if (!device) return false;
+        if (device.type === 'wap') return zoneId === 'zoneA' || zoneId === 'zoneE';
+        if (device.id === 'microwave') return zoneId === 'zoneB';
+        if (device.id === 'walkie') return zoneId === 'zoneD';
+        return false;
+      }
+
+      function gradeSubmission() {
+        const placedCount = Object.keys(state.placements).length;
+        if (placedCount < 4) {
+          showToast(`Please place all 4 devices on the floorplan before submitting (${placedCount}/4 placed).`);
+          return;
+        }
+
+        state.submitted = true;
+        renderAll();
+
+        const zADev = state.placements['zoneA'];
+        const zEDev = state.placements['zoneE'];
+        const zBDev = state.placements['zoneB'];
+        const zDDev = state.placements['zoneD'];
+
+        const wap1Zone = getZoneById(findZoneOfDevice('wap1'));
+        const wap2Zone = getZoneById(findZoneOfDevice('wap2'));
+        const mwZone   = getZoneById(findZoneOfDevice('microwave'));
+        const wtZone   = getZoneById(findZoneOfDevice('walkie'));
+
+        const wap1Correct = wap1Zone && (wap1Zone.id === 'zoneA' || wap1Zone.id === 'zoneE');
+        const wap2Correct = wap2Zone && (wap2Zone.id === 'zoneA' || wap2Zone.id === 'zoneE');
+        const mwCorrect   = zBDev === 'microwave';
+        const wtCorrect   = zDDev === 'walkie';
+
+        const correctCount = [wap1Correct, wap2Correct, mwCorrect, wtCorrect].filter(Boolean).length;
+        const scorePct = correctCount * 25;
+
+        scoreBadgeEl.textContent = `${correctCount}/4 — ${scorePct}% (${scorePct === 100 ? 'PASS' : 'NEEDS REVIEW'})`;
+        scoreBadgeEl.className = `score-badge ${scorePct === 100 ? 'score-pass' : 'score-fail'}`;
+
+        const items = [
+          {
+            pass: wap1Correct,
+            title: 'WAP 1 (Dual-Band Wireless Access Point)',
+            placed: `${wap1Zone.code} — ${wap1Zone.room}`,
+            optimal: 'Zone A (Open Bullpen) or Zone E (Boardroom / East Wing)',
+            text: 'Mounting WAPs at Zone A and Zone E delivers balanced, high-density coverage across both wings with clean roaming handoff and minimal dead zones.'
+          },
+          {
+            pass: wap2Correct,
+            title: 'WAP 2 (Dual-Band Wireless Access Point)',
+            placed: `${wap2Zone.code} — ${wap2Zone.room}`,
+            optimal: 'Zone E (Boardroom / East Wing) or Zone A (Open Bullpen)',
+            text: 'Zone E sits near the upper-center of the Boardroom bordering Private Offices 1 & 2, allowing one WAP to cleanly serve both rooms through a light drywall partition.'
+          },
+          {
+            pass: mwCorrect,
+            title: 'Microwave (2.4 GHz EMI Source)',
+            placed: `${mwZone.code} — ${mwZone.room}`,
+            optimal: 'Zone B (Kitchenette Countertop)',
+            text: 'Microwaves operate at ~2.45 GHz and generate heavy electromagnetic interference (EMI). Keeping the microwave on the Kitchenette countertop isolates it from both WAPs.'
+          },
+          {
+            pass: wtCorrect,
+            title: 'Walkie-Talkies (Two-Way Radio Charging Base)',
+            placed: `${wtZone.code} — ${wtZone.room}`,
+            optimal: 'Zone D (Facilities & MDF Closet)',
+            text: 'The Facilities & MDF Closet utility shelf is the logical, RF-safe home for two-way radio charging equipment, keeping radio transmissions away from ceiling-mounted WAPs.'
+          }
+        ];
+
+        // Specific remediation callouts if student used decoy Zone C or Zone F
+        const usedZoneC = Boolean(state.placements['zoneC']);
+        const usedZoneF = Boolean(state.placements['zoneF']);
+        let remediationHtml = '';
+
+        if (usedZoneC) {
+          const devC = getDeviceById(state.placements['zoneC']);
+          remediationHtml += `
+            <div class="remediation-box">
+              <strong>Decoy Remediation — Zone C (Glass Lobby):</strong> You placed <strong>${devC.name}</strong> in Zone C.
+              Placing a WAP near exterior glass doors causes heavy <strong>exterior signal bleed</strong> outside the office, creating a wardriving / unauthorized access security risk while leaving the inner wings under-served.
+            </div>
+          `;
+        }
+        if (usedZoneF) {
+          const devF = getDeviceById(state.placements['zoneF']);
+          remediationHtml += `
+            <div class="remediation-box">
+              <strong>Decoy Remediation — Zone F (Exterior Corner):</strong> You placed <strong>${devF.name}</strong> in Zone F.
+              Tucking an omnidirectional WAP into a far exterior corner wastes roughly <strong>50% of its RF radiation pattern</strong> outside the building perimeter, leaving Private Offices 1 &amp; 2 with weak signal.
+            </div>
+          `;
+        }
+
+        debriefBodyEl.innerHTML = items.map(item => `
+          <div class="debrief-item ${item.pass ? 'pass' : 'fail'}">
+            <div class="debrief-icon">${item.pass ? '&#10004;' : '&#10008;'}</div>
+            <div class="debrief-content">
+              <h4>${item.title}</h4>
+              <div class="placement-meta">Your Placement: ${item.placed} &nbsp;|&nbsp; Optimal: ${item.optimal}</div>
+              <p>${item.text}</p>
+            </div>
+          </div>
+        `).join('') + remediationHtml + `
+          <div class="exam-tip-box">
+            <strong>CompTIA A+ Core 1 Exam Strategy:</strong> Always place omnidirectional WAPs centrally within high-density interior work areas (away from exterior glass/corners to minimize signal bleed and wasted RF) and physically isolate 2.4 GHz EMI/RF sources like microwaves and two-way radios.
+          </div>
+        `;
+
+        debriefModalEl.classList.remove('hidden');
+      }
+
+      /* -----------------------------------------------------------------------
+         9. EVENT LISTENERS & INITIALIZATION
+         ----------------------------------------------------------------------- */
+      instructorToggleEl.addEventListener('change', (e) => {
+        state.instructorMode = e.target.checked;
+        showSolutionBtn.classList.toggle('hidden', !state.instructorMode);
+        renderRfOverlay();
+      });
+
+      showSolutionBtn.addEventListener('click', () => {
+        state.placements = {
+          zoneA: 'wap1',
+          zoneE: 'wap2',
+          zoneB: 'microwave',
+          zoneD: 'walkie'
+        };
+        state.selectedDeviceId = null;
+        state.submitted = false;
+        renderAll();
+        showToast('Optimal Suite 204 solution applied. Live RF/EMI map is active.');
+      });
+
+      function resetSimulation() {
+        state.placements = {};
+        state.selectedDeviceId = null;
+        state.submitted = false;
+        state.secondsElapsed = 0;
+        timerDisplayEl.textContent = '00:00';
+        debriefModalEl.classList.add('hidden');
+        renderAll();
+      }
+
+      resetBtn.addEventListener('click', resetSimulation);
+      retryBtn.addEventListener('click', resetSimulation);
+      submitBtn.addEventListener('click', gradeSubmission);
+      closeDebriefBtn.addEventListener('click', () => debriefModalEl.classList.add('hidden'));
+
+      debriefModalEl.addEventListener('click', (e) => {
+        if (e.target === debriefModalEl) debriefModalEl.classList.add('hidden');
+      });
+
+      // Initialize app
+      renderAll();
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
